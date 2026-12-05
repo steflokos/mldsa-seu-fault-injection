@@ -1,0 +1,25 @@
+# Build output (latexmk out_dir, see .latexmkrc)
+build/
+
+# LaTeX auxiliary files, in case anything ever compiles outside build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Editor / OS cruft
+.DS_Store
+Thumbs.db
+
+# Local scratch backup (superseded by git history)
+.backup_chapters/

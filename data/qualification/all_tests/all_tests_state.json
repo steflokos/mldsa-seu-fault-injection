@@ -1,0 +1,112 @@
+{
+ "status": "new",
+ "stop_reason": "",
+ "sessions": [],
+ "programs_used": 1,
+ "topup_rounds": 0,
+ "audits": [],
+ "last_clean_audit": null,
+ "faults_since_audit": 0,
+ "qualified": {
+  "Q0": {
+   "pass": true,
+   "date": "2026-12-02 22:30:15",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q2": {
+   "pass": true,
+   "date": "2026-12-02 22:30:17",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q3": {
+   "pass": true,
+   "date": "2026-12-02 22:30:18",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q4": {
+   "pass": true,
+   "date": "2026-12-02 22:30:24",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q5": {
+   "pass": true,
+   "date": "2026-12-02 22:30:27",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q6": {
+   "pass": true,
+   "date": "2026-12-02 22:30:48",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q7": {
+   "pass": true,
+   "date": "2026-12-02 22:30:49",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q8": {
+   "pass": true,
+   "date": "2026-12-02 22:30:49",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q10": {
+   "pass": true,
+   "date": "2026-12-02 22:31:19",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q12": {
+   "pass": true,
+   "date": "2026-12-02 22:32:08",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q13": {
+   "pass": true,
+   "date": "2026-12-02 22:32:22",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q14": {
+   "pass": true,
+   "date": "2026-12-02 22:33:48",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q15": {
+   "pass": true,
+   "date": "2026-12-02 22:35:16",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q16": {
+   "pass": true,
+   "date": "2026-12-02 22:37:22",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q17": {
+   "pass": true,
+   "date": "2026-12-02 22:47:15",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q11": {
+   "pass": true,
+   "date": "2026-12-02 23:07:16",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  }
+ },
+ "inflight": null,
+ "rows": 0,
+ "counts": {},
+ "infra_only": {}
+}

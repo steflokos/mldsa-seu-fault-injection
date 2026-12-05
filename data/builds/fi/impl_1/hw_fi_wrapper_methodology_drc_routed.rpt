@@ -1,0 +1,52 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Tue Dec  1 20:32:04 2026
+| Host         : <host> running 64-bit major release  (build 9200)
+| Command      : report_methodology -file hw_fi_wrapper_methodology_drc_routed.rpt -pb hw_fi_wrapper_methodology_drc_routed.pb -rpx hw_fi_wrapper_methodology_drc_routed.rpx
+| Design       : hw_fi_wrapper
+| Device       : xcku040-sfva784-1-c
+| Speed File   : -1
+| Design State : Fully Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: design_1
+      Design limits: <entire design considered>
+             Max checks: <unlimited>
+             Checks found: 3
++----------+----------+---------------------------------------------+--------+
+| Rule     | Severity | Description                                 | Checks |
++----------+----------+---------------------------------------------+--------+
+| TIMING-9 | Warning  | Unknown CDC Logic                           | 1      |
+| ULMTCS-1 | Warning  | Control Sets use limits recommend reduction | 1      |
+| CLKC-55  | Advisory | MMCME3 with global clock driver has no LOC  | 1      |
++----------+----------+---------------------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+TIMING-9#1 Warning
+Unknown CDC Logic  
+One or more asynchronous Clock Domain Crossing has been detected between 2 clock domains through a set_false_path or a set_clock_groups or set_max_delay -datapath_only constraint but no double-registers logic synchronizer has been found on the side of the capture clock. It is recommended to run report_cdc for a complete and detailed CDC coverage. Please consider using XPM_CDC to avoid Critical severities
+Related violations: <none>
+
+ULMTCS-1#1 Warning
+Control Sets use limits recommend reduction  
+This design uses 5321 control sets (vs. available limit of 60600, determined by 1 control set per CLB). This exceeds the control set use guideline of 7.5 percent. This is at a level where reduction is RECOMMENDED (see UG949). Use report_control_sets to get more details.
+Related violations: <none>
+
+CLKC-55#1 Advisory
+MMCME3 with global clock driver has no LOC  
+The MMCME3_ADV cell hw_fi_i/clk_wiz_0/inst/mmcme3_adv_inst CLKIN1 or CLKIN2 pin is driven by global Clock buffer(s) hw_fi_i/clk_wiz_0/inst/clkin1_bufg1 and does not have a LOC constraint. It is recommended to LOC the MMCM and use the CLOCK_DEDICATED_ROUTE constraint on the net(s) driven by the global Clock buffer(s).
+Related violations: <none>
+
+

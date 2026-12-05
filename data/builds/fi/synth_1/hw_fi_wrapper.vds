@@ -1,0 +1,558 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Tue Dec  1 19:31:28 2026
+# Process ID         : 23872
+# Current directory  : <thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1
+# Command line       : vivado.exe -log hw_fi_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source hw_fi_wrapper.tcl
+# Log file           : <thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/hw_fi_wrapper.vds
+# Journal file       : <thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1\vivado.jou
+# Running On         : <host>
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 9 285H
+# CPU Frequency      : 3686 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33820 MB
+# Swap memory        : 5100 MB
+# Total Virtual      : 38920 MB
+# Available Virtual  : 20367 MB
+#-----------------------------------------------------------
+source hw_fi_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '<thesis>/mldsa_mbv/hls/hlsIntegration/mldsa/mldsa2/impl/ip/xilinx_com_hls_mldsa_accelerator_2_1_0'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2025.2/Vivado/data/ip'.
+add_files: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 599.320 ; gain = 52.910
+Command: synth_design -top hw_fi_wrapper -part xcku040-sfva784-1-c
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcku040'
+INFO: [Device 21-403] Loading part xcku040-sfva784-1-c
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 24908
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1643.527 ; gain = 457.262
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'hw_fi_wrapper' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/hdl/hw_fi_wrapper.vhd:24]
+INFO: [Synth 8-3491] module 'hw_fi' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:2540' bound to instance 'hw_fi_i' of component 'hw_fi' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/hdl/hw_fi_wrapper.vhd:34]
+INFO: [Synth 8-638] synthesizing module 'hw_fi' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:2553]
+INFO: [Synth 8-3491] module 'hw_fi_axi_timebase_wdt_0_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_axi_timebase_wdt_0_0_stub.vhdl:6' bound to instance 'axi_timebase_wdt_0' of component 'hw_fi_axi_timebase_wdt_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:3831]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_axi_timebase_wdt_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_axi_timebase_wdt_0_0_stub.vhdl:41]
+INFO: [Synth 8-3491] module 'hw_fi_axi_uart16550_0_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_axi_uart16550_0_0_stub.vhdl:6' bound to instance 'axi_uart16550_0' of component 'hw_fi_axi_uart16550_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:3857]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_axi_uart16550_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_axi_uart16550_0_0_stub.vhdl:53]
+INFO: [Synth 8-3491] module 'hw_fi_clk_wiz_0_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_clk_wiz_0_0_stub.vhdl:6' bound to instance 'clk_wiz_0' of component 'hw_fi_clk_wiz_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:3895]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_clk_wiz_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_clk_wiz_0_0_stub.vhdl:18]
+INFO: [Synth 8-638] synthesizing module 'mbox_ctx_imp_1MAHDGE' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:76]
+INFO: [Synth 8-3491] module 'hw_fi_acc_ctrl_6' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_6_stub.vhdl:6' bound to instance 'acc_ctrl' of component 'hw_fi_acc_ctrl_6' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:198]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_acc_ctrl_6' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_6_stub.vhdl:62]
+INFO: [Synth 8-3491] module 'hw_fi_bram_6' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_6_stub.vhdl:6' bound to instance 'bram' of component 'hw_fi_bram_6' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:245]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_bram_6' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_6_stub.vhdl:34]
+INFO: [Synth 8-3491] module 'hw_fi_cpu_ctrl_6' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_6_stub.vhdl:6' bound to instance 'cpu_ctrl' of component 'hw_fi_cpu_ctrl_6' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:266]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_cpu_ctrl_6' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_6_stub.vhdl:46]
+INFO: [Synth 8-256] done synthesizing module 'mbox_ctx_imp_1MAHDGE' (0#1) [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:76]
+INFO: [Synth 8-638] synthesizing module 'mbox_m_imp_1Y9DGBR' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:363]
+INFO: [Synth 8-3491] module 'hw_fi_acc_ctrl_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_0_stub.vhdl:6' bound to instance 'acc_ctrl' of component 'hw_fi_acc_ctrl_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:485]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_acc_ctrl_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_0_stub.vhdl:62]
+INFO: [Synth 8-3491] module 'hw_fi_bram_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_0_stub.vhdl:6' bound to instance 'bram' of component 'hw_fi_bram_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:532]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_bram_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_0_stub.vhdl:34]
+INFO: [Synth 8-3491] module 'hw_fi_cpu_ctrl_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_0_stub.vhdl:6' bound to instance 'cpu_ctrl' of component 'hw_fi_cpu_ctrl_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:553]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_cpu_ctrl_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_0_stub.vhdl:46]
+INFO: [Synth 8-256] done synthesizing module 'mbox_m_imp_1Y9DGBR' (0#1) [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:363]
+INFO: [Synth 8-638] synthesizing module 'mbox_out_imp_NBN1LQ' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:650]
+INFO: [Synth 8-3491] module 'hw_fi_acc_ctrl_4' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_4_stub.vhdl:6' bound to instance 'acc_ctrl' of component 'hw_fi_acc_ctrl_4' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:772]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_acc_ctrl_4' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_4_stub.vhdl:62]
+INFO: [Synth 8-3491] module 'hw_fi_bram_4' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_4_stub.vhdl:6' bound to instance 'bram' of component 'hw_fi_bram_4' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:819]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_bram_4' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_4_stub.vhdl:34]
+INFO: [Synth 8-3491] module 'hw_fi_cpu_ctrl_4' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_4_stub.vhdl:6' bound to instance 'cpu_ctrl' of component 'hw_fi_cpu_ctrl_4' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:840]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_cpu_ctrl_4' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_4_stub.vhdl:46]
+INFO: [Synth 8-256] done synthesizing module 'mbox_out_imp_NBN1LQ' (0#1) [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:650]
+INFO: [Synth 8-638] synthesizing module 'mbox_pk_imp_W1C18S' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:937]
+INFO: [Synth 8-3491] module 'hw_fi_acc_ctrl_3' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_3_stub.vhdl:6' bound to instance 'acc_ctrl' of component 'hw_fi_acc_ctrl_3' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1059]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_acc_ctrl_3' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_3_stub.vhdl:62]
+INFO: [Synth 8-3491] module 'hw_fi_bram_3' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_3_stub.vhdl:6' bound to instance 'bram' of component 'hw_fi_bram_3' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1106]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_bram_3' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_3_stub.vhdl:34]
+INFO: [Synth 8-3491] module 'hw_fi_cpu_ctrl_3' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_3_stub.vhdl:6' bound to instance 'cpu_ctrl' of component 'hw_fi_cpu_ctrl_3' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1127]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_cpu_ctrl_3' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_3_stub.vhdl:46]
+INFO: [Synth 8-256] done synthesizing module 'mbox_pk_imp_W1C18S' (0#1) [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:937]
+INFO: [Synth 8-638] synthesizing module 'mbox_rnd_imp_1NB1MRV' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1224]
+INFO: [Synth 8-3491] module 'hw_fi_acc_ctrl_5' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_5_stub.vhdl:6' bound to instance 'acc_ctrl' of component 'hw_fi_acc_ctrl_5' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1346]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_acc_ctrl_5' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_5_stub.vhdl:62]
+INFO: [Synth 8-3491] module 'hw_fi_bram_5' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_5_stub.vhdl:6' bound to instance 'bram' of component 'hw_fi_bram_5' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1393]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_bram_5' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_5_stub.vhdl:34]
+INFO: [Synth 8-3491] module 'hw_fi_cpu_ctrl_5' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_5_stub.vhdl:6' bound to instance 'cpu_ctrl' of component 'hw_fi_cpu_ctrl_5' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1414]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_cpu_ctrl_5' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_5_stub.vhdl:46]
+INFO: [Synth 8-256] done synthesizing module 'mbox_rnd_imp_1NB1MRV' (0#1) [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1224]
+INFO: [Synth 8-638] synthesizing module 'mbox_sig_imp_P0J6LX' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1511]
+INFO: [Synth 8-3491] module 'hw_fi_acc_ctrl_1' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_1_stub.vhdl:6' bound to instance 'acc_ctrl' of component 'hw_fi_acc_ctrl_1' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1633]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_acc_ctrl_1' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_1_stub.vhdl:62]
+INFO: [Synth 8-3491] module 'hw_fi_bram_1' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_1_stub.vhdl:6' bound to instance 'bram' of component 'hw_fi_bram_1' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1680]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_bram_1' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_1_stub.vhdl:34]
+INFO: [Synth 8-3491] module 'hw_fi_cpu_ctrl_1' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_1_stub.vhdl:6' bound to instance 'cpu_ctrl' of component 'hw_fi_cpu_ctrl_1' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1701]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_cpu_ctrl_1' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_1_stub.vhdl:46]
+INFO: [Synth 8-256] done synthesizing module 'mbox_sig_imp_P0J6LX' (0#1) [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1511]
+INFO: [Synth 8-638] synthesizing module 'mbox_sk_imp_IHG2C1' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1798]
+INFO: [Synth 8-3491] module 'hw_fi_acc_ctrl_2' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_2_stub.vhdl:6' bound to instance 'acc_ctrl' of component 'hw_fi_acc_ctrl_2' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1920]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_acc_ctrl_2' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_acc_ctrl_2_stub.vhdl:62]
+INFO: [Synth 8-3491] module 'hw_fi_bram_2' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_2_stub.vhdl:6' bound to instance 'bram' of component 'hw_fi_bram_2' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1967]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_bram_2' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_bram_2_stub.vhdl:34]
+INFO: [Synth 8-3491] module 'hw_fi_cpu_ctrl_2' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_2_stub.vhdl:6' bound to instance 'cpu_ctrl' of component 'hw_fi_cpu_ctrl_2' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1988]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_cpu_ctrl_2' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_cpu_ctrl_2_stub.vhdl:46]
+INFO: [Synth 8-256] done synthesizing module 'mbox_sk_imp_IHG2C1' (0#1) [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:1798]
+INFO: [Synth 8-3491] module 'hw_fi_microblaze_riscv_0_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_microblaze_riscv_0_0_stub.vhdl:6' bound to instance 'microblaze_riscv_0' of component 'hw_fi_microblaze_riscv_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:4317]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_microblaze_riscv_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_microblaze_riscv_0_0_stub.vhdl:61]
+INFO: [Synth 8-3491] module 'hw_fi_microblaze_riscv_0_axi_intc_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_microblaze_riscv_0_axi_intc_0_stub.vhdl:6' bound to instance 'microblaze_riscv_0_axi_intc' of component 'hw_fi_microblaze_riscv_0_axi_intc_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:4394]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_microblaze_riscv_0_axi_intc_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_microblaze_riscv_0_axi_intc_0_stub.vhdl:43]
+INFO: [Synth 8-3491] module 'hw_fi_microblaze_riscv_0_axi_periph_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_microblaze_riscv_0_axi_periph_0_stub.vhdl:6' bound to instance 'microblaze_riscv_0_axi_periph' of component 'hw_fi_microblaze_riscv_0_axi_periph_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:4423]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_microblaze_riscv_0_axi_periph_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_microblaze_riscv_0_axi_periph_0_stub.vhdl:248]
+INFO: [Synth 8-638] synthesizing module 'microblaze_riscv_0_local_memory_imp_1FBG3Q7' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:2050]
+INFO: [Synth 8-3491] module 'hw_fi_dlmb_bram_if_cntlr_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_dlmb_bram_if_cntlr_0_stub.vhdl:6' bound to instance 'dlmb_bram_if_cntlr' of component 'hw_fi_dlmb_bram_if_cntlr_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:2222]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_dlmb_bram_if_cntlr_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_dlmb_bram_if_cntlr_0_stub.vhdl:38]
+INFO: [Synth 8-3491] module 'hw_fi_dlmb_v10_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_dlmb_v10_0_stub.vhdl:6' bound to instance 'dlmb_v10' of component 'hw_fi_dlmb_v10_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:2276]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_dlmb_v10_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_dlmb_v10_0_stub.vhdl:43]
+INFO: [Synth 8-3491] module 'hw_fi_ilmb_bram_if_cntlr_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_ilmb_bram_if_cntlr_0_stub.vhdl:6' bound to instance 'ilmb_bram_if_cntlr' of component 'hw_fi_ilmb_bram_if_cntlr_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:2304]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_ilmb_bram_if_cntlr_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_ilmb_bram_if_cntlr_0_stub.vhdl:38]
+INFO: [Synth 8-3491] module 'hw_fi_ilmb_v10_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_ilmb_v10_0_stub.vhdl:6' bound to instance 'ilmb_v10' of component 'hw_fi_ilmb_v10_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:2358]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_ilmb_v10_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_ilmb_v10_0_stub.vhdl:43]
+INFO: [Synth 8-3491] module 'hw_fi_lmb_bram_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_lmb_bram_0_stub.vhdl:6' bound to instance 'lmb_bram' of component 'hw_fi_lmb_bram_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:2386]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_lmb_bram_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_lmb_bram_0_stub.vhdl:34]
+INFO: [Synth 8-256] done synthesizing module 'microblaze_riscv_0_local_memory_imp_1FBG3Q7' (0#1) [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:2050]
+INFO: [Synth 8-3491] module 'hw_fi_mldsa_accelerator_2_0_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_mldsa_accelerator_2_0_0_stub.vhdl:6' bound to instance 'mldsa_accelerator_2_0' of component 'hw_fi_mldsa_accelerator_2_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:4681]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_mldsa_accelerator_2_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_mldsa_accelerator_2_0_0_stub.vhdl:320]
+INFO: [Synth 8-3491] module 'hw_fi_rst_clk_wiz_0_100M_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_rst_clk_wiz_0_100M_0_stub.vhdl:6' bound to instance 'rst_clk_wiz_0_100M' of component 'hw_fi_rst_clk_wiz_0_100M_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:4984]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_rst_clk_wiz_0_100M_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_rst_clk_wiz_0_100M_0_stub.vhdl:28]
+INFO: [Synth 8-3491] module 'hw_fi_skraft_clk_gate_0_0' declared at '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_skraft_clk_gate_0_0_stub.vhdl:6' bound to instance 'skraft_clk_gate_0' of component 'hw_fi_skraft_clk_gate_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:4997]
+INFO: [Synth 8-638] synthesizing module 'hw_fi_skraft_clk_gate_0_0' [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/.Xil/Vivado-23872-<host>/realtime/hw_fi_skraft_clk_gate_0_0_stub.vhdl:22]
+INFO: [Synth 8-256] done synthesizing module 'hw_fi' (0#1) [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/synth/hw_fi.vhd:2553]
+INFO: [Synth 8-256] done synthesizing module 'hw_fi_wrapper' (0#1) [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/hdl/hw_fi_wrapper.vhd:24]
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[31] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[30] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[29] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[28] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[27] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[26] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[25] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[24] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[23] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[22] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[21] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[20] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[19] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[18] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[17] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[16] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[15] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[14] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[13] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[12] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[31] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[30] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[29] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[28] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[27] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[26] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[25] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[24] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[23] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[22] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[21] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[20] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[19] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[18] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[17] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[16] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[15] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[14] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[13] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[12] in module mbox_sk_imp_IHG2C1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[31] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[30] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[29] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[28] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[27] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[26] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[25] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[24] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[23] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[22] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[21] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[20] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[19] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[18] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[17] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[16] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[15] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[14] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[13] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[12] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[31] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[30] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[29] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[28] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[27] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[26] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[25] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[24] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[23] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[22] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[21] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[20] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[19] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[18] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[17] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[16] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[15] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[14] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[13] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_awaddr[12] in module mbox_sig_imp_P0J6LX is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[31] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[30] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[29] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[28] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[27] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[26] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[25] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[24] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[23] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[22] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[21] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[20] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[19] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[18] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[17] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[16] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[15] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[14] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[13] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI1_araddr[12] in module mbox_rnd_imp_1NB1MRV is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1789.184 ; gain = 602.918
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1789.184 ; gain = 602.918
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1789.184 ; gain = 602.918
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.029 . Memory (MB): peak = 1789.184 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0_in_context.xdc] for cell 'hw_fi_i/clk_wiz_0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0_in_context.xdc] for cell 'hw_fi_i/clk_wiz_0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_dlmb_v10_0/hw_fi_dlmb_v10_0/hw_fi_dlmb_v10_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_local_memory/dlmb_v10'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_dlmb_v10_0/hw_fi_dlmb_v10_0/hw_fi_dlmb_v10_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_local_memory/dlmb_v10'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_ilmb_v10_0/hw_fi_ilmb_v10_0/hw_fi_dlmb_v10_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_local_memory/ilmb_v10'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_ilmb_v10_0/hw_fi_ilmb_v10_0/hw_fi_dlmb_v10_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_local_memory/ilmb_v10'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_dlmb_bram_if_cntlr_0/hw_fi_dlmb_bram_if_cntlr_0/hw_fi_dlmb_bram_if_cntlr_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_local_memory/dlmb_bram_if_cntlr'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_dlmb_bram_if_cntlr_0/hw_fi_dlmb_bram_if_cntlr_0/hw_fi_dlmb_bram_if_cntlr_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_local_memory/dlmb_bram_if_cntlr'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_ilmb_bram_if_cntlr_0/hw_fi_ilmb_bram_if_cntlr_0/hw_fi_ilmb_bram_if_cntlr_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_local_memory/ilmb_bram_if_cntlr'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_ilmb_bram_if_cntlr_0/hw_fi_ilmb_bram_if_cntlr_0/hw_fi_ilmb_bram_if_cntlr_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_local_memory/ilmb_bram_if_cntlr'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_lmb_bram_0/hw_fi_lmb_bram_0/hw_fi_lmb_bram_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_lmb_bram_0/hw_fi_lmb_bram_0/hw_fi_lmb_bram_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_periph_0/hw_fi_microblaze_riscv_0_axi_periph_0/hw_fi_microblaze_riscv_0_axi_periph_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_periph'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_periph_0/hw_fi_microblaze_riscv_0_axi_periph_0/hw_fi_microblaze_riscv_0_axi_periph_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_periph'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_intc_0/hw_fi_microblaze_riscv_0_axi_intc_0/hw_fi_microblaze_riscv_0_axi_intc_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_intc'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_intc_0/hw_fi_microblaze_riscv_0_axi_intc_0/hw_fi_microblaze_riscv_0_axi_intc_0_in_context.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_intc'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_rst_clk_wiz_0_100M_0/hw_fi_rst_clk_wiz_0_100M_0/hw_fi_rst_clk_wiz_0_100M_0_in_context.xdc] for cell 'hw_fi_i/rst_clk_wiz_0_100M'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_rst_clk_wiz_0_100M_0/hw_fi_rst_clk_wiz_0_100M_0/hw_fi_rst_clk_wiz_0_100M_0_in_context.xdc] for cell 'hw_fi_i/rst_clk_wiz_0_100M'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_axi_uart16550_0_0/hw_fi_axi_uart16550_0_0/hw_fi_axi_uart16550_0_0_in_context.xdc] for cell 'hw_fi_i/axi_uart16550_0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_axi_uart16550_0_0/hw_fi_axi_uart16550_0_0/hw_fi_axi_uart16550_0_0_in_context.xdc] for cell 'hw_fi_i/axi_uart16550_0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_mldsa_accelerator_2_0_0/hw_fi_mldsa_accelerator_2_0_0/hw_fi_mldsa_accelerator_2_0_0_in_context.xdc] for cell 'hw_fi_i/mldsa_accelerator_2_0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_mldsa_accelerator_2_0_0/hw_fi_mldsa_accelerator_2_0_0/hw_fi_mldsa_accelerator_2_0_0_in_context.xdc] for cell 'hw_fi_i/mldsa_accelerator_2_0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_0/hw_fi_acc_ctrl_0/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_m/acc_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_0/hw_fi_acc_ctrl_0/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_m/acc_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_0/hw_fi_cpu_ctrl_0/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_m/cpu_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_0/hw_fi_cpu_ctrl_0/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_m/cpu_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_0/hw_fi_bram_0/hw_fi_bram_0_in_context.xdc] for cell 'hw_fi_i/mbox_m/bram'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_0/hw_fi_bram_0/hw_fi_bram_0_in_context.xdc] for cell 'hw_fi_i/mbox_m/bram'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_1/hw_fi_acc_ctrl_1/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_sig/acc_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_1/hw_fi_acc_ctrl_1/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_sig/acc_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_1/hw_fi_cpu_ctrl_1/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_sig/cpu_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_1/hw_fi_cpu_ctrl_1/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_sig/cpu_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_1/hw_fi_bram_1/hw_fi_bram_1_in_context.xdc] for cell 'hw_fi_i/mbox_sig/bram'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_1/hw_fi_bram_1/hw_fi_bram_1_in_context.xdc] for cell 'hw_fi_i/mbox_sig/bram'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_2/hw_fi_acc_ctrl_2/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_sk/acc_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_2/hw_fi_acc_ctrl_2/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_sk/acc_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_2/hw_fi_cpu_ctrl_2/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_sk/cpu_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_2/hw_fi_cpu_ctrl_2/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_sk/cpu_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_2/hw_fi_bram_2/hw_fi_bram_2_in_context.xdc] for cell 'hw_fi_i/mbox_sk/bram'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_2/hw_fi_bram_2/hw_fi_bram_2_in_context.xdc] for cell 'hw_fi_i/mbox_sk/bram'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_3/hw_fi_acc_ctrl_3/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_pk/acc_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_3/hw_fi_acc_ctrl_3/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_pk/acc_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_3/hw_fi_cpu_ctrl_3/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_pk/cpu_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_3/hw_fi_cpu_ctrl_3/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_pk/cpu_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_3/hw_fi_bram_3/hw_fi_bram_3_in_context.xdc] for cell 'hw_fi_i/mbox_pk/bram'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_3/hw_fi_bram_3/hw_fi_bram_3_in_context.xdc] for cell 'hw_fi_i/mbox_pk/bram'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_4/hw_fi_acc_ctrl_4/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_out/acc_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_4/hw_fi_acc_ctrl_4/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_out/acc_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_4/hw_fi_cpu_ctrl_4/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_out/cpu_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_4/hw_fi_cpu_ctrl_4/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_out/cpu_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_4/hw_fi_bram_4/hw_fi_bram_4_in_context.xdc] for cell 'hw_fi_i/mbox_out/bram'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_4/hw_fi_bram_4/hw_fi_bram_4_in_context.xdc] for cell 'hw_fi_i/mbox_out/bram'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_5/hw_fi_acc_ctrl_5/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_rnd/acc_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_5/hw_fi_acc_ctrl_5/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_rnd/acc_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_5/hw_fi_cpu_ctrl_5/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_rnd/cpu_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_5/hw_fi_cpu_ctrl_5/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_rnd/cpu_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_5/hw_fi_bram_5/hw_fi_bram_5_in_context.xdc] for cell 'hw_fi_i/mbox_rnd/bram'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_5/hw_fi_bram_5/hw_fi_bram_5_in_context.xdc] for cell 'hw_fi_i/mbox_rnd/bram'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_6/hw_fi_acc_ctrl_6/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_ctx/acc_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_6/hw_fi_acc_ctrl_6/hw_fi_acc_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_ctx/acc_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_6/hw_fi_cpu_ctrl_6/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_ctx/cpu_ctrl'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_6/hw_fi_cpu_ctrl_6/hw_fi_cpu_ctrl_0_in_context.xdc] for cell 'hw_fi_i/mbox_ctx/cpu_ctrl'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_6/hw_fi_bram_6/hw_fi_bram_6_in_context.xdc] for cell 'hw_fi_i/mbox_ctx/bram'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_6/hw_fi_bram_6/hw_fi_bram_6_in_context.xdc] for cell 'hw_fi_i/mbox_ctx/bram'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_axi_timebase_wdt_0_0/hw_fi_axi_timebase_wdt_0_0/hw_fi_axi_timebase_wdt_0_0_in_context.xdc] for cell 'hw_fi_i/axi_timebase_wdt_0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_axi_timebase_wdt_0_0/hw_fi_axi_timebase_wdt_0_0/hw_fi_axi_timebase_wdt_0_0_in_context.xdc] for cell 'hw_fi_i/axi_timebase_wdt_0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_skraft_clk_gate_0_0/hw_fi_skraft_clk_gate_0_0/hw_fi_skraft_clk_gate_0_0_in_context.xdc] for cell 'hw_fi_i/skraft_clk_gate_0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_skraft_clk_gate_0_0/hw_fi_skraft_clk_gate_0_0/hw_fi_skraft_clk_gate_0_0_in_context.xdc] for cell 'hw_fi_i/skraft_clk_gate_0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.srcs/constrs_1/new/config.xdc]
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.srcs/constrs_1/new/config.xdc]
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1798.797 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 1798.797 ; gain = 0.000
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'hw_fi_i/mbox_ctx/bram' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'hw_fi_i/mbox_m/bram' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'hw_fi_i/mbox_out/bram' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'hw_fi_i/mbox_pk/bram' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'hw_fi_i/mbox_rnd/bram' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'hw_fi_i/mbox_sig/bram' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'hw_fi_i/mbox_sk/bram' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1800.199 ; gain = 613.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcku040-sfva784-1-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1800.199 ; gain = 613.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1800.199 ; gain = 613.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1800.199 ; gain = 613.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1920 (col length:120)
+BRAMs: 1200 (col length: RAMB18 120 RAMB36 60)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1800.199 ; gain = 613.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 2038.047 ; gain = 851.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 2040.332 ; gain = 854.066
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2051.934 ; gain = 865.668
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2300.156 ; gain = 1113.891
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2300.156 ; gain = 1113.891
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2300.156 ; gain = 1113.891
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2300.156 ; gain = 1113.891
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2300.156 ; gain = 1113.891
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2300.156 ; gain = 1113.891
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------------------------------+----------+
+|      |BlackBox name                         |Instances |
++------+--------------------------------------+----------+
+|1     |hw_fi_axi_timebase_wdt_0_0            |         1|
+|2     |hw_fi_axi_uart16550_0_0               |         1|
+|3     |hw_fi_clk_wiz_0_0                     |         1|
+|4     |hw_fi_microblaze_riscv_0_0            |         1|
+|5     |hw_fi_microblaze_riscv_0_axi_intc_0   |         1|
+|6     |hw_fi_microblaze_riscv_0_axi_periph_0 |         1|
+|7     |hw_fi_mldsa_accelerator_2_0_0         |         1|
+|8     |hw_fi_rst_clk_wiz_0_100M_0            |         1|
+|9     |hw_fi_skraft_clk_gate_0_0             |         1|
+|10    |hw_fi_acc_ctrl_6                      |         1|
+|11    |hw_fi_bram_6                          |         1|
+|12    |hw_fi_cpu_ctrl_6                      |         1|
+|13    |hw_fi_acc_ctrl_0                      |         1|
+|14    |hw_fi_bram_0                          |         1|
+|15    |hw_fi_cpu_ctrl_0                      |         1|
+|16    |hw_fi_acc_ctrl_4                      |         1|
+|17    |hw_fi_bram_4                          |         1|
+|18    |hw_fi_cpu_ctrl_4                      |         1|
+|19    |hw_fi_acc_ctrl_3                      |         1|
+|20    |hw_fi_bram_3                          |         1|
+|21    |hw_fi_cpu_ctrl_3                      |         1|
+|22    |hw_fi_acc_ctrl_5                      |         1|
+|23    |hw_fi_bram_5                          |         1|
+|24    |hw_fi_cpu_ctrl_5                      |         1|
+|25    |hw_fi_acc_ctrl_1                      |         1|
+|26    |hw_fi_bram_1                          |         1|
+|27    |hw_fi_cpu_ctrl_1                      |         1|
+|28    |hw_fi_acc_ctrl_2                      |         1|
+|29    |hw_fi_bram_2                          |         1|
+|30    |hw_fi_cpu_ctrl_2                      |         1|
+|31    |hw_fi_dlmb_bram_if_cntlr_0            |         1|
+|32    |hw_fi_dlmb_v10_0                      |         1|
+|33    |hw_fi_ilmb_bram_if_cntlr_0            |         1|
+|34    |hw_fi_ilmb_v10_0                      |         1|
+|35    |hw_fi_lmb_bram_0                      |         1|
++------+--------------------------------------+----------+
+
+Report Cell Usage: 
++------+-------------------------------------------+------+
+|      |Cell                                       |Count |
++------+-------------------------------------------+------+
+|1     |hw_fi_acc_ctrl_0_bbox                      |     1|
+|2     |hw_fi_acc_ctrl_1_bbox                      |     1|
+|3     |hw_fi_acc_ctrl_2_bbox                      |     1|
+|4     |hw_fi_acc_ctrl_3_bbox                      |     1|
+|5     |hw_fi_acc_ctrl_4_bbox                      |     1|
+|6     |hw_fi_acc_ctrl_5_bbox                      |     1|
+|7     |hw_fi_acc_ctrl_6_bbox                      |     1|
+|8     |hw_fi_axi_timebase_wdt_0_0_bbox            |     1|
+|9     |hw_fi_axi_uart16550_0_0_bbox               |     1|
+|10    |hw_fi_bram_0_bbox                          |     1|
+|11    |hw_fi_bram_1_bbox                          |     1|
+|12    |hw_fi_bram_2_bbox                          |     1|
+|13    |hw_fi_bram_3_bbox                          |     1|
+|14    |hw_fi_bram_4_bbox                          |     1|
+|15    |hw_fi_bram_5_bbox                          |     1|
+|16    |hw_fi_bram_6_bbox                          |     1|
+|17    |hw_fi_clk_wiz_0_0_bbox                     |     1|
+|18    |hw_fi_cpu_ctrl_0_bbox                      |     1|
+|19    |hw_fi_cpu_ctrl_1_bbox                      |     1|
+|20    |hw_fi_cpu_ctrl_2_bbox                      |     1|
+|21    |hw_fi_cpu_ctrl_3_bbox                      |     1|
+|22    |hw_fi_cpu_ctrl_4_bbox                      |     1|
+|23    |hw_fi_cpu_ctrl_5_bbox                      |     1|
+|24    |hw_fi_cpu_ctrl_6_bbox                      |     1|
+|25    |hw_fi_dlmb_bram_if_cntlr_0_bbox            |     1|
+|26    |hw_fi_dlmb_v10_0_bbox                      |     1|
+|27    |hw_fi_ilmb_bram_if_cntlr_0_bbox            |     1|
+|28    |hw_fi_ilmb_v10_0_bbox                      |     1|
+|29    |hw_fi_lmb_bram_0_bbox                      |     1|
+|30    |hw_fi_microblaze_riscv_0_0_bbox            |     1|
+|31    |hw_fi_microblaze_riscv_0_axi_intc_0_bbox   |     1|
+|32    |hw_fi_microblaze_riscv_0_axi_periph_0_bbox |     1|
+|33    |hw_fi_mldsa_accelerator_2_0_0_bbox         |     1|
+|34    |hw_fi_rst_clk_wiz_0_100M_0_bbox            |     1|
+|35    |hw_fi_skraft_clk_gate_0_0_bbox             |     1|
+|36    |IBUF                                       |     1|
+|37    |OBUF                                       |     1|
++------+-------------------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2300.156 ; gain = 1113.891
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:10 ; elapsed = 00:00:15 . Memory (MB): peak = 2300.156 ; gain = 1102.875
+Synthesis Optimization Complete : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2300.156 ; gain = 1113.891
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.031 . Memory (MB): peak = 2300.156 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2307.215 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1 instances were transformed.
+  IBUF => IBUF (IBUFCTRL, INBUF): 1 instance 
+
+Synth Design complete | Checksum: 8b464fb2
+INFO: [Common 17-83] Releasing license: Synthesis
+110 Infos, 108 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:18 ; elapsed = 00:00:40 . Memory (MB): peak = 2307.215 ; gain = 1707.891
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2307.215 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/synth_1/hw_fi_wrapper.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file hw_fi_wrapper_utilization_synth.rpt -pb hw_fi_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  1 19:32:22 2026...

@@ -1,0 +1,142 @@
+\chapter{Introduction}
+\label{chap:introduction}
+
+\section{Motivation}
+\label{sec:intro-motivation}
+
+In August 2024 the National Institute of Standards and Technology (NIST)
+published its first post-quantum cryptography standards: ML-KEM (FIPS~203),
+ML-DSA (FIPS~204) and SLH-DSA (FIPS~205)~\cite{fips203,fips204,fips205}. Embedded
+implementations and those on field-programmable gate arrays (FPGAs) are exposed
+to transient faults, for instance from radiation~\cite{baumann2005}. Signature
+implementations often sit in secure boot or firmware update, where the
+verification decision gates which code runs: a wrong decision either blocks a
+valid update or admits a modified one. 
+
+Radiation is a major source of transient faults in FPGAs whose configuration is held in static RAM (SRAM). Atmospheric
+neutrons, and in orbit protons and heavy ions, upset the configuration memory
+that defines the circuit (Section~\ref{sec:radiation-environments}). The upset
+rate of a system grows with altitude, by a factor of about 500 between sea level
+and a flight altitude of 40\,kft, and with the number of deployed
+devices~\cite{agiakatsikas2024tr}. Automotive, avionic, data-centre and space
+systems therefore operate at very different fault rates.
+
+This work studies the reliability of a hardware implementation of ML-DSA, the
+module-lattice signature scheme among the three standards. Fault attacks on
+ML-DSA have been studied extensively (Section~\ref{sec:related-attacks}),
+whereas the behaviour of an ML-DSA accelerator under random, radiation-induced
+faults has, to our knowledge, not been characterized
+(Section~\ref{sec:related-positioning}). ML-DSA suits this research because it
+is standardized, has compact keys and signatures compared with other
+post-quantum signatures, and protects safety-relevant operations such as
+signature verification at boot (Section~\ref{sec:algorithm-selection}).
+
+\section{Problem Statement and Scope}
+\label{sec:intro-problem}
+
+Can an ML-DSA accelerator on an SRAM-based FPGA be trusted to sign and verify
+correctly when single bits of its configuration or state are upset, and how
+often will it fail in a real deployment? FIPS~204 cannot answer this: it
+specifies the algorithm for an ideal machine, not for hardware that misbehaves.
+
+The subject is the open-source high-level synthesis (HLS) accelerator of the BSC-LOCA
+\texttt{PQC-\allowbreak Crystals-\allowbreak HLS-\allowbreak Accelerators}
+repository~\cite{bscloca2025hls}. An audit against FIPS~204 found that it
+implements the internal signing and verification functions of the standard,
+with the message representative of signing computed outside and deterministic
+signing only. FIPS~204 permits both options, but they leave the formatting of
+the message with its context string to software and rule out hedged signing. A
+revised version that formats the message on chip and takes the signing
+randomness as an input is used for all experiments
+(Chapter~\ref{chap:implementation}).
+
+The scope is reliability. The study does not model an adversary or assess
+exploitability. Each fault is classified by its effect on the outputs of the
+accelerator. Where an outcome has a security impact, such as an accepted
+modified signature, the text notes it and refers to the attack studies that
+measure such impacts.
+
+\section{Research Questions}
+\label{sec:intro-rq}
+
+The thesis addresses three research questions:
+\begin{description}
+  \item[RQ1] How vulnerable is the accelerator to single-bit upsets in its
+  configuration memory and its application memory
+  (Section~\ref{sec:reliability-memory}), and what failure rate follows at sea level, at the flight altitude of
+  40\,kft and in two orbits, a low Earth orbit (that of the International Space
+  Station) and a geostationary orbit, for one device and for fleets of 1{,}000
+  and 10{,}000 devices?
+  \item[RQ2] How much would the failure rate fall if the design were realized
+  as an application-specific integrated circuit (ASIC), which has no
+  configuration memory?
+  \item[RQ3] Where in the accelerator do the failures arise, by which mechanism,
+  and which changes to its logic and HLS description could protect it while
+  keeping its outputs those of FIPS~204?
+\end{description}
+Fault-injection campaigns on the board measure the vulnerability, and published
+cross-sections turn it into failure rates (Chapter~\ref{chap:methodology}). The
+answer to RQ2 follows from the results for the application memory
+(Sections~\ref{sec:asic} and~\ref{sec:fi-results-asic}). RQ3 is answered from the same campaigns, by
+attributing each failure to the logic that holds the flipped bit
+(Chapter~\ref{chap:protection}). The measures it proposes are not implemented.
+
+\section{Contributions}
+\label{sec:intro-contributions}
+
+\begin{enumerate}
+  \item A conformance audit of an open-source ML-DSA HLS accelerator against
+  FIPS~204, which found that it implements the internal functions and leaves
+  three steps of the external functions to its caller (the formatting of the
+  message with its context string, the message representative of signing and
+  the value $\mathrm{rnd}$ of hedged signing), and a revised accelerator that
+  takes these steps on chip, apart from generating $\mathrm{rnd}$, and whose
+  signatures are identical to those of an independent reference
+  implementation on the board (Chapter~\ref{chap:implementation}).
+  \item A fault-injection setup for the accelerator on a Kintex UltraScale FPGA:
+  an exclusive placement region that separates the accelerator from the
+  controlling processor system, the integration of the JTAG-controlled clock
+  gate of SK-RAFT that stops the fabric during injection, self-checking
+  firmware, and a host program that
+  injects faults, classifies their outcomes and restores the device unattended
+  (Chapters~\ref{chap:methodology} and~\ref{chap:implementation}).
+  \item Two fault-injection campaigns of 76{,}225 single-bit upsets, paired bit
+  by bit between the two timings: 40.26\% of the upsets of essential
+  configuration bits cause a failure, against 8.54 to 9.77\% for flip-flops,
+  1.39 to 1.87\% for block-RAM content, and 0.26\% for distributed RAM, which
+  fails only at during timing. Weighted by their number of bits, the essential
+  bits hold 99.3 to 99.5\% of the bits whose upset causes a failure. With the vendor's neutron cross-sections, one device fails once in 189
+  years at sea level and once in 138 days at 40\,kft. With the published orbit
+  rates of the device, it fails once in 61 days in the orbit of the
+  International Space Station and once in 7.2 days in a geostationary orbit. A
+  fleet of $N$ devices fails $N$ times as often, so 1{,}000 devices at sea level
+  fail once in 69 days (Chapter~\ref{chap:evaluation}).
+  \item An estimate, not a measurement, of the failure rate of an equivalent
+  ASIC, which has no configuration memory: in the same 20\,nm node it would
+  fail about 80 to 640 times less often than the FPGA at the same duty cycle, a
+  range set by its memories and by the unmeasured cross-section of its
+  flip-flops (Section~\ref{sec:fi-results-asic}).
+  \item A localization of the failures to register roles and dataflow streams,
+  and protection measures at the logic and HLS level derived from it: the
+  control registers of the stream FIFOs are 8.6\% of the flip-flops but cause
+  68 to 77\% of the flip-flop failures and fail alike at both timings. The
+  failures of the essential configuration bits have no such hot spot: they
+  arise mostly in the interconnect and split between signing and verification
+  as the logic does (Chapter~\ref{chap:protection}).
+\end{enumerate}
+
+\section{Structure of the Thesis}
+\label{sec:intro-structure}
+
+Chapter~\ref{chap:background} introduces ML-DSA, the upsets of SRAM-based FPGAs
+and the reliability metrics, and reviews related work.
+Chapter~\ref{chap:methodology} describes the platform, the fault model, the
+classification of outcomes and the analysis, and
+Chapter~\ref{chap:implementation} the conformance changes and the
+construction of the platform. Chapter~\ref{chap:evaluation} reports the
+resources, the fault-injection results, the failure rates of the FPGA and of an
+ASIC realization, and the limitations. Chapter~\ref{chap:protection} localizes
+the failures and derives protection measures, and
+Chapter~\ref{chap:conclusion} answers the research questions. The appendices
+give the statistical procedures, the validation of the setup, the build details
+and the starting points of the protection measures.

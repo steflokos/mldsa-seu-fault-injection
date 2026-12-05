@@ -1,0 +1,145 @@
+\chapter{Conclusion and Future Work}
+\label{chap:conclusion}
+
+This thesis measured how single-bit upsets affect an ML-DSA-44 accelerator on
+an SRAM-based FPGA. A conformance audit against FIPS~204 found that the
+open-source accelerator implements the internal functions of the standard, and
+three changes moved the formatting of the message and the message
+representative of signing on chip and made the signing randomness an input. The
+revised accelerator ran in an isolated region of a Kintex UltraScale
+device. Two campaigns injected 76{,}225 valid single-bit upsets into its four
+classes of state, one between operations and one inside them, and nearly every
+bit of the first campaign was injected again in the second. A qualification before each campaign and a
+control run without injection showed that the setup itself causes no failure
+(Section~\ref{sec:validation}). The results answer the three research
+questions as follows, and Section~\ref{sec:fi-limitations} lists what the method
+does not cover.
+
+\section{Answers to the Research Questions}
+\label{sec:rq-answers}
+
+\paragraph{RQ1.} The essential configuration bits are the most vulnerable class
+and dominate the failure rate: 40.26\% of their upsets cause a failure at idle
+timing and 39.26\% at during timing. The rate uses the idle value, because a
+configuration upset lasts until it is repaired. They contribute 99.0 to 99.2\%
+of the rate. Their
+failures are mostly lasting and silent: three quarters of their failing upsets
+corrupt an output, 87\% of these persistently, and 12.5\% of all their upsets
+release a signature that does not verify. The flip-flops of the design fail in
+8.54\% of their upsets at idle timing and in 9.77\% at during timing. The pairs
+of bits injected at both timings locate the difference in the datapath
+registers, which hold live data only while an operation runs, whereas the
+control registers fail alike at both timings. Weighted by their number of bits
+(Equation~\eqref{eq:reliability}), the flip-flops hold 0.1\% of the bits whose
+upset causes a failure, against 99.3 to 99.5\% for the essential bits.
+Block-RAM content fails in 1.39\% of its upsets at idle timing, all in the
+twiddle-factor tables, and in 1.87\% at during timing, when its FIFOs also hold
+data in flight. Distributed RAM fails only at during timing, in 0.26\% of its
+upsets. None of the sampled
+upsets made the accelerator accept a modified signature, which bounds the false-accept rate
+below $3.1\times10^{-4}$ per upset for the checks that the workload exercises.
+With the vendor's
+neutron cross-sections,
+one device fails once in 189 years at sea level and once in 138 days at
+40\,kft. With the published orbit rates of the device, it fails once in 61 days
+in the orbit of the International Space Station and once in 7.2 days in a
+geostationary orbit. At sea level a fleet of 1{,}000 devices fails once in 69
+days and a fleet of 10{,}000 about once a week (Table~\ref{tab:fi-rates}). Other low Earth orbits are not evaluated
+(Section~\ref{sec:radiation-environments}). Over the configuration RAM, the
+essential bits give a device vulnerability factor of 17.49\%, above the vendor's
+typical 5\% and worst case of 10\%, because the design is dense, all
+of its logic takes part in every operation, and the failure definition is
+strict.
+
+\paragraph{RQ2.} For an ASIC realization, only the terms of
+Equation~\eqref{eq:app-rate} that belong to the application memory remain
+(Section~\ref{sec:asic}). In the 20\,nm node of the FPGA, with the vendor's
+block-RAM cross-section for its SRAM and for its flip-flops, the ASIC would by
+this estimate fail at 0.94 to 7.35\,FIT at sea level, 82 to 643 times less
+often than the FPGA at the same duty cycle. The range depends on whether its
+constant tables are ROM or SRAM and on the timing
+(Section~\ref{sec:fi-results-asic}). One device at sea level would
+fail once in 15{,}500 to 122{,}000 years and a fleet of 1{,}000 devices at sea
+level once in 16 to 122 years. The flip-flop cross-section is an assumption, but even at
+ten times the SRAM value the ASIC stays at 16\,FIT or less, 39 times less than
+the FPGA rate, because 99\% of that rate comes from the configuration memory. In
+the 16\,nm FinFET node all rates fall by a further factor of about 4.5. In the
+orbit of the International Space Station the advantage is a factor of 107 to
+145, and in a geostationary orbit it shrinks to 44 to 59: relative to sea level, the
+rate per bit of the block RAM rises less than that of the configuration memory
+in the ISS orbit but about twice as much in the geostationary orbit.
+
+\paragraph{RQ3.} Most flip-flop failures arise in the control registers of
+the stream FIFOs: 8.6\% of the flip-flops cause 76.5\% of the flip-flop
+failures at idle timing, and they fail as often at during timing, because a
+shifted FIFO stays misaligned until the next reset, no matter when the shift
+occurs. Both the release of a signature and the verification decision fail
+open, so a shifted check stream releases invalid signatures. The corresponding
+path to a false
+accept follows from the source but was not observed
+(Chapter~\ref{chap:protection}). The datapath registers, 80\% of the
+flip-flops, fail rarely. They fail more often when struck while they hold live
+data, and then mostly for a single operation. Changes at the logic and HLS level follow
+from this: framed streams, fail-safe decisions, smaller FIFOs, a bounded
+signing loop and streams re-initialized per operation would turn most of the
+silent flip-flop failures into detected errors or limit them to one operation.
+Only a verification of each signature before its release covers the
+configuration bits, which carry 99\% of the rate. It would turn the invalid
+signatures behind about 186 of the 602\,FIT at sea level into detected errors,
+but not the different yet valid signatures. The configuration failures have no
+hot spot that a local measure could target: the interconnect carries about 80\%
+of them, its bits failing twice as often as those of the logic blocks, and they
+split between signing and verification as the logic does
+(Table~\ref{tab:ess-columns}). Removing configuration upsets needs
+measures at the level of the device. Implementing and measuring these measures
+is left to future work.
+
+\section{Future Work}
+\label{sec:future-work}
+
+\begin{itemize}
+  \item \emph{Implementing the protection measures.} Implementing the
+  measures of Chapter~\ref{chap:protection} in the accelerator and measuring
+  them on the board before and after, with the same classes and timings, would
+  show how much of their upper bound they reach and what they cost in area,
+  essential bits and time. Appendix~\ref{app:measures} gives the starting point
+  of each in the source. Verifying each signature before its release needs only
+  a change of the firmware and can be measured on the same bits.
+  \item \emph{Multi-cell upsets.} Injecting the multi-cell patterns observed on
+  the XCKU040 (Table~\ref{tab:xcku040-mcu}) as single events would extend the
+  fault model beyond the single-bit upset.
+  \item \emph{The struck operation.} A cycle counter on the board, latched when
+  the clock stops, would give the operation and cycle that a fault at during
+  timing struck, and with it the failure fraction per operation
+  (Section~\ref{sec:fi-limitations}).
+  \item \emph{Placement.} Implementing a build with different placer seeds would
+  give the spread of the essential-bit count and of the resources over
+  placements.
+  \item \emph{Vectors for single checks.} A reference signer that releases an
+  iteration rejected only by the norm check or only by the weight of the hint
+  would give modified signatures that exactly one check rejects, so that a
+  fault that disables that check becomes observable.
+\end{itemize}
+
+\section{Availability}
+\label{sec:availability}
+
+The artifacts of this thesis are public in the repository
+\url{https://github.com/steflokos/mldsa-seu-fault-injection}:
+\begin{itemize}
+  \item \texttt{paper}: the sources of this thesis;
+  \item \texttt{data}: the per-fault results of both campaigns, the
+  qualification runs of the setup and the reports of the HLS run and of the
+  four builds of Section~\ref{sec:soc-utilization};
+  \item \texttt{analysis\_scripts}: the scripts that compute every number of
+  Chapters~\ref{chap:evaluation} and~\ref{chap:protection} from these data;
+  \item \texttt{hardware}: the HLS source of the accelerator and the scripts
+  that regenerate the four Vivado projects;
+  \item \texttt{software}: the firmware, the host program and the input pool.
+\end{itemize}
+The code is released under the MIT licence, and the thesis and the data under
+CC~BY~4.0. The accelerator keeps the Solderpad Hardware License~0.51 of its
+upstream repository~\cite{bscloca2025hls}, and the files taken from the SK-RAFT
+client keep the Apache License~2.0. SK-RAFT, the fault-injection tool, is
+proprietary software of SOLIDKOSMOS~\cite{solidkosmos2026skraft} and is not part
+of the repository.

@@ -1,0 +1,560 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date              : Fri Nov 13 18:06:17 2026
+| Host              : <host> running 64-bit major release  (build 9200)
+| Command           : report_timing -max_paths 10 -file ./report/mldsa_accelerator_timing_paths_synth.rpt
+| Design            : bd_0_wrapper
+| Device            : xcku040-sfva784
+| Speed File        : -1  PRODUCTION 1.25 12-04-2018
+| Design State      : Synthesized
+| Temperature Grade : C
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             1.088ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/ENARDEN
+                            (rising edge-triggered cell RAMB18E2 clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.342ns  (logic 0.683ns (20.437%)  route 2.659ns (79.563%))
+  Logic Levels:           7  (LUT2=1 LUT6=6)
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     0.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.140     0.140 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/Q
+                         net (fo=37, unplaced)        0.439     0.579    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/i_254_reg_377_reg[7]
+                         LUT6 (Prop_LUT6_I0_O)        0.243     0.822 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2__16/O
+                         net (fo=4, unplaced)         0.298     1.120    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2__16_n_337
+                         LUT6 (Prop_LUT6_I3_O)        0.050     1.170 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_2__3/O
+                         net (fo=2, unplaced)         0.285     1.455    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/grp_keccak_squeezeVer_array_fu_2828_ap_done
+                         LUT2 (Prop_LUT2_I1_O)        0.050     1.505 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_1__12/O
+                         net (fo=2, unplaced)         0.285     1.790    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/D[1]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     1.840 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_190__2/O
+                         net (fo=1, unplaced)         0.285     2.125    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_190__2_n_337
+                         LUT6 (Prop_LUT6_I0_O)        0.050     2.175 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_83__3/O
+                         net (fo=1, unplaced)         0.285     2.460    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_83__3_n_337
+                         LUT6 (Prop_LUT6_I0_O)        0.050     2.510 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_20__2/O
+                         net (fo=4, unplaced)         0.298     2.808    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_681_3_fu_2856/WEBWE[0]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     2.858 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_681_3_fu_2856/ram_reg_bram_0_i_1__5/O
+                         net (fo=1, unplaced)         0.484     3.342    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_0
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/ENARDEN
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     5.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ap_clk
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/CLKARDCLK
+                         clock pessimism              0.000     5.000    
+                         clock uncertainty           -0.035     4.965    
+                         RAMB18E2 (Setup_RAMB18E2_CLKARDCLK_ENARDEN)
+                                                     -0.535     4.430    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0
+  -------------------------------------------------------------------
+                         required time                          4.430    
+                         arrival time                          -3.342    
+  -------------------------------------------------------------------
+                         slack                                  1.088    
+
+Slack (MET) :             1.088ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0/ENARDEN
+                            (rising edge-triggered cell RAMB18E2 clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.342ns  (logic 0.683ns (20.437%)  route 2.659ns (79.563%))
+  Logic Levels:           7  (LUT2=1 LUT6=6)
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     0.000    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.140     0.140 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/Q
+                         net (fo=37, unplaced)        0.439     0.579    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/i_254_reg_377_reg[7]
+                         LUT6 (Prop_LUT6_I0_O)        0.243     0.822 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2/O
+                         net (fo=4, unplaced)         0.298     1.120    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2_n_337
+                         LUT6 (Prop_LUT6_I3_O)        0.050     1.170 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_2__0/O
+                         net (fo=2, unplaced)         0.285     1.455    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/grp_keccak_squeezeVer_array_fu_2828_ap_done
+                         LUT2 (Prop_LUT2_I0_O)        0.050     1.505 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_1__1/O
+                         net (fo=2, unplaced)         0.285     1.790    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_4[2]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     1.840 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_186__1/O
+                         net (fo=1, unplaced)         0.285     2.125    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_186__1_n_337
+                         LUT6 (Prop_LUT6_I0_O)        0.050     2.175 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_80__0/O
+                         net (fo=1, unplaced)         0.285     2.460    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_80__0_n_337
+                         LUT6 (Prop_LUT6_I1_O)        0.050     2.510 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_20__0/O
+                         net (fo=4, unplaced)         0.298     2.808    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_challengeVer_Pipeline_VITIS_LOOP_681_3_fu_2856/WEBWE[0]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     2.858 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_challengeVer_Pipeline_VITIS_LOOP_681_3_fu_2856/ram_reg_bram_0_i_1__1/O
+                         net (fo=1, unplaced)         0.484     3.342    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0_0
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0/ENARDEN
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     5.000    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ap_clk
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0/CLKARDCLK
+                         clock pessimism              0.000     5.000    
+                         clock uncertainty           -0.035     4.965    
+                         RAMB18E2 (Setup_RAMB18E2_CLKARDCLK_ENARDEN)
+                                                     -0.535     4.430    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0
+  -------------------------------------------------------------------
+                         required time                          4.430    
+                         arrival time                          -3.342    
+  -------------------------------------------------------------------
+                         slack                                  1.088    
+
+Slack (MET) :             1.139ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/ap_CS_fsm_reg[9]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/ADDRBWRADDR[5]
+                            (rising edge-triggered cell RAMB18E2 clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.289ns  (logic 0.917ns (27.881%)  route 2.372ns (72.119%))
+  Logic Levels:           7  (LUT6=7)
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     0.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/ap_CS_fsm_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.140     0.140 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/ap_CS_fsm_reg[9]/Q
+                         net (fo=8, unplaced)         0.404     0.544    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/Q[9]
+                         LUT6 (Prop_LUT6_I0_O)        0.243     0.787 f  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_347/O
+                         net (fo=1, unplaced)         0.288     1.075    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_347_n_337
+                         LUT6 (Prop_LUT6_I1_O)        0.167     1.242 f  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_335__0/O
+                         net (fo=1, unplaced)         0.288     1.530    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_335__0_n_337
+                         LUT6 (Prop_LUT6_I2_O)        0.167     1.697 f  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_320__0/O
+                         net (fo=1, unplaced)         0.285     1.982    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_320__0_n_337
+                         LUT6 (Prop_LUT6_I3_O)        0.050     2.032 f  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_275__0/O
+                         net (fo=1, unplaced)         0.285     2.317    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_275__0_n_337
+                         LUT6 (Prop_LUT6_I2_O)        0.050     2.367 f  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_185__1/O
+                         net (fo=1, unplaced)         0.285     2.652    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_185__1_n_337
+                         LUT6 (Prop_LUT6_I2_O)        0.050     2.702 f  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_79__2/O
+                         net (fo=1, unplaced)         0.285     2.987    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_79__2_n_337
+                         LUT6 (Prop_LUT6_I2_O)        0.050     3.037 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_16__2/O
+                         net (fo=1, unplaced)         0.252     3.289    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0_i_16__2_n_337
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/ADDRBWRADDR[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     5.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ap_clk
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/CLKBWRCLK
+                         clock pessimism              0.000     5.000    
+                         clock uncertainty           -0.035     4.965    
+                         RAMB18E2 (Setup_RAMB18E2_CLKBWRCLK_ADDRBWRADDR[5])
+                                                     -0.537     4.428    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0
+  -------------------------------------------------------------------
+                         required time                          4.428    
+                         arrival time                          -3.289    
+  -------------------------------------------------------------------
+                         slack                                  1.139    
+
+Slack (MET) :             1.169ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/WEA[0]
+                            (rising edge-triggered cell RAMB18E2 clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.103ns  (logic 0.683ns (22.011%)  route 2.420ns (77.989%))
+  Logic Levels:           7  (LUT2=1 LUT6=6)
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     0.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.140     0.140 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/Q
+                         net (fo=37, unplaced)        0.439     0.579    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/i_254_reg_377_reg[7]
+                         LUT6 (Prop_LUT6_I0_O)        0.243     0.822 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2__16/O
+                         net (fo=4, unplaced)         0.298     1.120    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2__16_n_337
+                         LUT6 (Prop_LUT6_I3_O)        0.050     1.170 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_2__3/O
+                         net (fo=2, unplaced)         0.285     1.455    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/grp_keccak_squeezeVer_array_fu_2828_ap_done
+                         LUT2 (Prop_LUT2_I1_O)        0.050     1.505 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_1__12/O
+                         net (fo=2, unplaced)         0.285     1.790    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/D[1]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     1.840 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_190__2/O
+                         net (fo=1, unplaced)         0.285     2.125    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_190__2_n_337
+                         LUT6 (Prop_LUT6_I0_O)        0.050     2.175 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_83__3/O
+                         net (fo=1, unplaced)         0.285     2.460    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_83__3_n_337
+                         LUT6 (Prop_LUT6_I0_O)        0.050     2.510 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_20__2/O
+                         net (fo=4, unplaced)         0.298     2.808    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_681_3_fu_2856/WEBWE[0]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     2.858 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_681_3_fu_2856/ram_reg_bram_0_i_19__2/O
+                         net (fo=2, unplaced)         0.245     3.103    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/WEA[0]
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/WEA[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     5.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ap_clk
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/CLKARDCLK
+                         clock pessimism              0.000     5.000    
+                         clock uncertainty           -0.035     4.965    
+                         RAMB18E2 (Setup_RAMB18E2_CLKARDCLK_WEA[0])
+                                                     -0.693     4.272    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0
+  -------------------------------------------------------------------
+                         required time                          4.272    
+                         arrival time                          -3.103    
+  -------------------------------------------------------------------
+                         slack                                  1.169    
+
+Slack (MET) :             1.169ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0/WEA[0]
+                            (rising edge-triggered cell RAMB18E2 clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.103ns  (logic 0.683ns (22.011%)  route 2.420ns (77.989%))
+  Logic Levels:           7  (LUT2=1 LUT6=6)
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     0.000    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.140     0.140 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/Q
+                         net (fo=37, unplaced)        0.439     0.579    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/i_254_reg_377_reg[7]
+                         LUT6 (Prop_LUT6_I0_O)        0.243     0.822 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2/O
+                         net (fo=4, unplaced)         0.298     1.120    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2_n_337
+                         LUT6 (Prop_LUT6_I3_O)        0.050     1.170 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_2__0/O
+                         net (fo=2, unplaced)         0.285     1.455    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/grp_keccak_squeezeVer_array_fu_2828_ap_done
+                         LUT2 (Prop_LUT2_I0_O)        0.050     1.505 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_1__1/O
+                         net (fo=2, unplaced)         0.285     1.790    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_4[2]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     1.840 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_186__1/O
+                         net (fo=1, unplaced)         0.285     2.125    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_186__1_n_337
+                         LUT6 (Prop_LUT6_I0_O)        0.050     2.175 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_80__0/O
+                         net (fo=1, unplaced)         0.285     2.460    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_80__0_n_337
+                         LUT6 (Prop_LUT6_I1_O)        0.050     2.510 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_20__0/O
+                         net (fo=4, unplaced)         0.298     2.808    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_challengeVer_Pipeline_VITIS_LOOP_681_3_fu_2856/WEBWE[0]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     2.858 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_challengeVer_Pipeline_VITIS_LOOP_681_3_fu_2856/ram_reg_bram_0_i_19__0/O
+                         net (fo=2, unplaced)         0.245     3.103    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/WEA[0]
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0/WEA[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     5.000    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ap_clk
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0/CLKARDCLK
+                         clock pessimism              0.000     5.000    
+                         clock uncertainty           -0.035     4.965    
+                         RAMB18E2 (Setup_RAMB18E2_CLKARDCLK_WEA[0])
+                                                     -0.693     4.272    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0
+  -------------------------------------------------------------------
+                         required time                          4.272    
+                         arrival time                          -3.103    
+  -------------------------------------------------------------------
+                         slack                                  1.169    
+
+Slack (MET) :             1.174ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/WEA[1]
+                            (rising edge-triggered cell RAMB18E2 clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.098ns  (logic 0.683ns (22.046%)  route 2.415ns (77.954%))
+  Logic Levels:           7  (LUT2=1 LUT6=6)
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     0.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.140     0.140 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/Q
+                         net (fo=37, unplaced)        0.439     0.579    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/i_254_reg_377_reg[7]
+                         LUT6 (Prop_LUT6_I0_O)        0.243     0.822 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2__16/O
+                         net (fo=4, unplaced)         0.298     1.120    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2__16_n_337
+                         LUT6 (Prop_LUT6_I3_O)        0.050     1.170 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_2__3/O
+                         net (fo=2, unplaced)         0.285     1.455    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/grp_keccak_squeezeVer_array_fu_2828_ap_done
+                         LUT2 (Prop_LUT2_I1_O)        0.050     1.505 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_1__12/O
+                         net (fo=2, unplaced)         0.285     1.790    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/D[1]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     1.840 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_190__2/O
+                         net (fo=1, unplaced)         0.285     2.125    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_190__2_n_337
+                         LUT6 (Prop_LUT6_I0_O)        0.050     2.175 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_83__3/O
+                         net (fo=1, unplaced)         0.285     2.460    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_83__3_n_337
+                         LUT6 (Prop_LUT6_I0_O)        0.050     2.510 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_671_1_fu_2850/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_20__2/O
+                         net (fo=4, unplaced)         0.298     2.808    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_681_3_fu_2856/WEBWE[0]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     2.858 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_challengeVer_139_Pipeline_VITIS_LOOP_681_3_fu_2856/ram_reg_bram_0_i_19__2/O
+                         net (fo=2, unplaced)         0.240     3.098    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/WEA[0]
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/WEA[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     5.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ap_clk
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0/CLKARDCLK
+                         clock pessimism              0.000     5.000    
+                         clock uncertainty           -0.035     4.965    
+                         RAMB18E2 (Setup_RAMB18E2_CLKARDCLK_WEA[1])
+                                                     -0.693     4.272    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0
+  -------------------------------------------------------------------
+                         required time                          4.272    
+                         arrival time                          -3.098    
+  -------------------------------------------------------------------
+                         slack                                  1.174    
+
+Slack (MET) :             1.174ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0/WEA[1]
+                            (rising edge-triggered cell RAMB18E2 clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.098ns  (logic 0.683ns (22.046%)  route 2.415ns (77.954%))
+  Logic Levels:           7  (LUT2=1 LUT6=6)
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     0.000    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.140     0.140 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/i_fu_110_reg[7]/Q
+                         net (fo=37, unplaced)        0.439     0.579    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/i_254_reg_377_reg[7]
+                         LUT6 (Prop_LUT6_I0_O)        0.243     0.822 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2/O
+                         net (fo=4, unplaced)         0.298     1.120    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_i_2_n_337
+                         LUT6 (Prop_LUT6_I3_O)        0.050     1.170 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_2__0/O
+                         net (fo=2, unplaced)         0.285     1.455    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/grp_keccak_squeezeVer_array_fu_2828_ap_done
+                         LUT2 (Prop_LUT2_I0_O)        0.050     1.505 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_keccak_squeezeVer_array_fu_2828/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[7]_i_1__1/O
+                         net (fo=2, unplaced)         0.285     1.790    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_4[2]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     1.840 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_186__1/O
+                         net (fo=1, unplaced)         0.285     2.125    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_186__1_n_337
+                         LUT6 (Prop_LUT6_I0_O)        0.050     2.175 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_80__0/O
+                         net (fo=1, unplaced)         0.285     2.460    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_80__0_n_337
+                         LUT6 (Prop_LUT6_I1_O)        0.050     2.510 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/ram_reg_bram_0_i_20__0/O
+                         net (fo=4, unplaced)         0.298     2.808    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_challengeVer_Pipeline_VITIS_LOOP_681_3_fu_2856/WEBWE[0]
+                         LUT6 (Prop_LUT6_I5_O)        0.050     2.858 r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_challengeVer_Pipeline_VITIS_LOOP_681_3_fu_2856/ram_reg_bram_0_i_19__0/O
+                         net (fo=2, unplaced)         0.240     3.098    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/WEA[0]
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0/WEA[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     5.000    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ap_clk
+                         RAMB18E2                                     r  bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0/CLKARDCLK
+                         clock pessimism              0.000     5.000    
+                         clock uncertainty           -0.035     4.965    
+                         RAMB18E2 (Setup_RAMB18E2_CLKARDCLK_WEA[1])
+                                                     -0.693     4.272    bd_0_i/hls_inst/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0
+  -------------------------------------------------------------------
+                         required time                          4.272    
+                         arrival time                          -3.098    
+  -------------------------------------------------------------------
+                         slack                                  1.174    
+
+Slack (MET) :             1.311ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[12]/CE
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.599ns  (logic 1.877ns (52.153%)  route 1.722ns (47.847%))
+  Logic Levels:           4  (LUT4=3 LUT5=1)
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     0.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/ap_clk
+                         RAMB36E2                                     r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+                         RAMB36E2 (Prop_RAMB36E2_CLKBWRCLK_DOUTBDOUT[15])
+                                                      1.464     1.464 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0/DOUTBDOUT[15]
+                         net (fo=1, unplaced)         0.462     1.926    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/s_h_h_dout[15]
+                         LUT4 (Prop_LUT4_I1_O)        0.146     2.072 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_6/O
+                         net (fo=1, unplaced)         0.285     2.357    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_6_n_337
+                         LUT5 (Prop_LUT5_I4_O)        0.050     2.407 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_2/O
+                         net (fo=1, unplaced)         0.288     2.695    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_2_n_337
+                         LUT4 (Prop_LUT4_I0_O)        0.167     2.862 f  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_1/O
+                         net (fo=2, unplaced)         0.285     3.147    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/icmp_ln2869_fu_272_p2[0]
+                         LUT4 (Prop_LUT4_I3_O)        0.050     3.197 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126[0]_i_1/O
+                         net (fo=32, unplaced)        0.402     3.599    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[12]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     5.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[12]/C
+                         clock pessimism              0.000     5.000    
+                         clock uncertainty           -0.035     4.965    
+                         FDRE (Setup_FDRE_C_CE)      -0.055     4.910    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[12]
+  -------------------------------------------------------------------
+                         required time                          4.910    
+                         arrival time                          -3.599    
+  -------------------------------------------------------------------
+                         slack                                  1.311    
+
+Slack (MET) :             1.311ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[13]/CE
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.599ns  (logic 1.877ns (52.153%)  route 1.722ns (47.847%))
+  Logic Levels:           4  (LUT4=3 LUT5=1)
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     0.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/ap_clk
+                         RAMB36E2                                     r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+                         RAMB36E2 (Prop_RAMB36E2_CLKBWRCLK_DOUTBDOUT[15])
+                                                      1.464     1.464 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0/DOUTBDOUT[15]
+                         net (fo=1, unplaced)         0.462     1.926    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/s_h_h_dout[15]
+                         LUT4 (Prop_LUT4_I1_O)        0.146     2.072 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_6/O
+                         net (fo=1, unplaced)         0.285     2.357    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_6_n_337
+                         LUT5 (Prop_LUT5_I4_O)        0.050     2.407 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_2/O
+                         net (fo=1, unplaced)         0.288     2.695    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_2_n_337
+                         LUT4 (Prop_LUT4_I0_O)        0.167     2.862 f  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_1/O
+                         net (fo=2, unplaced)         0.285     3.147    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/icmp_ln2869_fu_272_p2[0]
+                         LUT4 (Prop_LUT4_I3_O)        0.050     3.197 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126[0]_i_1/O
+                         net (fo=32, unplaced)        0.402     3.599    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[13]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     5.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[13]/C
+                         clock pessimism              0.000     5.000    
+                         clock uncertainty           -0.035     4.965    
+                         FDRE (Setup_FDRE_C_CE)      -0.055     4.910    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[13]
+  -------------------------------------------------------------------
+                         required time                          4.910    
+                         arrival time                          -3.599    
+  -------------------------------------------------------------------
+                         slack                                  1.311    
+
+Slack (MET) :             1.311ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[14]/CE
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.599ns  (logic 1.877ns (52.153%)  route 1.722ns (47.847%))
+  Logic Levels:           4  (LUT4=3 LUT5=1)
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     0.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/ap_clk
+                         RAMB36E2                                     r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+                         RAMB36E2 (Prop_RAMB36E2_CLKBWRCLK_DOUTBDOUT[15])
+                                                      1.464     1.464 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0/DOUTBDOUT[15]
+                         net (fo=1, unplaced)         0.462     1.926    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/s_h_h_dout[15]
+                         LUT4 (Prop_LUT4_I1_O)        0.146     2.072 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_6/O
+                         net (fo=1, unplaced)         0.285     2.357    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_6_n_337
+                         LUT5 (Prop_LUT5_I4_O)        0.050     2.407 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_2/O
+                         net (fo=1, unplaced)         0.288     2.695    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_2_n_337
+                         LUT4 (Prop_LUT4_I0_O)        0.167     2.862 f  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/icmp_ln2869_reg_845[0]_i_1/O
+                         net (fo=2, unplaced)         0.285     3.147    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/icmp_ln2869_fu_272_p2[0]
+                         LUT4 (Prop_LUT4_I3_O)        0.050     3.197 r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126[0]_i_1/O
+                         net (fo=32, unplaced)        0.402     3.599    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[14]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=199874, unset)       0.000     5.000    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[14]/C
+                         clock pessimism              0.000     5.000    
+                         clock uncertainty           -0.035     4.965    
+                         FDRE (Setup_FDRE_C_CE)      -0.055     4.910    bd_0_i/hls_inst/U0/grp_dataflow_fu_864/pack_sig_U0/grp_pack_sig_Pipeline_VITIS_LOOP_2866_3_VITIS_LOOP_2867_4_fu_66/k_fu_126_reg[14]
+  -------------------------------------------------------------------
+                         required time                          4.910    
+                         arrival time                          -3.599    
+  -------------------------------------------------------------------
+                         slack                                  1.311    
+
+
+
+

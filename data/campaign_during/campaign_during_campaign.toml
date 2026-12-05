@@ -1,0 +1,77 @@
+# Campaign "during_all": every class of the accelerator at DURING timing (the clock stopped at a random moment between 5 %
+# and 95 % of a running burst, so the fault lands at a random cycle of an operation). Its twin is idle_all.toml.
+# Host 3.5.3 (2026-12-03): the stop reaches the board 0.6-1.5 ms after the host's moment, so the moment is drawn
+# skraft.stop_lead_ms (1.5) earlier, and a stop that came after the burst is marked during-late and replaced (seen with the
+# clock stopped). The seed-42 run of host 3.5.1 (results\2026-12-03_0328_during_all) had 12.5 % of its stops after the
+# burst, unflagged (documentation/review/2026-12-03_seed42_campaign_review.md, S01); a during folder of an earlier host is
+# not resumed or topped up.
+#   python fi.py pool campaigns\during_all.toml --golden    once per design: the pool's golden run (Q16 needs it)
+#   python fi.py selftest --qualify                           once per design and server version (Q0-Q17, ~1 h); the
+#                                                             campaign does not start until it has passed (host 3.5.0)
+#   python fi.py campaign campaigns\during_all.toml --dry     resolved config, n of N per class, time; writes nothing
+#   python fi.py campaign campaigns\during_all.toml           results\<YYYY-MM-DD_HHMM>_during_all\
+#   python fi.py campaign --resume ..\..\..\results\<YYYY-MM-DD_HHMM>_during_all
+# Sizes: Leveugle (95 %, e = 1 %, p = 0.5) for every class (all statistical, 2026-11-21): at during timing a fault is a
+# bit AND an instant, so the population is infinite and n = 9,604 for each. The ff draw is the first 9,604 positions of
+# the same seeded stream as the idle sample (about 9,071 since host 3.4.0), so the idle sample pairs bit for bit
+# (thesis, paired comparison); so does bram (9,604 here, the idle sample 9,588 is its first part).
+# Reads inside a running burst (documentation/campaign.md, D9): block RAM is in this campaign since host 3.4.0
+# (2026-12-01). The FI build holds every block-RAM port (scripts/bram_hold/bram_doreg_pass.tcl), and on it 0 of 7,999
+# mid-burst reads and read-flip-read sequences broke a burst (_mldsa_work/bram_safe_pretest, run_2026-12-01_2107); on the
+# first FI build such reads broke ~3 % of bursts by themselves. Since host 3.5.0 a bram fault only injects inside the
+# stop (the server masks block-RAM readback, so nothing is read) and is flipped back once after the burst; the planner
+# refuses bram here on a build with unheld ports. The flip-flops have no capture check, and the ess observer reads the
+# column before and after the burst.
+# Nothing runs until a selftest --qualify of this design on this server version has passed every test it needs (host
+# 3.5.0, campaign.require_qualification): Q4 (a stop inside an operation is invisible), Q10 and Q12 (bram), Q13 (ff),
+# Q14 to Q17. 2 h 42 min on server 1.0.3 without bram (2026-11-22_1601_during_all); Q16 gives the hours on the server
+# in use.
+
+[campaign]
+name = "during_all"
+description = "All classes of the accelerator at during timing: ess, ff, lutram and bram by the formula (seed 42)"
+seed = 42
+timing = "during"
+max_hours = 64
+audit_every = 1000
+
+[sampling]
+confidence = 0.95
+margin = 0.01
+p = 0.5
+
+[workload]            # what the board runs while each fault is in place (documentation/campaign.md, D1-D5)
+signs = 4             # 4 sets of sign + verify + tampered verify: one round over the 4 vectors (D1)
+verifies = 4          # verifications of the valid signature (must accept)
+negatives = 4         # tampered verifies: one flipped bit, must be rejected (false accepts, D2)
+order = "interleaved" # one burst, per vector S V N (D5)
+pool = "sw/host/pools/pool_42_64x64.json"   # every fault its own key and 4 messages (D3, D4); golden run first (D7)
+pool_seed = 42        # the pool's keys and messages (rebuilt with seed 42 on 2026-12-02; was 20261119)
+# Equal counts are not equal time: a sign takes ~3 verifies, so about 60 % of the busy time is signing.
+
+[recovery]
+# The reset before every fault (documentation/campaign.md, D11; host 3.2.0): reset, the fault's inputs, the watchdog and
+# one clean check burst, then the injection. The runs of 2026-11-21 (without it) let idle flip-flop faults whose
+# post-check was clean pass hidden state on to later faults (documentation/results_campaigns.md). About 0.25 s per fault.
+reset_before_fault = true
+# Flip an injected LUT-RAM bit back after the post-check, as the SK-RAFT client's own campaign does with every injected
+# bit (manual 1.3, section 5.4; application_examples/test_neo_hardened). Host 3.2.0.
+lutram_flipback = true
+
+[classes.ess]
+mode = "formula"
+observe = true        # column read before and after the burst (never inside it): keeps the frame-restore step
+
+[classes.ff]
+mode = "formula"      # 9,604 of the 163,153 design flip-flops (host 3.4.0: without the FI build's hold, enable and DO_REG
+                      # registers), each at a random moment of a burst (until 2026-11-21: "all")
+observe = false       # a capture would be a readback inside the running burst (D9); the idle campaign has the checks
+
+[classes.lutram]
+mode = "formula"
+observe = false       # readback cannot see LUT-RAM: the design is the only observer
+
+[classes.bram]
+mode = "formula"      # 9,604, each at a random moment of a burst (host 3.4.0)
+observe = false       # host 3.5.0: the server masks block-RAM content readback; the injection alone runs inside the stop,
+                      # and one blind flip-back after the burst (Runner._repair); Q10, Q12 and Q16 prove it

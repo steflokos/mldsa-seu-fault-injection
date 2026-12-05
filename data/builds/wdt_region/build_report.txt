@@ -1,0 +1,68 @@
+# cd thesis\mldsa_mbv; python -I scripts\build_report.py wdt=hw_wdt\hw_wdt.runs\impl_1 floor=hw_floor\hw_floor.runs\impl_1 --ref wdt --ip-params --netlist
+
+== FLOW (a difference here makes the builds not comparable)
+                        wdt                                           floor                                         
+Vivado                  v2025.2 6299465                               v2025.2 6299465                               
+run started             Sat Nov 14 08:02:57 2026                      Sat Nov 14 11:31:25 2026                      
+synth_design            synth_design -part xcku040-sfva784-1-c        synth_design -part xcku040-sfva784-1-c        
+incremental synthesis   no                                            no                                            
+link_design             -top <top>_wrapper -part xcku040-sfva784-1-c  -top <top>_wrapper -part xcku040-sfva784-1-c  
+opt_design              -directive ExploreWithRemap                   -directive ExploreWithRemap                   
+place_design            (defaults)                                    (defaults)                                    
+phys_opt_design         (defaults) | (defaults)                       (defaults) | (defaults)                       
+route_design            (defaults)                                    (defaults)                                    
+write_bitstream         -force <top>_wrapper.bit                      -force <top>_wrapper.bit                      
+phys_opt result         no violation, netlist unchanged               no violation, netlist unchanged               
+set_param (non-benign)  general.usePosixSpawnForFork 1                general.usePosixSpawnForFork 1                
+
+== CONSTRAINT FILES (differences are expected only where a feature is under test)
+                wdt                            floor                          
+impl read_xdc   config.xdc                     config.xdc, soc_floorplan.xdc     <-- differs
+synth read_xdc  config.xdc, dont_touch.xdc     config.xdc, dont_touch.xdc     
+
+== RESULTS (utilization = post-place report, timing/power = post-route)
+                     wdt                   floor                 
+CLB LUTs             179653                179604                   <-- differs
+  LUT as logic       153576                153527                   <-- differs
+  LUT as dist. RAM   20232                 20232                 
+  LUT as SRL         5845                  5845                  
+CLB registers        166464                166464                
+BRAM tiles           178.5                 178.5                 
+  RAMB36 / RAMB18    116 / 125             116 / 125             
+DSP                  812                   812                   
+CARRY8               3912                  3912                  
+control sets         5019                  5019                  
+WNS / WHS (ns)       0.385 / 0.029         0.376 / 0.029            <-- differs
+endpoints (failing)  680304 (0)            680304 (0)            
+power total (W)      4.697                 4.655                    <-- differs
+  dynamic            4.156                 4.115                    <-- differs
+  static             0.541                 0.540                    <-- differs
+  Tj (C)             35.2                  35.1                     <-- differs
+  confidence         Medium                Medium                
+  signals            1.844                 1.797                    <-- differs
+  CLB logic          1.199                 1.201                    <-- differs
+  clocks             0.351                 0.351                 
+  block RAM          0.460                 0.462                    <-- differs
+essential bits       47,405,553 (46.00%)   47,450,624 (46.05%)      <-- differs
+unrouted nets        0                     0                     
+methodology          ULMTCS-1:1 CLKC-55:1  ULMTCS-1:1 CLKC-55:1  
+
+== IP PARAMETERS vs reference 'wdt' (resolved .xci values)
+-- floor: 34 cells (reference 34); only here: []; only in reference: []
+   clk_wiz_0: m:c_component_name hw_floor_clk_wiz_0_0->hw_wdt_clk_wiz_0_0
+   mbox_ctx/bram: c:MEM_FILE hw_floor_bram_6.mem->hw_wdt_bram_6.mem; m:C_INIT_FILE hw_floor_bram_6.mem->hw_wdt_bram_6.mem
+   mbox_m/bram: c:MEM_FILE hw_floor_bram_0.mem->hw_wdt_bram_0.mem; m:C_INIT_FILE hw_floor_bram_0.mem->hw_wdt_bram_0.mem
+   mbox_out/bram: c:MEM_FILE hw_floor_bram_4.mem->hw_wdt_bram_4.mem; m:C_INIT_FILE hw_floor_bram_4.mem->hw_wdt_bram_4.mem
+   mbox_pk/bram: c:MEM_FILE hw_floor_bram_3.mem->hw_wdt_bram_3.mem; m:C_INIT_FILE hw_floor_bram_3.mem->hw_wdt_bram_3.mem
+   mbox_rnd/bram: c:MEM_FILE hw_floor_bram_5.mem->hw_wdt_bram_5.mem; m:C_INIT_FILE hw_floor_bram_5.mem->hw_wdt_bram_5.mem
+   mbox_sig/bram: c:MEM_FILE hw_floor_bram_1.mem->hw_wdt_bram_1.mem; m:C_INIT_FILE hw_floor_bram_1.mem->hw_wdt_bram_1.mem
+   mbox_sk/bram: c:MEM_FILE hw_floor_bram_2.mem->hw_wdt_bram_2.mem; m:C_INIT_FILE hw_floor_bram_2.mem->hw_wdt_bram_2.mem
+   microblaze_riscv_0: m:C_INSTANCE hw_floor_microblaze_riscv_0_0->hw_wdt_microblaze_riscv_0_0
+   microblaze_riscv_0_axi_intc: m:C_INSTANCE hw_floor_microblaze_riscv_0_axi_intc_0->hw_wdt_microblaze_riscv_0_axi_intc_0
+   microblaze_riscv_0_local_memory/lmb_bram: c:MEM_FILE hw_floor_lmb_bram_0.mem->hw_wdt_lmb_bram_0.mem; m:C_INIT_FILE hw_floor_lmb_bram_0.mem->hw_wdt_lmb_bram_0.mem
+
+== ACCELERATOR NETLIST (synthesized out of context; equal counts = same design)
+  wdt          373076 instances, 2213 cells, 912482 nets
+  floor        373076 instances, 2213 cells, 912482 nets
+
+FLOW IDENTICAL

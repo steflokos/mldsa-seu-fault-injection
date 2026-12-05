@@ -1,0 +1,1032 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sat Nov 14 08:02:57 2026
+# Process ID         : 28396
+# Current directory  : <thesis>/mldsa_mbv/hw_wdt/hw_wdt.runs/impl_1
+# Command line       : vivado.exe -log hw_wdt_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source hw_wdt_wrapper.tcl -notrace
+# Log file           : <thesis>/mldsa_mbv/hw_wdt/hw_wdt.runs/impl_1/hw_wdt_wrapper.vdi
+# Journal file       : <thesis>/mldsa_mbv/hw_wdt/hw_wdt.runs/impl_1\vivado.jou
+# Running On         : <host>
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 9 285H
+# CPU Frequency      : 3686 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33820 MB
+# Swap memory        : 5100 MB
+# Total Virtual      : 38920 MB
+# Available Virtual  : 22725 MB
+#-----------------------------------------------------------
+source hw_wdt_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '<thesis>/mldsa_mbv/hls/hlsIntegration/mldsa/mldsa2/impl/ip/xilinx_com_hls_mldsa_accelerator_2_1_0'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2025.2/Vivado/data/ip'.
+add_files: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 686.707 ; gain = 141.035
+Command: link_design -top hw_wdt_wrapper -part xcku040-sfva784-1-c
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xcku040-sfva784-1-c
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_axi_timebase_wdt_0_0/hw_wdt_axi_timebase_wdt_0_0.dcp' for cell 'hw_wdt_i/axi_timebase_wdt_0'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_axi_uart16550_0_0/hw_wdt_axi_uart16550_0_0.dcp' for cell 'hw_wdt_i/axi_uart16550_0'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_clk_wiz_0_0/hw_wdt_clk_wiz_0_0.dcp' for cell 'hw_wdt_i/clk_wiz_0'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.dcp' for cell 'hw_wdt_i/microblaze_riscv_0'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_axi_intc_0/hw_wdt_microblaze_riscv_0_axi_intc_0.dcp' for cell 'hw_wdt_i/microblaze_riscv_0_axi_intc'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_axi_periph_0/hw_wdt_microblaze_riscv_0_axi_periph_0.dcp' for cell 'hw_wdt_i/microblaze_riscv_0_axi_periph'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_mldsa_accelerator_2_0_0/hw_wdt_mldsa_accelerator_2_0_0.dcp' for cell 'hw_wdt_i/mldsa_accelerator_2_0'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_rst_clk_wiz_0_100M_0/hw_wdt_rst_clk_wiz_0_100M_0.dcp' for cell 'hw_wdt_i/rst_clk_wiz_0_100M'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_acc_ctrl_6/hw_wdt_acc_ctrl_6.dcp' for cell 'hw_wdt_i/mbox_ctx/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_bram_6/hw_wdt_bram_6.dcp' for cell 'hw_wdt_i/mbox_ctx/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_cpu_ctrl_6/hw_wdt_cpu_ctrl_6.dcp' for cell 'hw_wdt_i/mbox_ctx/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_acc_ctrl_0/hw_wdt_acc_ctrl_0.dcp' for cell 'hw_wdt_i/mbox_m/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_bram_0/hw_wdt_bram_0.dcp' for cell 'hw_wdt_i/mbox_m/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_cpu_ctrl_0/hw_wdt_cpu_ctrl_0.dcp' for cell 'hw_wdt_i/mbox_m/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_acc_ctrl_4/hw_wdt_acc_ctrl_4.dcp' for cell 'hw_wdt_i/mbox_out/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_bram_4/hw_wdt_bram_4.dcp' for cell 'hw_wdt_i/mbox_out/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_cpu_ctrl_4/hw_wdt_cpu_ctrl_4.dcp' for cell 'hw_wdt_i/mbox_out/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_acc_ctrl_3/hw_wdt_acc_ctrl_3.dcp' for cell 'hw_wdt_i/mbox_pk/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_bram_3/hw_wdt_bram_3.dcp' for cell 'hw_wdt_i/mbox_pk/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_cpu_ctrl_3/hw_wdt_cpu_ctrl_3.dcp' for cell 'hw_wdt_i/mbox_pk/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_acc_ctrl_5/hw_wdt_acc_ctrl_5.dcp' for cell 'hw_wdt_i/mbox_rnd/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_bram_5/hw_wdt_bram_5.dcp' for cell 'hw_wdt_i/mbox_rnd/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_cpu_ctrl_5/hw_wdt_cpu_ctrl_5.dcp' for cell 'hw_wdt_i/mbox_rnd/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_acc_ctrl_1/hw_wdt_acc_ctrl_1.dcp' for cell 'hw_wdt_i/mbox_sig/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_bram_1/hw_wdt_bram_1.dcp' for cell 'hw_wdt_i/mbox_sig/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_cpu_ctrl_1/hw_wdt_cpu_ctrl_1.dcp' for cell 'hw_wdt_i/mbox_sig/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_acc_ctrl_2/hw_wdt_acc_ctrl_2.dcp' for cell 'hw_wdt_i/mbox_sk/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_bram_2/hw_wdt_bram_2.dcp' for cell 'hw_wdt_i/mbox_sk/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_cpu_ctrl_2/hw_wdt_cpu_ctrl_2.dcp' for cell 'hw_wdt_i/mbox_sk/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_dlmb_bram_if_cntlr_0/hw_wdt_dlmb_bram_if_cntlr_0.dcp' for cell 'hw_wdt_i/microblaze_riscv_0_local_memory/dlmb_bram_if_cntlr'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_dlmb_v10_0/hw_wdt_dlmb_v10_0.dcp' for cell 'hw_wdt_i/microblaze_riscv_0_local_memory/dlmb_v10'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_ilmb_bram_if_cntlr_0/hw_wdt_ilmb_bram_if_cntlr_0.dcp' for cell 'hw_wdt_i/microblaze_riscv_0_local_memory/ilmb_bram_if_cntlr'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_ilmb_v10_0/hw_wdt_ilmb_v10_0.dcp' for cell 'hw_wdt_i/microblaze_riscv_0_local_memory/ilmb_v10'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_lmb_bram_0/hw_wdt_lmb_bram_0.dcp' for cell 'hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram'
+Netlist sorting complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 1829.902 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 12005 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 8 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_clk_wiz_0_0/hw_wdt_clk_wiz_0_0_board.xdc] for cell 'hw_wdt_i/clk_wiz_0/inst'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_clk_wiz_0_0/hw_wdt_clk_wiz_0_0_board.xdc] for cell 'hw_wdt_i/clk_wiz_0/inst'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_clk_wiz_0_0/hw_wdt_clk_wiz_0_0.xdc] for cell 'hw_wdt_i/clk_wiz_0/inst'
+INFO: [Timing 38-35] Done setting XDC timing constraints. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_clk_wiz_0_0/hw_wdt_clk_wiz_0_0.xdc:54]
+INFO: [Timing 38-2] Deriving generated clocks [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_clk_wiz_0_0/hw_wdt_clk_wiz_0_0.xdc:54]
+get_clocks: Time (s): cpu = 00:00:42 ; elapsed = 00:00:27 . Memory (MB): peak = 3564.027 ; gain = 1285.434
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_clk_wiz_0_0/hw_wdt_clk_wiz_0_0.xdc] for cell 'hw_wdt_i/clk_wiz_0/inst'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc] for cell 'hw_wdt_i/microblaze_riscv_0/U0'
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:4]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:4]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:4]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:4]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:7]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:7]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:7]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:7]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:10]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:10]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:10]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:10]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:13]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:13]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:13]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:13]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:16]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:16]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:16]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-1' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:16]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:19]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:19]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:19]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-2' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:19]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:22]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:22]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:22]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:22]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:25]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:25]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:25]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:25]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:28]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:28]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:28]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:28]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:31]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:31]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:31]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:31]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:34]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:34]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:34]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:34]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:37]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:37]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:37]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_wdt_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc:37]
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/hw_wdt_microblaze_riscv_0_0.xdc] for cell 'hw_wdt_i/microblaze_riscv_0/U0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_axi_periph_0/bd_0/ip/ip_1/bd_e8d7_psr_aclk_0_board.xdc] for cell 'hw_wdt_i/microblaze_riscv_0_axi_periph/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_axi_periph_0/bd_0/ip/ip_1/bd_e8d7_psr_aclk_0_board.xdc] for cell 'hw_wdt_i/microblaze_riscv_0_axi_periph/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_axi_periph_0/smartconnect.xdc] for cell 'hw_wdt_i/microblaze_riscv_0_axi_periph/inst'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_axi_periph_0/smartconnect.xdc] for cell 'hw_wdt_i/microblaze_riscv_0_axi_periph/inst'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_axi_intc_0/hw_wdt_microblaze_riscv_0_axi_intc_0.xdc] for cell 'hw_wdt_i/microblaze_riscv_0_axi_intc/U0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_axi_intc_0/hw_wdt_microblaze_riscv_0_axi_intc_0.xdc] for cell 'hw_wdt_i/microblaze_riscv_0_axi_intc/U0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_rst_clk_wiz_0_100M_0/hw_wdt_rst_clk_wiz_0_100M_0_board.xdc] for cell 'hw_wdt_i/rst_clk_wiz_0_100M/U0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_rst_clk_wiz_0_100M_0/hw_wdt_rst_clk_wiz_0_100M_0_board.xdc] for cell 'hw_wdt_i/rst_clk_wiz_0_100M/U0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_axi_uart16550_0_0/hw_wdt_axi_uart16550_0_0_board.xdc] for cell 'hw_wdt_i/axi_uart16550_0/U0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_axi_uart16550_0_0/hw_wdt_axi_uart16550_0_0_board.xdc] for cell 'hw_wdt_i/axi_uart16550_0/U0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.srcs/constrs_1/new/config.xdc]
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.srcs/constrs_1/new/config.xdc]
+Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_clk_wiz_0_0/hw_wdt_clk_wiz_0_0_late.xdc] for cell 'hw_wdt_i/clk_wiz_0/inst'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_clk_wiz_0_0/hw_wdt_clk_wiz_0_0_late.xdc] for cell 'hw_wdt_i/clk_wiz_0/inst'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_axi_intc_0/hw_wdt_microblaze_riscv_0_axi_intc_0_clocks.xdc] for cell 'hw_wdt_i/microblaze_riscv_0_axi_intc/U0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_axi_intc_0/hw_wdt_microblaze_riscv_0_axi_intc_0_clocks.xdc] for cell 'hw_wdt_i/microblaze_riscv_0_axi_intc/U0'
+INFO: [Project 1-1714] 149 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/mbox_ctx/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/mbox_m/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/mbox_out/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/mbox_pk/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/mbox_rnd/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/mbox_sig/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/mbox_sk/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[10].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[11].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[12].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[13].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[14].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[15].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[2].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[3].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[4].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[5].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[6].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[7].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[8].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_wdt_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[9].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+Generating merged BMM file for the design top 'hw_wdt_wrapper'...
+INFO: [Memdata 28-144] Successfully populated the BRAM INIT strings from the following elf files: <thesis>/mldsa_mbv/hw_wdt/hw_wdt.gen/sources_1/bd/hw_wdt/ip/hw_wdt_microblaze_riscv_0_0/data/riscv_bootloop.elf 
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.132 . Memory (MB): peak = 3570.223 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 3723 instances were transformed.
+  DSP48E1 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 4 instances
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 808 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 1 instance 
+  IBUFDS => IBUFDS (DIFFINBUF, IBUFCTRL): 1 instance 
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 64 instances
+  RAM128X1S => RAM128X1S (MUXF7, RAMS64E(x2)): 16 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 32 instances
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 1 instance 
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 16 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 16 instances
+  RAM32X1S => RAM32X1S (RAMS32): 216 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 2480 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 68 instances
+
+72 Infos, 48 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:01:46 ; elapsed = 00:01:42 . Memory (MB): peak = 3570.223 ; gain = 2883.516
+source <thesis>/mldsa_mbv/scripts/check_bram_cascades.tcl
+CASCADE-CHECK: 241 block RAMs, 0 in a cascade
+Command: opt_design -directive ExploreWithRemap
+INFO: [Vivado_Tcl 4-136] Directive used for opt_design is: ExploreWithRemap
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 3570.223 ; gain = 0.000
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 22f784e53
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.321 . Memory (MB): peak = 3570.223 ; gain = 0.000
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 22f784e53
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.520 . Memory (MB): peak = 3570.223 ; gain = 0.000
+Phase 1 Initialization | Checksum: 22f784e53
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.547 . Memory (MB): peak = 3570.223 ; gain = 0.000
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: 22f784e53
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.828 . Memory (MB): peak = 3570.223 ; gain = 0.000
+
+Phase 2.2 Timer Update
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 2.2 Timer Update | Checksum: 22f784e53
+
+Time (s): cpu = 00:00:49 ; elapsed = 00:00:29 . Memory (MB): peak = 3943.305 ; gain = 373.082
+
+Phase 2.3 Timing Data Collection
+Phase 2.3 Timing Data Collection | Checksum: 22f784e53
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:29 . Memory (MB): peak = 3943.305 ; gain = 373.082
+Phase 2 Timer Update And Timing Data Collection | Checksum: 22f784e53
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:29 . Memory (MB): peak = 3943.305 ; gain = 373.082
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-1566] Pulled 244 inverters resulting in an inversion of 1840 pins
+INFO: [Opt 31-138] Pushed 189 inverter(s) to 32512 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 1da575337
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:36 . Memory (MB): peak = 3943.305 ; gain = 373.082
+Retarget | Checksum: 1da575337
+INFO: [Opt 31-389] Phase Retarget created 346 cells and removed 841 cells
+INFO: [Opt 31-1021] In phase Retarget, 268 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 11 inverter(s) to 11 load pin(s).
+Phase 4 Constant propagation | Checksum: 18c94e72c
+
+Time (s): cpu = 00:00:58 ; elapsed = 00:00:38 . Memory (MB): peak = 3943.305 ; gain = 373.082
+Constant propagation | Checksum: 18c94e72c
+INFO: [Opt 31-389] Phase Constant propagation created 252 cells and removed 1584 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 268 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.533 . Memory (MB): peak = 3943.305 ; gain = 0.000
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.537 . Memory (MB): peak = 3943.305 ; gain = 0.000
+Phase 5 Sweep | Checksum: 1fd8f80a5
+
+Time (s): cpu = 00:01:06 ; elapsed = 00:00:46 . Memory (MB): peak = 3943.305 ; gain = 373.082
+Sweep | Checksum: 1fd8f80a5
+INFO: [Opt 31-389] Phase Sweep created 2 cells and removed 1419 cells
+INFO: [Opt 31-1021] In phase Sweep, 341 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 6 BUFG optimization
+INFO: [Opt 31-1077] Phase BUFG optimization inserted 0 global clock buffer(s) for CLOCK_LOW_FANOUT.
+INFO: [Opt 31-129] Inserted BUFG to drive high-fanout reset|set|enable net. BUFG cell: hw_wdt_i/rst_clk_wiz_0_100M/U0/peripheral_aresetn[0]_BUFG_inst, Net: hw_wdt_i/rst_clk_wiz_0_100M/U0/peripheral_aresetn[0]
+Phase 6 BUFG optimization | Checksum: 1bf2e1550
+
+Time (s): cpu = 00:01:17 ; elapsed = 00:00:50 . Memory (MB): peak = 3943.305 ; gain = 373.082
+BUFG optimization | Checksum: 1bf2e1550
+INFO: [Opt 31-662] Phase BUFG optimization created 2 cells of which 1 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 1bf2e1550
+
+Time (s): cpu = 00:01:17 ; elapsed = 00:00:51 . Memory (MB): peak = 3943.305 ; gain = 373.082
+Shift Register Optimization | Checksum: 1bf2e1550
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+INFO: [Opt 31-1555] control_set_opt supports Versal devices only, and device xcku040 is unsupported
+
+Phase 8 Remap
+Phase 8 Remap | Checksum: 12ea5b5f2
+
+Time (s): cpu = 00:01:40 ; elapsed = 00:01:15 . Memory (MB): peak = 4019.887 ; gain = 449.664
+Remap | Checksum: 12ea5b5f2
+INFO: [Opt 31-389] Phase Remap created 4307 cells and removed 4044 cells
+INFO: [Opt 31-1021] In phase Remap, 15 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 9 Post Processing Netlist
+Phase 9 Post Processing Netlist | Checksum: 1e3a5e7d1
+
+Time (s): cpu = 00:01:41 ; elapsed = 00:01:16 . Memory (MB): peak = 4019.887 ; gain = 449.664
+Post Processing Netlist | Checksum: 1e3a5e7d1
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 336 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 10 Finalization
+
+Phase 10.1 Finalizing Design Cores and Updating Shapes
+Phase 10.1 Finalizing Design Cores and Updating Shapes | Checksum: 1a2dd5000
+
+Time (s): cpu = 00:01:47 ; elapsed = 00:01:22 . Memory (MB): peak = 4019.887 ; gain = 449.664
+
+Phase 10.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.469 . Memory (MB): peak = 4019.887 ; gain = 0.000
+Phase 10.2 Verifying Netlist Connectivity | Checksum: 1a2dd5000
+
+Time (s): cpu = 00:01:48 ; elapsed = 00:01:23 . Memory (MB): peak = 4019.887 ; gain = 449.664
+Phase 10 Finalization | Checksum: 1a2dd5000
+
+Time (s): cpu = 00:01:48 ; elapsed = 00:01:23 . Memory (MB): peak = 4019.887 ; gain = 449.664
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |             346  |             841  |                                            268  |
+|  Constant propagation         |             252  |            1584  |                                            268  |
+|  Sweep                        |               2  |            1419  |                                            341  |
+|  BUFG optimization            |               2  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Remap                        |            4307  |            4044  |                                             15  |
+|  Post Processing Netlist      |               0  |               0  |                                            336  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 1a2dd5000
+
+Time (s): cpu = 00:01:48 ; elapsed = 00:01:23 . Memory (MB): peak = 4019.887 ; gain = 449.664
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.139 . Memory (MB): peak = 4019.887 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+103 Infos, 48 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:01:53 ; elapsed = 00:01:43 . Memory (MB): peak = 4019.887 ; gain = 449.664
+INFO: [Vivado 12-24828] Executing command : report_drc -file hw_wdt_wrapper_drc_opted.rpt -pb hw_wdt_wrapper_drc_opted.pb -rpx hw_wdt_wrapper_drc_opted.rpx
+Command: report_drc -file hw_wdt_wrapper_drc_opted.rpt -pb hw_wdt_wrapper_drc_opted.pb -rpx hw_wdt_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file <thesis>/mldsa_mbv/hw_wdt/hw_wdt.runs/impl_1/hw_wdt_wrapper_drc_opted.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:23 ; elapsed = 00:00:16 . Memory (MB): peak = 4019.887 ; gain = 0.000
+generate_parallel_reports: Time (s): cpu = 00:00:23 ; elapsed = 00:00:16 . Memory (MB): peak = 4019.887 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4019.887 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4019.887 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.367 . Memory (MB): peak = 4019.887 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.582 . Memory (MB): peak = 4019.887 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4019.887 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4019.887 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 4019.887 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.603 . Memory (MB): peak = 4019.887 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.runs/impl_1/hw_wdt_wrapper_opt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:20 ; elapsed = 00:00:12 . Memory (MB): peak = 4019.887 ; gain = 0.000
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 2 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.130 . Memory (MB): peak = 4562.484 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 1039fef58
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.211 . Memory (MB): peak = 4562.484 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.132 . Memory (MB): peak = 4562.484 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 104b6d5c5
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:23 . Memory (MB): peak = 5617.230 ; gain = 1054.746
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 12ff2573c
+
+Time (s): cpu = 00:02:44 ; elapsed = 00:02:00 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 12ff2573c
+
+Time (s): cpu = 00:02:44 ; elapsed = 00:02:01 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+Phase 1 Placer Initialization | Checksum: 12ff2573c
+
+Time (s): cpu = 00:02:45 ; elapsed = 00:02:02 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 10e20b04b
+
+Time (s): cpu = 00:03:21 ; elapsed = 00:02:24 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 15b21233c
+
+Time (s): cpu = 00:03:50 ; elapsed = 00:02:41 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 15b21233c
+
+Time (s): cpu = 00:03:50 ; elapsed = 00:02:42 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 2.4 Global Place Phase1
+INFO: [Place 30-3162] Check ILP status : ILP-based clock placer completed successfully.
+Phase 2.4 Global Place Phase1 | Checksum: 1ef0586d2
+
+Time (s): cpu = 00:07:50 ; elapsed = 00:05:25 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 2.5 Global Place Phase2
+
+Phase 2.5.1 UpdateTiming Before Physical Synthesis
+Phase 2.5.1 UpdateTiming Before Physical Synthesis | Checksum: 209ff1195
+
+Time (s): cpu = 00:08:33 ; elapsed = 00:05:49 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 2.5.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 5733 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 2412 nets or LUTs. Breaked 0 LUT, combined 2412 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register to Pipeline Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.137 . Memory (MB): peak = 7931.902 ; gain = 0.000
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |           2412  |                  2412  |           0  |           1  |  00:00:04  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:01  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |           2412  |                  2412  |           0  |           4  |  00:00:05  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.5.2 Physical Synthesis In Placer | Checksum: 23648874d
+
+Time (s): cpu = 00:09:17 ; elapsed = 00:06:21 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+Phase 2.5 Global Place Phase2 | Checksum: 2096b12ae
+
+Time (s): cpu = 00:09:27 ; elapsed = 00:06:30 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+Phase 2 Global Placement | Checksum: 2096b12ae
+
+Time (s): cpu = 00:09:28 ; elapsed = 00:06:30 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 1f74febb3
+
+Time (s): cpu = 00:09:59 ; elapsed = 00:06:49 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 2749b5eea
+
+Time (s): cpu = 00:10:50 ; elapsed = 00:07:23 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 3.3 Small Shape DP
+
+Phase 3.3.1 Small Shape Clustering
+Phase 3.3.1 Small Shape Clustering | Checksum: 27e37fed5
+
+Time (s): cpu = 00:11:16 ; elapsed = 00:07:45 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 3.3.2 DP Optimization
+Phase 3.3.2 DP Optimization | Checksum: 2326b2a6e
+
+Time (s): cpu = 00:15:18 ; elapsed = 00:10:15 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 3.3.3 Flow Legalize Slice Clusters
+Phase 3.3.3 Flow Legalize Slice Clusters | Checksum: 27d2e3e5f
+
+Time (s): cpu = 00:15:20 ; elapsed = 00:10:16 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 3.3.4 Slice Area Swap
+
+Phase 3.3.4.1 Slice Area Swap Initial
+Phase 3.3.4.1 Slice Area Swap Initial | Checksum: 2fc3ab130
+
+Time (s): cpu = 00:16:04 ; elapsed = 00:11:07 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+Phase 3.3.4 Slice Area Swap | Checksum: 2fc3ab130
+
+Time (s): cpu = 00:16:05 ; elapsed = 00:11:08 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+Phase 3.3 Small Shape DP | Checksum: 2b30b3712
+
+Time (s): cpu = 00:17:01 ; elapsed = 00:11:39 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 3.4 Re-assign LUT pins
+Phase 3.4 Re-assign LUT pins | Checksum: 238a5777b
+
+Time (s): cpu = 00:17:21 ; elapsed = 00:12:00 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 3.5 Pipeline Register Optimization
+Phase 3.5 Pipeline Register Optimization | Checksum: 2ad5993d5
+
+Time (s): cpu = 00:17:22 ; elapsed = 00:12:01 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+Phase 3 Detail Placement | Checksum: 2ad5993d5
+
+Time (s): cpu = 00:17:23 ; elapsed = 00:12:02 . Memory (MB): peak = 7931.902 ; gain = 3369.418
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 2885a66db
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 2 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=1.835 | TNS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: 223d4b189
+
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:07 . Memory (MB): peak = 8527.812 ; gain = 0.000
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/make_bufVer_U0/s_9_1_i_reg_774[0], inserted BUFG to drive 2944 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_seed_1_U/j_02_fu_19810_out, inserted BUFG to drive 1672 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_p_U/j_02_fu_19810_out, inserted BUFG to drive 1680 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mu_mrg_sign_U/j_02_fu_19810_out, inserted BUFG to drive 1672 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_sign_mprime_U0/mul_32ns_34ns_65_5_1_U1301/CEA1, inserted BUFG to drive 1659 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/state_write_assign_4_fu_250[63]_i_1_n_337, inserted BUFG to drive 1344 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/state_write_assign_4_fu_250[63]_i_1_n_337, inserted BUFG to drive 1344 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/make_bufVer_U0/grp_make_bufVer_stateVer_fu_1095/ap_NS_fsm128_out, inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_mu_p_U0/ap_CS_fsm_state5, inserted BUFG to drive 1600 loads.
+INFO: [Place 46-45] Replicated bufg driver hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_mu_p_U0/ap_CS_fsm_reg[4]_replica
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_sign_mprime_U0/grp_absorb_rate_fu_1749/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_KeccakF1600_StatePermute_fu_479/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_make_buf_squeeze_out_fu_535/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[7][0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_make_buf_state_fu_421/grp_absorb_rate_fu_467/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[1]_0, inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_make_buf_state_fu_421/grp_absorb_rate_fu_467/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[6][0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_make_buf_state_fu_421/grp_absorb_rate_fu_467/flow_control_loop_pipe_sequential_init_U/ap_done_cache_reg_0[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake4_U0/grp_KeccakF1600_StatePermute_fu_323/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[3]_0[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_sign_mprime_U0/grp_KeccakF1600_StatePermute_fu_1782/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_mu_p_U0/grp_KeccakF1600_StatePermute_fu_261/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_sign_mprime_U0/grp_absorb_rate_fu_1749/flow_control_loop_pipe_sequential_init_U/ap_predicate_pred472_state12_reg[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_sign_mprime_U0/grp_absorb_rate_fu_1749/flow_control_loop_pipe_sequential_init_U/ap_done_cache_reg_0[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/make_bufVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_1128/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[10]_0[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_U0/grp_KeccakF1600_StatePermuteVer_fu_117/grp_KeccakF1600_StatePermuteVer_Pipeline_permute_fu_390/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/state_write_assign_9_fu_270[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/state_write_assign_9_fu_270[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/make_bufVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_1128/state_write_assign_9_fu_270[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/make_bufVer_U0/reg_17940, inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_113_U0/grp_KeccakF1600_StatePermuteVer_fu_117/grp_KeccakF1600_StatePermuteVer_Pipeline_permute_fu_390/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_170_U0/grp_KeccakF1600_StatePermuteVer_fu_145/grp_KeccakF1600_StatePermuteVer_Pipeline_permute_fu_390/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-33] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_mu_p_U0/grp_absorb_rate_fu_300/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[7]_0[0], BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-33] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_make_buf_state_fu_421/grp_absorb_rate_fu_467/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[6]_rep__11[3], BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-35] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1088 loads.
+INFO: [Place 46-33] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/E[0], BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-33] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_mu_p_U0/grp_shake_mu_p_Pipeline_VITIS_LOOP_2125_1_fu_236/flow_control_loop_pipe_sequential_init_U/SR[0], BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-33] Processed net hw_wdt_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_key_mu_U0/p_0_in, BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-56] BUFG insertion identified 34 candidate nets. Inserted BUFG: 29, Replicated BUFG Driver: 1, Skipped due to Placement/Routing Conflicts: 5, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 2a3935293
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:25 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Phase 4.1.1.1 BUFG Insertion | Checksum: 3191d6784
+
+Time (s): cpu = 00:20:52 ; elapsed = 00:14:24 . Memory (MB): peak = 8527.812 ; gain = 3965.328
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=1.291. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 2a04900d6
+
+Time (s): cpu = 00:20:54 ; elapsed = 00:14:26 . Memory (MB): peak = 8527.812 ; gain = 3965.328
+
+Time (s): cpu = 00:20:54 ; elapsed = 00:14:26 . Memory (MB): peak = 8527.812 ; gain = 3965.328
+Phase 4.1 Post Commit Optimization | Checksum: 275486ca6
+
+Time (s): cpu = 00:20:55 ; elapsed = 00:14:27 . Memory (MB): peak = 8527.812 ; gain = 3965.328
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.523 . Memory (MB): peak = 8527.812 ; gain = 0.000
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 2cdd3420f
+
+Time (s): cpu = 00:21:11 ; elapsed = 00:14:42 . Memory (MB): peak = 8527.812 ; gain = 3965.328
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                4x4|              16x16|
+|___________|___________________|___________________|
+|      South|                2x2|                8x8|
+|___________|___________________|___________________|
+|       East|                2x2|              16x16|
+|___________|___________________|___________________|
+|       West|                1x1|                8x8|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 2cdd3420f
+
+Time (s): cpu = 00:21:12 ; elapsed = 00:14:43 . Memory (MB): peak = 8527.812 ; gain = 3965.328
+Phase 4.3 Placer Reporting | Checksum: 2cdd3420f
+
+Time (s): cpu = 00:21:13 ; elapsed = 00:14:44 . Memory (MB): peak = 8527.812 ; gain = 3965.328
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.133 . Memory (MB): peak = 8527.812 ; gain = 0.000
+
+Time (s): cpu = 00:21:13 ; elapsed = 00:14:44 . Memory (MB): peak = 8527.812 ; gain = 3965.328
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 276b81d03
+
+Time (s): cpu = 00:21:14 ; elapsed = 00:14:45 . Memory (MB): peak = 8527.812 ; gain = 3965.328
+Ending Placer Task | Checksum: 1f4cf14d2
+
+Time (s): cpu = 00:21:15 ; elapsed = 00:14:46 . Memory (MB): peak = 8527.812 ; gain = 3965.328
+174 Infos, 48 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:22:07 ; elapsed = 00:15:34 . Memory (MB): peak = 8527.812 ; gain = 4507.926
+INFO: [Vivado 12-24838] Running report commands "report_control_sets, report_io, report_utilization" in parallel.
+Running report generation with 2 threads.
+INFO: [Vivado 12-24828] Executing command : report_io -file hw_wdt_wrapper_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.098 . Memory (MB): peak = 8527.812 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_control_sets -verbose -file hw_wdt_wrapper_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.790 . Memory (MB): peak = 8527.812 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_utilization -file hw_wdt_wrapper_utilization_placed.rpt -pb hw_wdt_wrapper_utilization_placed.pb
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.631 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.630 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:23 ; elapsed = 00:00:08 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.404 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.023 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:26 ; elapsed = 00:00:10 . Memory (MB): peak = 8527.812 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.runs/impl_1/hw_wdt_wrapper_placed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:35 ; elapsed = 00:00:19 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:02:09 ; elapsed = 00:01:12 . Memory (MB): peak = 8527.812 ; gain = 0.000
+INFO: [Vivado_Tcl 4-2279] Estimated Timing Summary | WNS= 1.294 | TNS= 0.000 | 
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. All physical synthesis setup optimizations will be skipped.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+185 Infos, 48 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:02:12 ; elapsed = 00:01:31 . Memory (MB): peak = 8527.812 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.589 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.612 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:24 ; elapsed = 00:00:08 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.400 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:26 ; elapsed = 00:00:10 . Memory (MB): peak = 8527.812 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.runs/impl_1/hw_wdt_wrapper_physopt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:35 ; elapsed = 00:00:19 . Memory (MB): peak = 8527.812 ; gain = 0.000
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 2 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: a163af3f ConstDB: 0 ShapeSum: a9fb3bef RouteDB: a97029a4
+Post Restoration Checksum: NetGraph: 489c0e38 | NumContArr: 8384f69c | Constraints: 17c32e21 | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 1a68d2d92
+
+Time (s): cpu = 00:02:37 ; elapsed = 00:01:41 . Memory (MB): peak = 8527.812 ; gain = 0.000
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 1a68d2d92
+
+Time (s): cpu = 00:02:39 ; elapsed = 00:01:42 . Memory (MB): peak = 8527.812 ; gain = 0.000
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 1a68d2d92
+
+Time (s): cpu = 00:02:40 ; elapsed = 00:01:43 . Memory (MB): peak = 8527.812 ; gain = 0.000
+
+Phase 2.3 Global Clock Net Routing
+ Number of Nodes with overlaps = 0
+Phase 2.3 Global Clock Net Routing | Checksum: 2646faa16
+
+Time (s): cpu = 00:02:52 ; elapsed = 00:01:53 . Memory (MB): peak = 8527.812 ; gain = 0.000
+
+Phase 2.4 Update Timing
+Phase 2.4 Update Timing | Checksum: 21056a4da
+
+Time (s): cpu = 00:04:11 ; elapsed = 00:02:41 . Memory (MB): peak = 8527.812 ; gain = 0.000
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.708  | TNS=0.000  | WHS=-0.183 | THS=-125.319|
+
+
+Phase 2.5 Soft Constraint Pins - Fast Budgeting
+Phase 2.5 Soft Constraint Pins - Fast Budgeting | Checksum: 1860995c0
+
+Time (s): cpu = 00:05:39 ; elapsed = 00:03:35 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.00322103 %
+  Global Horizontal Routing Utilization  = 0.0022007 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 331532
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 265246
+  Number of Partially Routed Nets     = 66286
+  Number of Node Overlaps             = 81
+
+Phase 2 Router Initialization | Checksum: 1a6943349
+
+Time (s): cpu = 00:05:45 ; elapsed = 00:03:39 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 3 Global Routing
+Phase 3 Global Routing | Checksum: 1a6943349
+
+Time (s): cpu = 00:05:46 ; elapsed = 00:03:40 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 21b415a3a
+
+Time (s): cpu = 00:06:33 ; elapsed = 00:04:08 . Memory (MB): peak = 9299.641 ; gain = 771.828
+Phase 4 Initial Routing | Checksum: 1f660e831
+
+Time (s): cpu = 00:06:36 ; elapsed = 00:04:09 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 81180
+ Number of Nodes with overlaps = 5125
+INFO: [Route 35-443] CLB routing congestion detected. Several CLBs have high routing utilization, which can impact timing closure. Congested CLBs and Nets are dumped in: iter_14_CongestedCLBsAndNets.txt
+ Number of Nodes with overlaps = 353
+ Number of Nodes with overlaps = 23
+INFO: [Route 35-443] CLB routing congestion detected. Several CLBs have high routing utilization, which can impact timing closure. Congested CLBs and Nets are dumped in: iter_24_CongestedCLBsAndNets.txt
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.384  | TNS=0.000  | WHS=-0.058 | THS=-1.136 |
+
+Phase 5.1 Global Iteration 0 | Checksum: 23c2f42cf
+
+Time (s): cpu = 00:12:15 ; elapsed = 00:07:38 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 5.2 Global Iteration 1
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.384  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 5.2 Global Iteration 1 | Checksum: 19e56d664
+
+Time (s): cpu = 00:12:50 ; elapsed = 00:08:01 . Memory (MB): peak = 9299.641 ; gain = 771.828
+Phase 5 Rip-up And Reroute | Checksum: 19e56d664
+
+Time (s): cpu = 00:12:51 ; elapsed = 00:08:01 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 1f5ddcb62
+
+Time (s): cpu = 00:13:40 ; elapsed = 00:08:29 . Memory (MB): peak = 9299.641 ; gain = 771.828
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.384  | TNS=0.000  | WHS=0.029  | THS=0.000  |
+
+Phase 6.1 Delay CleanUp | Checksum: 1f5ddcb62
+
+Time (s): cpu = 00:13:41 ; elapsed = 00:08:29 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 1f5ddcb62
+
+Time (s): cpu = 00:13:42 ; elapsed = 00:08:30 . Memory (MB): peak = 9299.641 ; gain = 771.828
+Phase 6 Delay and Skew Optimization | Checksum: 1f5ddcb62
+
+Time (s): cpu = 00:13:42 ; elapsed = 00:08:30 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.384  | TNS=0.000  | WHS=0.029  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 12e9b0dd0
+
+Time (s): cpu = 00:14:31 ; elapsed = 00:08:58 . Memory (MB): peak = 9299.641 ; gain = 771.828
+Phase 7 Post Hold Fix | Checksum: 12e9b0dd0
+
+Time (s): cpu = 00:14:32 ; elapsed = 00:08:58 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 16.7808 %
+  Global Horizontal Routing Utilization  = 18.5207 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 8 Route finalize | Checksum: 1ee600f9b
+
+Time (s): cpu = 00:14:43 ; elapsed = 00:09:06 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 1ee600f9b
+
+Time (s): cpu = 00:14:45 ; elapsed = 00:09:07 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 1ee600f9b
+
+Time (s): cpu = 00:15:15 ; elapsed = 00:09:34 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 11 Post Process Routing
+Phase 11 Post Process Routing | Checksum: 1ee600f9b
+
+Time (s): cpu = 00:15:17 ; elapsed = 00:09:36 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Phase 12 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=0.384  | TNS=0.000  | WHS=0.029  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 12 Post Router Timing | Checksum: 1ee600f9b
+
+Time (s): cpu = 00:15:19 ; elapsed = 00:09:37 . Memory (MB): peak = 9299.641 ; gain = 771.828
+Total Elapsed time in route_design: 576.238 secs
+
+Phase 13 Post-Route Event Processing
+Phase 13 Post-Route Event Processing | Checksum: 1f7d08dc6
+
+Time (s): cpu = 00:15:20 ; elapsed = 00:09:37 . Memory (MB): peak = 9299.641 ; gain = 771.828
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 1f7d08dc6
+
+Time (s): cpu = 00:15:21 ; elapsed = 00:09:38 . Memory (MB): peak = 9299.641 ; gain = 771.828
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+200 Infos, 48 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:15:24 ; elapsed = 00:09:56 . Memory (MB): peak = 9299.641 ; gain = 771.828
+INFO: [Vivado 12-24828] Executing command : report_drc -file hw_wdt_wrapper_drc_routed.rpt -pb hw_wdt_wrapper_drc_routed.pb -rpx hw_wdt_wrapper_drc_routed.rpx
+Command: report_drc -file hw_wdt_wrapper_drc_routed.rpt -pb hw_wdt_wrapper_drc_routed.pb -rpx hw_wdt_wrapper_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file <thesis>/mldsa_mbv/hw_wdt/hw_wdt.runs/impl_1/hw_wdt_wrapper_drc_routed.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:57 ; elapsed = 00:00:33 . Memory (MB): peak = 9299.641 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_methodology -file hw_wdt_wrapper_methodology_drc_routed.rpt -pb hw_wdt_wrapper_methodology_drc_routed.pb -rpx hw_wdt_wrapper_methodology_drc_routed.rpx
+Command: report_methodology -file hw_wdt_wrapper_methodology_drc_routed.rpt -pb hw_wdt_wrapper_methodology_drc_routed.pb -rpx hw_wdt_wrapper_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 2 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file <thesis>/mldsa_mbv/hw_wdt/hw_wdt.runs/impl_1/hw_wdt_wrapper_methodology_drc_routed.rpt.
+report_methodology completed successfully
+report_drc: Time (s): cpu = 00:03:12 ; elapsed = 00:01:44 . Memory (MB): peak = 9299.641 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -routable_nets -report_unconstrained -file hw_wdt_wrapper_timing_summary_routed.rpt -pb hw_wdt_wrapper_timing_summary_routed.pb -rpx hw_wdt_wrapper_timing_summary_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+report_timing_summary: Time (s): cpu = 00:00:51 ; elapsed = 00:00:32 . Memory (MB): peak = 9299.641 ; gain = 0.000
+INFO: [Vivado 12-24838] Running report commands "report_incremental_reuse, report_route_status" in parallel.
+Running report generation with 2 threads.
+INFO: [Vivado 12-24828] Executing command : report_incremental_reuse -file hw_wdt_wrapper_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [Vivado 12-24828] Executing command : report_route_status -file hw_wdt_wrapper_route_status.rpt -pb hw_wdt_wrapper_route_status.pb
+INFO: [Vivado 12-24828] Executing command : report_power -file hw_wdt_wrapper_power_routed.rpt -pb hw_wdt_wrapper_power_summary_routed.pb -rpx hw_wdt_wrapper_power_routed.rpx
+Command: report_power -file hw_wdt_wrapper_power_routed.rpt -pb hw_wdt_wrapper_power_summary_routed.pb -rpx hw_wdt_wrapper_power_routed.rpx
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+217 Infos, 49 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:01:23 ; elapsed = 00:01:02 . Memory (MB): peak = 9299.641 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_clock_utilization -file hw_wdt_wrapper_clock_utilization_routed.rpt
+report_clock_utilization: Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 9299.641 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file hw_wdt_wrapper_bus_skew_routed.rpt -pb hw_wdt_wrapper_bus_skew_routed.pb -rpx hw_wdt_wrapper_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+generate_parallel_reports: Time (s): cpu = 00:06:36 ; elapsed = 00:04:03 . Memory (MB): peak = 9299.641 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.589 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:13 ; elapsed = 00:00:03 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:16 ; elapsed = 00:00:08 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.444 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:30 ; elapsed = 00:00:12 . Memory (MB): peak = 9299.641 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.runs/impl_1/hw_wdt_wrapper_routed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:39 ; elapsed = 00:00:22 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Vivado_Tcl 4-241] Physical synthesis in post route mode 
+INFO: [Vivado_Tcl 4-2279] Estimated Timing Summary | WNS= 0.385 | TNS= 0.000 | 
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. All physical synthesis setup optimizations will be skipped.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+229 Infos, 49 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:00:11 ; elapsed = 00:00:27 . Memory (MB): peak = 9299.641 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -report_unconstrained -warn_on_violation -file hw_wdt_wrapper_timing_summary_postroute_physopted.rpt -pb hw_wdt_wrapper_timing_summary_postroute_physopted.pb -rpx hw_wdt_wrapper_timing_summary_postroute_physopted.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+report_timing_summary: Time (s): cpu = 00:00:22 ; elapsed = 00:00:15 . Memory (MB): peak = 9299.641 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file hw_wdt_wrapper_bus_skew_postroute_physopted.rpt -pb hw_wdt_wrapper_bus_skew_postroute_physopted.pb -rpx hw_wdt_wrapper_bus_skew_postroute_physopted.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+generate_parallel_reports: Time (s): cpu = 00:00:22 ; elapsed = 00:00:15 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 9299.641 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.549 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:13 ; elapsed = 00:00:03 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:16 ; elapsed = 00:00:08 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.412 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:29 ; elapsed = 00:00:12 . Memory (MB): peak = 9299.641 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_wdt/hw_wdt.runs/impl_1/hw_wdt_wrapper_postroute_physopt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:39 ; elapsed = 00:00:21 . Memory (MB): peak = 9299.641 ; gain = 0.000
+write_mem_info: Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 9299.641 ; gain = 0.000
+Command: write_bitstream -force hw_wdt_wrapper.bit
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+Integrating Hard IP ELF/MEM with the PDI.
+INFO: [Designutils 20-2272] Running write_bitstream with 2 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./hw_wdt_wrapper.bit...
+Creating bitstream...
+Writing bitstream ./hw_wdt_wrapper.ebc...
+Creating essential bits data...
+This design has 47405553 essential bits out of 103048736 total (46.00%).
+Creating bitstream...
+Writing bitstream ./hw_wdt_wrapper.ebd...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Implementation
+245 Infos, 49 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:03:06 ; elapsed = 00:02:42 . Memory (MB): peak = 14042.266 ; gain = 4742.625
+INFO: [Common 17-206] Exiting Vivado at Sat Nov 14 08:43:10 2026...

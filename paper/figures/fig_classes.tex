@@ -1,0 +1,69 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[fig,
+    src/.style={blk, fill=gray!12, text width=31mm, minimum height=15mm},
+    set/.style={blk, text width=60mm, minimum height=8mm},
+    cls/.style={blk, fill=gray!32, text width=58mm, minimum height=8mm},
+    notinj/.style={blk, dashed, text width=58mm, minimum height=8mm},
+    also/.style={->, dashed},
+  ]
+  % the two files Vivado writes with the bitstream
+  \node[src] (ebd) at (0,-1.25)  {Essential-bits file\\[1pt]{\scriptsize
+  46{,}628{,}441 bits\\in the injection region}};
+  \node[src] (ll)  at (0,-4.7)  {Logic-location file\\[1pt]{\scriptsize every
+  state bit,\\with its frame address}};
+
+  % what the bits are
+  \node[set] (cfg)  at (5.6, 0.0) {configuration bits \hfill 44{,}770{,}068};
+  \node[set] (crow) at (5.6,-1.25) {clock rows of the frames \hfill 23{,}679};
+  \node[set] (lut)  at (5.6,-2.5) {distributed RAM,\hfill\null\\shift registers \hfill 1{,}658{,}880};
+  \node[set] (lat)  at (5.6,-4.4) {flip-flops and latches \hfill 175{,}814};
+  \node[set] (bram) at (5.6,-6.3) {block-RAM content \hfill 5{,}732{,}352};
+
+  % the classes
+  \node[cls]    (c-ess)  at (12.6, 0.0) {Essential configuration
+  bits\\{\scriptsize 44{,}770{,}068}};
+  \node[notinj] (n-crow) at (12.6,-1.25) {not injected\\{\scriptsize not counted
+  as essential by SK-RAFT}};
+  \node[cls]    (c-lut)  at (12.6,-2.5) {Distributed RAM and shift
+  registers\\{\scriptsize 1{,}658{,}880}};
+  \node[cls]    (c-ff)   at (12.6,-3.75) {Flip-flops\\{\scriptsize 163{,}153
+  slice flip-flops}};
+  \node[notinj] (n-lat)  at (12.6,-5.05) {not injected\\{\scriptsize 5{,}501
+  block-RAM output latches,\\7{,}160 registers of the FI build}};
+  \node[cls]    (c-bram) at (12.6,-6.3) {Block-RAM content\\{\scriptsize
+  5{,}732{,}352}};
+
+  % sources to sets; dashed: the essential-bits file also marks these positions
+  \draw[->]   (ebd.east) -- (cfg.west);
+  \draw[->]   (ebd.east) -- (crow.west);
+  \draw[also] (ebd.east) -- (lut.west);
+  \draw[also] (ebd.east) -- (lat.west);
+  \draw[->]   (ll.east) -- (lut.west);
+  \draw[->]   (ll.east) -- (lat.west);
+  \draw[->]   (ll.east) -- (bram.west);
+
+  % sets to classes
+  \draw[->] (cfg) -- (c-ess);
+  \draw[->] (crow) -- (n-crow);
+  \draw[->] (lut) -- (c-lut);
+  \draw[->] (lat.east) -- (c-ff.west);
+  \draw[->] (lat.east) -- (n-lat.west);
+  \draw[->] (bram) -- (c-bram);
+
+  % legend
+  \draw[also] (-1.5,-7.4) -- ++(0.8,0) node[right, font=\scriptsize] {also
+  marked essential by the essential-bits file};
+\end{tikzpicture}%
+}
+\caption[Origin of the four fault classes]{Origin of the four fault classes in
+the injection region of the FI build. The essential-bits file also marks every
+distributed-RAM bit and every flip-flop and latch position as essential
+(dashed). These positions are injected only as state bits, so that no bit
+belongs to two classes. The three middle words of each frame, which SK-RAFT does
+not count as essential, are not injected, nor are the block-RAM output latches
+and the registers that only the FI build contains. Block-RAM content lies in
+frames of its own.}
+\label{fig:classes}
+\end{figure}

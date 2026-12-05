@@ -1,0 +1,37 @@
+# ---------------------------------------------------------------------------
+# Created on Fri Nov 13 18:00:27 +0200 2026 with report_failfast (2023.09.14)
+# ---------------------------------------------------------------------------
+
+ +------+
+ | DONT_TOUCH (Hierarchical Cells) |
+ | 0 module(s) |
+ +------+
+ | Cell |
+ +------+
+ +------+
+ +-----------------------------------------------------------------------------------------------------------------+
+ | DONT_TOUCH (Leaf Cells)                                                                                         |
+ | 6 cell(s)                                                                                                       |
+ +-----------------------------------------------------------------------------------------------------------------+
+ | Cell                                                                                                            |
+ +-----------------------------------------------------------------------------------------------------------------+
+ | bd_0_i/hls_inst/U0/gmemm_m_axi_U/bus_read/rreq_burst_conv/sequential_bursts.burst_sequential/first_sect_reg     |
+ | bd_0_i/hls_inst/U0/gmemout_m_axi_U/bus_write/wreq_burst_conv/sequential_bursts.burst_sequential/first_sect_reg  |
+ | bd_0_i/hls_inst/U0/gmempk_m_axi_U/bus_read/rreq_burst_conv/sequential_bursts.burst_sequential/first_sect_reg    |
+ | bd_0_i/hls_inst/U0/gmemsign_m_axi_U/bus_read/rreq_burst_conv/sequential_bursts.burst_sequential/first_sect_reg  |
+ | bd_0_i/hls_inst/U0/gmemsign_m_axi_U/bus_write/wreq_burst_conv/sequential_bursts.burst_sequential/first_sect_reg |
+ | bd_0_i/hls_inst/U0/gmemsk_m_axi_U/bus_read/rreq_burst_conv/sequential_bursts.burst_sequential/first_sect_reg    |
+ +-----------------------------------------------------------------------------------------------------------------+
+ +------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+ | DONT_TOUCH (Nets)                                                                                                                                                                                                                                                      |
+ | 6 net(s)                                                                                                                                                                                                                                                               |
+ +-------------------------------------------------------------------------------------------------------------+--------+-------+------------+----------------------------------------------------------------------------------------------------------------------------+
+ | Net                                                                                                         | Fanout | Slack | Driver Pin | Load Pins                                                                                                                  |
+ +-------------------------------------------------------------------------------------------------------------+--------+-------+------------+----------------------------------------------------------------------------------------------------------------------------+
+ | bd_0_i/hls_inst/U0/gmemout_m_axi_U/bus_write/wreq_burst_conv/sequential_bursts.burst_sequential/first_sect  | 74     | 3.330 | FDRE/Q     | LUT2/I0 (10) LUT3/I0 (1) LUT3/I1 (40) LUT5/I2 (9) LUT5/I4 (1) LUT6/I0 (2) LUT6/I3 (10) LUT6/I5 (1)                         |
+ | bd_0_i/hls_inst/U0/gmemm_m_axi_U/bus_read/rreq_burst_conv/sequential_bursts.burst_sequential/first_sect     | 73     | 3.174 | FDRE/Q     | LUT2/I0 (10) LUT3/I0 (1) LUT3/I1 (42) LUT5/I0 (1) LUT5/I3 (1) LUT6/I0 (1) LUT6/I1 (3) LUT6/I2 (1) LUT6/I3 (12) LUT6/I4 (1) |
+ | bd_0_i/hls_inst/U0/gmempk_m_axi_U/bus_read/rreq_burst_conv/sequential_bursts.burst_sequential/first_sect    | 73     | 3.174 | FDRE/Q     | LUT2/I0 (10) LUT3/I0 (1) LUT3/I1 (42) LUT5/I0 (1) LUT5/I3 (1) LUT6/I0 (1) LUT6/I1 (3) LUT6/I2 (1) LUT6/I3 (12) LUT6/I4 (1) |
+ | bd_0_i/hls_inst/U0/gmemsk_m_axi_U/bus_read/rreq_burst_conv/sequential_bursts.burst_sequential/first_sect    | 73     | 3.174 | FDRE/Q     | LUT2/I0 (10) LUT3/I0 (1) LUT3/I1 (42) LUT5/I0 (1) LUT5/I3 (1) LUT6/I0 (1) LUT6/I1 (3) LUT6/I2 (1) LUT6/I3 (12) LUT6/I4 (1) |
+ | bd_0_i/hls_inst/U0/gmemsign_m_axi_U/bus_read/rreq_burst_conv/sequential_bursts.burst_sequential/first_sect  | 72     | 3.359 | FDRE/Q     | LUT2/I0 (10) LUT3/I1 (40) LUT5/I3 (5) LUT6/I1 (6) LUT6/I4 (11)                                                             |
+ | bd_0_i/hls_inst/U0/gmemsign_m_axi_U/bus_write/wreq_burst_conv/sequential_bursts.burst_sequential/first_sect | 72     | 3.359 | FDRE/Q     | LUT2/I0 (10) LUT3/I1 (40) LUT5/I3 (5) LUT6/I1 (6) LUT6/I4 (11)                                                             |
+ +-------------------------------------------------------------------------------------------------------------+--------+-------+------------+----------------------------------------------------------------------------------------------------------------------------+

@@ -1,0 +1,540 @@
+{
+ "Q0": {
+  "pass": true,
+  "pings": 50,
+  "median_ms": 0.99,
+  "max_ms": 1.11
+ },
+ "Q2": {
+  "pass": true,
+  "bursts": 200,
+  "failed": 0,
+  "duty": 0.779,
+  "s_per_burst": 0.009
+ },
+ "Q3": {
+  "pass": true,
+  "cycles": 100,
+  "failed": 0
+ },
+ "Q4": {
+  "pass": true,
+  "cycles": 500,
+  "failed": 0,
+  "late": 0,
+  "errors": []
+ },
+ "Q5": {
+  "pass": true,
+  "cycles": 100,
+  "failed": 0,
+  "target": "0x1504:0:12"
+ },
+ "Q6": {
+  "pass": true,
+  "resets": 100,
+  "failed": 0,
+  "not_forced": 0,
+  "no_boot": 0,
+  "boot": "BOOT,101,forced,wdt=0x000059c8"
+ },
+ "Q7": {
+  "pass": true,
+  "rungs": {
+   "frame": {
+    "pass": true,
+    "restored": true,
+    "used": "frame",
+    "main_clean": false
+   },
+   "reset": {
+    "pass": true,
+    "restored": true,
+    "used": "reset",
+    "main_clean": true
+   }
+  }
+ },
+ "Q8": {
+  "pass": true,
+  "counts": {
+   "ess": {
+    "host": 44770068,
+    "host_raw": 46628441,
+    "server": 46612973,
+    "rules": "2026-11-20b"
+   },
+   "lutram": {
+    "host": 1658880,
+    "host_raw": 1658880,
+    "server": 1658880
+   },
+   "bram": {
+    "host": 5732352,
+    "host_raw": 5732352,
+    "server": 5732352
+   },
+   "ff": {
+    "host": 163153,
+    "host_raw": 175814,
+    "server": 175814,
+    "rules": "2026-12-01",
+    "instrumentation": {
+     "path": "<thesis>\\mldsa_mbv\\hw_fi\\hw_fi.runs\\impl_1\\instrumentation_ffs.tsv",
+     "sha256": "6cdef8ee72d3c29265e41a42d81eeea220bd482930716ef281b1ece7e823c003",
+     "rows": 7718,
+     "accelerator": 7160,
+     "kinds": {
+      "hold": 5501,
+      "hold_enable": 216,
+      "doreg": 1443
+     }
+    }
+   }
+  }
+ },
+ "Q9": {
+  "freeze_thaw_ms": 1.43,
+  "column_frames": 12,
+  "column_read_ms": 5.1,
+  "inject_cram_ms": 2.01,
+  "inject_ff_ms": 9.06,
+  "inject_lutram_ms": 7.57,
+  "inject_bram_ms": 38.87,
+  "full_read_s": 10.94,
+  "capture_s": 10.86,
+  "main_burst_ms": 9.0,
+  "check_burst_ms": 9.0,
+  "reset_before_fault_ms": 197.9
+ },
+ "Q10": {
+  "pass": true,
+  "controls": 8,
+  "failed_main": 8,
+  "persisted": 8,
+  "restored": 8,
+  "readback": {
+   "column": "0x820080-0x8200ff",
+   "frames": 128,
+   "identical": true,
+   "ones": 1536,
+   "ones_off_mask": 0,
+   "target_reads": 0,
+   "masked": true
+  },
+  "rows": [
+   {
+    "target": "0x00820099:66:0",
+    "site": "RAMB18_X1Y36",
+    "info": "control sign zetas101_U entry 200 bit 5 (table bit 1)",
+    "inject_ms": 43.5,
+    "main_failed": true,
+    "main": "1 failed ops, flags HANG ABORTED",
+    "persists": true,
+    "after_reset": "1 failed ops [0], flags HANG ABORTED",
+    "clean_after_flipback": true,
+    "ok": true
+   },
+   {
+    "target": "0x00820119:116:0",
+    "site": "RAMB18_X2Y46",
+    "info": "control sign zetas109_U entry 200 bit 5 (table bit 1)",
+    "inject_ms": 46.1,
+    "main_failed": true,
+    "main": "4 failed ops, flags -",
+    "persists": true,
+    "after_reset": "4 failed ops [0, 3, 6, 9], flags -",
+    "clean_after_flipback": true,
+    "ok": true
+   },
+   {
+    "target": "0x00800299:43:0",
+    "site": "RAMB18_X5Y8",
+    "info": "control sign zetas62_U entry 200 bit 5 (table bit 1)",
+    "inject_ms": 47.9,
+    "main_failed": true,
+    "main": "1 failed ops, flags HANG ABORTED",
+    "persists": true,
+    "after_reset": "1 failed ops [0], flags HANG ABORTED",
+    "clean_after_flipback": true,
+    "ok": true
+   },
+   {
+    "target": "0x00800099:86:0",
+    "site": "RAMB18_X1Y16",
+    "info": "control sign zetas86_U entry 200 bit 5 (table bit 1)",
+    "inject_ms": 44.8,
+    "main_failed": true,
+    "main": "1 failed ops, flags HANG ABORTED",
+    "persists": true,
+    "after_reset": "1 failed ops [0], flags HANG ABORTED",
+    "clean_after_flipback": true,
+    "ok": true
+   },
+   {
+    "target": "0x00800199:66:0",
+    "site": "RAMB18_X3Y12",
+    "info": "control sign zetas93_U entry 200 bit 5 (table bit 1)",
+    "inject_ms": 45.5,
+    "main_failed": true,
+    "main": "1 failed ops, flags HANG ABORTED",
+    "persists": true,
+    "after_reset": "1 failed ops [0], flags HANG ABORTED",
+    "clean_after_flipback": true,
+    "ok": true
+   },
+   {
+    "target": "0x00820399:33:0",
+    "site": "RAMB18_X7Y30",
+    "info": "control verify zetas117_U entry 200 bit 5 (table bit 1)",
+    "inject_ms": 48.4,
+    "main_failed": true,
+    "main": "4 failed ops, flags -",
+    "persists": true,
+    "after_reset": "4 failed ops [1, 4, 7, 10], flags -",
+    "clean_after_flipback": true,
+    "ok": true
+   },
+   {
+    "target": "0x00820499:43:0",
+    "site": "RAMB18_X9Y32",
+    "info": "control verify zetas69_U entry 200 bit 5 (table bit 1)",
+    "inject_ms": 47.1,
+    "main_failed": true,
+    "main": "4 failed ops, flags -",
+    "persists": true,
+    "after_reset": "4 failed ops [1, 4, 7, 10], flags -",
+    "clean_after_flipback": true,
+    "ok": true
+   },
+   {
+    "target": "0x00820499:33:0",
+    "site": "RAMB18_X9Y30",
+    "info": "control verify zetas77_U entry 200 bit 5 (table bit 1)",
+    "inject_ms": 45.9,
+    "main_failed": true,
+    "main": "4 failed ops, flags -",
+    "persists": true,
+    "after_reset": "4 failed ops [1, 4, 7, 10], flags -",
+    "clean_after_flipback": true,
+    "ok": true
+   }
+  ]
+ },
+ "Q12": {
+  "pass": true,
+  "cycles": 500,
+  "failed": 0,
+  "late": 0,
+  "targets": 500,
+  "inject_ms": 44.9,
+  "recovered": {},
+  "errors": []
+ },
+ "Q13": {
+  "pass": true,
+  "cycles": 500,
+  "failed": 0,
+  "late": 0,
+  "targets": 500,
+  "inject_ms": 9.0,
+  "recovered": {},
+  "errors": []
+ },
+ "Q14": {
+  "pass": true,
+  "cycles": 1800,
+  "failed": 0,
+  "not_restored": 0,
+  "cells": {
+   "ess idle": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 2.1,
+    "recovered": {},
+    "errors": [],
+    "not_restored": 0,
+    "failed_hidden": 0
+   },
+   "ess during": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 2.1,
+    "recovered": {},
+    "errors": [],
+    "not_restored": 0,
+    "failed_hidden": 0
+   },
+   "lutram idle": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 6.4,
+    "recovered": {},
+    "errors": [],
+    "not_restored": 0,
+    "failed_hidden": 0
+   },
+   "lutram during": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 6.4,
+    "recovered": {},
+    "errors": [],
+    "not_restored": 0,
+    "failed_hidden": 0
+   },
+   "ff idle": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 8.6,
+    "recovered": {},
+    "errors": []
+   },
+   "bram idle": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 43.6,
+    "recovered": {},
+    "errors": []
+   }
+  }
+ },
+ "Q15": {
+  "pass": true,
+  "columns": {
+   "columns": 20,
+   "seen": 20,
+   "restored": 20,
+   "written_back": 20,
+   "checks_clean": 20,
+   "errors": [],
+   "pass": true
+  },
+  "audit": {
+   "frames": 26109,
+   "noise_bits": 0,
+   "read_s": 10.7,
+   "flip_found": [
+    "0x0000260a:118:16"
+   ],
+   "found_exact": true,
+   "left_after_flipback": 0,
+   "check_clean": true,
+   "pass": true
+  },
+  "capture": {
+   "targets": 2,
+   "seen": 2,
+   "capture_s": [
+    10.7,
+    10.6
+   ],
+   "check_clean": true,
+   "pass": true
+  }
+ },
+ "Q16": {
+  "pass": true,
+  "faults": 216,
+  "planned": 216,
+  "per_class": 25,
+  "controls": 16,
+  "n_problems": 0,
+  "problems": [],
+  "outcomes": {
+   "lutram during": {
+    "MASKED": 25
+   },
+   "bram during": {
+    "MASKED": 25
+   },
+   "ff idle": {
+    "MASKED": 22,
+    "SDC": 1,
+    "DUE_HANG": 2
+   },
+   "lutram idle": {
+    "MASKED": 25
+   },
+   "bram idle": {
+    "MASKED": 25
+   },
+   "ess idle": {
+    "MASKED": 14,
+    "DUE_HANG": 2,
+    "SDC": 9
+   },
+   "ff during": {
+    "SDC": 2,
+    "MASKED": 21,
+    "DUE_HANG": 2
+   },
+   "control idle": {
+    "SDC": 4,
+    "DUE_HANG": 4
+   },
+   "ess during": {
+    "MASKED": 17,
+    "SDC": 7,
+    "DUE_HANG": 1
+   },
+   "control during": {
+    "MASKED": 4,
+    "DUE_HANG": 2,
+    "SDC": 2
+   }
+  },
+  "final_check_clean": true,
+  "ess_other_bits": 0,
+  "audit_bits": 0,
+  "audit_diff": [],
+  "s": 126,
+  "settings": "reset before every fault, LUT-RAM flip-back, pool inputs, ess observed, one flip-flop captured at idle, lutram and bram unobserved",
+  "s_per_fault": {
+   "bram during": 0.319,
+   "bram idle": 0.317,
+   "ess during": 0.31,
+   "ess idle": 0.34,
+   "ff during": 0.294,
+   "ff idle": 0.299,
+   "ff idle observed": 21.898,
+   "lutram during": 0.248,
+   "lutram idle": 0.249
+  },
+  "campaign_hours": {
+   "idle_all": {
+    "faults": 37809,
+    "hours": 3.8
+   },
+   "during_all": {
+    "faults": 38416,
+    "hours": 3.2
+   }
+  },
+  "file": "<thesis>\\results\\qualification\\2026-12-02_2220_493f6d79\\q16\\q16_results.csv"
+ },
+ "Q17": {
+  "pass": true,
+  "program_s": 593,
+  "main": "clean",
+  "gate": 1
+ },
+ "Q11": {
+  "pass": true,
+  "reset_before_fault": true,
+  "passes": 4,
+  "planned": 4,
+  "vectors_per_pass": 4096,
+  "sets_per_pass": 1024,
+  "vector_runs": 16384,
+  "sets": 4096,
+  "failed": {
+   "vector_runs": 0,
+   "main_bursts": 0,
+   "post_checks": 0,
+   "loads": 0,
+   "crashes": 0,
+   "pre_checks": 0
+  },
+  "shams": {
+   "idle": 2046,
+   "during": 2046,
+   "capture": 4,
+   "late": 0
+  },
+  "cycles": {
+   "exact": 4658,
+   "within_tol": 16384,
+   "outside_tol": 0,
+   "max_dev": 23,
+   "tol": 100,
+   "vectors_unstable": 2376,
+   "outside": []
+  },
+  "audit": {
+   "reads": 4,
+   "bits": 0,
+   "passes_with_diff": []
+  },
+  "board": {
+   "boots": 4096,
+   "failed_ops": 0,
+   "timeouts": 0,
+   "bus_faults": 0,
+   "crc_errors": 1,
+   "wdt_armed": true,
+   "resets_by_q11": 0,
+   "routine_resets": 4096
+  },
+  "temperature_c": [
+   54.98196687011716,
+   58.89895358886719
+  ],
+  "s_per_pass": 294.6,
+  "per_pass": [
+   {
+    "pass": 1,
+    "failed": 0,
+    "cycles_outside_tol": 0,
+    "audit_bits": 0,
+    "boots": 1024,
+    "temperature_c": 54.98196687011716,
+    "s": 293.8
+   },
+   {
+    "pass": 2,
+    "failed": 0,
+    "cycles_outside_tol": 0,
+    "audit_bits": 0,
+    "boots": 2048,
+    "temperature_c": 57.43008356933592,
+    "s": 295.8
+   },
+   {
+    "pass": 3,
+    "failed": 0,
+    "cycles_outside_tol": 0,
+    "audit_bits": 0,
+    "boots": 3072,
+    "temperature_c": 58.531736083984356,
+    "s": 293.0
+   },
+   {
+    "pass": 4,
+    "failed": 0,
+    "cycles_outside_tol": 0,
+    "audit_bits": 0,
+    "boots": 4096,
+    "temperature_c": 58.89895358886719,
+    "s": 295.9
+   }
+  ],
+  "errors": [],
+  "upper_95": {
+   "per_vector_run": 0.00018311,
+   "per_set": 0.00073242
+  },
+  "files": [
+   "<thesis>\\results\\qualification\\2026-12-02_2220_493f6d79\\q11_vectors.csv",
+   "<thesis>\\results\\qualification\\2026-12-02_2220_493f6d79\\q11_sets.csv"
+  ]
+ }
+}

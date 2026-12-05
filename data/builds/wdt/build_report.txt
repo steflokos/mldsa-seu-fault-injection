@@ -1,0 +1,63 @@
+# cd thesis\mldsa_mbv; python -I scripts\build_report.py baseline=hw_baseline\hw_baseline.runs\impl_1 wdt=hw_wdt\hw_wdt.runs\impl_1 --ref baseline --ip-params --netlist
+
+== FLOW (a difference here makes the builds not comparable)
+                        baseline                                      wdt                                           
+Vivado                  v2025.2 6299465                               v2025.2 6299465                               
+run started             Fri Nov 13 21:53:11 2026                      Sat Nov 14 08:02:57 2026                      
+synth_design            synth_design -part xcku040-sfva784-1-c        synth_design -part xcku040-sfva784-1-c        
+incremental synthesis   no                                            no                                            
+link_design             -top <top>_wrapper -part xcku040-sfva784-1-c  -top <top>_wrapper -part xcku040-sfva784-1-c  
+opt_design              -directive ExploreWithRemap                   -directive ExploreWithRemap                   
+place_design            (defaults)                                    (defaults)                                    
+phys_opt_design         (defaults) | (defaults)                       (defaults) | (defaults)                       
+route_design            (defaults)                                    (defaults)                                    
+write_bitstream         -force <top>_wrapper.bit                      -force <top>_wrapper.bit                      
+phys_opt result         no violation, netlist unchanged               no violation, netlist unchanged               
+set_param (non-benign)  general.usePosixSpawnForFork 1                general.usePosixSpawnForFork 1                
+
+== CONSTRAINT FILES (differences are expected only where a feature is under test)
+                baseline                    wdt                         
+impl read_xdc   config.xdc                  config.xdc                  
+synth read_xdc  config.xdc, dont_touch.xdc  config.xdc, dont_touch.xdc  
+
+== RESULTS (utilization = post-place report, timing/power = post-route)
+                     baseline              wdt                   
+CLB LUTs             179482                179653                   <-- differs
+  LUT as logic       153405                153576                   <-- differs
+  LUT as dist. RAM   20232                 20232                 
+  LUT as SRL         5845                  5845                  
+CLB registers        166288                166464                   <-- differs
+BRAM tiles           178.5                 178.5                 
+  RAMB36 / RAMB18    116 / 125             116 / 125             
+DSP                  812                   812                   
+CARRY8               3908                  3912                     <-- differs
+control sets         5002                  5019                     <-- differs
+WNS / WHS (ns)       0.519 / 0.028         0.385 / 0.029            <-- differs
+endpoints (failing)  679926 (0)            680304 (0)               <-- differs
+power total (W)      4.683                 4.697                    <-- differs
+  dynamic            4.142                 4.156                    <-- differs
+  static             0.540                 0.541                    <-- differs
+  Tj (C)             35.2                  35.2                  
+  confidence         Medium                Medium                
+  signals            1.833                 1.844                    <-- differs
+  CLB logic          1.197                 1.199                    <-- differs
+  clocks             0.350                 0.351                    <-- differs
+  block RAM          0.459                 0.460                    <-- differs
+essential bits       47,509,999 (46.10%)   47,405,553 (46.00%)      <-- differs
+unrouted nets        0                     0                     
+methodology          ULMTCS-1:1 CLKC-55:1  ULMTCS-1:1 CLKC-55:1  
+
+== IP PARAMETERS vs reference 'baseline' (resolved .xci values)
+-- wdt: 34 cells (reference 33); only here: ['axi_timebase_wdt_0', 'mbox_ctx/acc_ctrl', 'mbox_ctx/bram', 'mbox_ctx/cpu_ctrl', 'mbox_out/acc_ctrl', 'mbox_out/bram', 'mbox_out/cpu_ctrl', 'mbox_pk/acc_ctrl', 'mbox_pk/bram', 'mbox_pk/cpu_ctrl', 'mbox_rnd/acc_ctrl', 'mbox_rnd/bram', 'mbox_rnd/cpu_ctrl', 'mbox_sig/acc_ctrl', 'mbox_sig/bram', 'mbox_sig/cpu_ctrl', 'mbox_sk/acc_ctrl', 'mbox_sk/bram', 'mbox_sk/cpu_ctrl']; only in reference: ['mbox_m1/acc_ctrl', 'mbox_m1/bram', 'mbox_m1/cpu_ctrl', 'mbox_m2/acc_ctrl', 'mbox_m2/bram', 'mbox_m2/cpu_ctrl', 'mbox_m3/acc_ctrl', 'mbox_m3/bram', 'mbox_m3/cpu_ctrl', 'mbox_m4/acc_ctrl', 'mbox_m4/bram', 'mbox_m4/cpu_ctrl', 'mbox_m5/acc_ctrl', 'mbox_m5/bram', 'mbox_m5/cpu_ctrl', 'mbox_m6/acc_ctrl', 'mbox_m6/bram', 'mbox_m6/cpu_ctrl']
+   clk_wiz_0: m:c_component_name hw_wdt_clk_wiz_0_0->hw_baseline_clk_wiz_0_0
+   mbox_m/bram: c:MEM_FILE hw_wdt_bram_0.mem->hw_baseline_blk_mem_gen_0_0.mem; m:C_INIT_FILE hw_wdt_bram_0.mem->hw_baseline_blk_mem_gen_0_0.mem
+   microblaze_riscv_0: m:C_INSTANCE hw_wdt_microblaze_riscv_0_0->hw_baseline_microblaze_riscv_0_0
+   microblaze_riscv_0_axi_intc: c:C_ASYNC_INTR 0xFFFFFFF8->0xFFFFFFFC; c:C_KIND_OF_INTR 0xFFFFFFF8->0xFFFFFFFC; c:C_NUM_INTR_INPUTS 3.0->2.0; m:C_ASYNC_INTR 0xFFFFFFF8->0xFFFFFFFC; m:C_INSTANCE hw_wdt_microblaze_riscv_0_axi_intc_0->hw_baseline_microblaze_riscv_0_axi_intc_0; m:C_KIND_OF_INTR 0xfffffff8->0xfffffffc ...
+   microblaze_riscv_0_axi_periph: c:NUM_MI 11.0->10.0
+   microblaze_riscv_0_local_memory/lmb_bram: c:MEM_FILE hw_wdt_lmb_bram_0.mem->hw_baseline_lmb_bram_0.mem; m:C_INIT_FILE hw_wdt_lmb_bram_0.mem->hw_baseline_lmb_bram_0.mem
+
+== ACCELERATOR NETLIST (synthesized out of context; equal counts = same design)
+  baseline     373076 instances, 2213 cells, 912482 nets
+  wdt          373076 instances, 2213 cells, 912482 nets
+
+FLOW IDENTICAL

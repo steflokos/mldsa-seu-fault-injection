@@ -1,0 +1,101 @@
+% ------------------------------------------------------------------
+% Page layout
+% ------------------------------------------------------------------
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+% ------------------------------------------------------------------
+% Math
+% ------------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+% ------------------------------------------------------------------
+% Graphics and tables
+% ------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,fit,backgrounds,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Float pages: stack floats from the top with normal gaps.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 4pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+% Captions: small, bold label, 6 pt from the float; table captions on top.
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\captionsetup[table]{position=top}
+
+% Two-column list of abbreviations
+\usepackage{multicol}
+
+% List of abbreviations (frontmatter/abbreviations.tex)
+\usepackage[nohyperlinks]{acronym}
+\tikzset{
+    fig/.style={font=\footnotesize, >={Latex[length=1.6mm]}},
+    blk/.style={draw, rounded corners=1.5pt, fill=white, align=center, inner
+    sep=2pt},
+    soc/.style={blk, fill=gray!12},
+    acc/.style={blk, fill=gray!32},
+    stopped/.style={draw, pattern=north east lines, pattern color=gray!70},
+}
+
+% ------------------------------------------------------------------
+% Algorithms / pseudocode (e.g. signing, verification, fault models)
+% ------------------------------------------------------------------
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% ------------------------------------------------------------------
+% Code listings (e.g. C / HLS snippets)
+% ------------------------------------------------------------------
+\usepackage{listings}
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    captionpos=b,
+}
+
+% ------------------------------------------------------------------
+% Bibliography (biblatex + biber backend)
+% ------------------------------------------------------------------
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\addbibresource{references.bib}
+% Ragged-right bibliography, so that DOIs and URLs are not letter-spaced.
+\AtBeginBibliography{\raggedright}
+% Let the line breaker stretch inter-word space rather than overfill a line with
+% an unbreakable \texttt name or reference.
+\setlength{\emergencystretch}{3em}
+
+% ------------------------------------------------------------------
+% Hyperlinks (load last, per usual biblatex/hyperref ordering advice)
+% ------------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+}
+
+% ------------------------------------------------------------------
+% Open work. \draftfalse hides every \todo and prints \tbd in black;
+% leave it on while results are still missing.
+% ------------------------------------------------------------------
+\newif\ifdraft
+\drafttrue
+\newcommand{\todo}[1]{\ifdraft{\color{red}\textbf{[TODO: #1]}}\fi}
+\newcommand{\tbd}{\ifdraft{\color{red}--}\else--\fi}
+% Tentative text, kept but not yet settled: blue while drafting, black in the
+% final build.
+\newcommand{\tentative}[1]{\ifdraft{\color{blue}#1}\else#1\fi}

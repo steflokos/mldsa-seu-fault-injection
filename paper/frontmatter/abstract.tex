@@ -1,0 +1,49 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Post-quantum signature schemes are now standardized and are likely to be
+adopted on embedded and safety-critical platforms, but FIPS~204, the standard
+for ML-DSA, specifies an idealized algorithm and says nothing about hardware whose execution is
+disturbed, for instance by radiation. This work studies the reliability of an
+ML-DSA-44 accelerator on an SRAM-based FPGA under single-bit upsets.
+
+An open-source HLS accelerator was audited against FIPS~204. It implemented the
+internal functions of the standard, with the message representative of signing
+computed outside and deterministic signing only: options that FIPS~204 permits,
+but that leave the message formatting with its context string to software and
+rule out hedged signing. Three changes move the formatting on chip and make the
+signing randomness an input. The revised
+accelerator produces signatures identical to those of an independent reference
+implementation. It runs in a MicroBlaze~V
+system on a Kintex UltraScale device, isolated so that injected faults reach
+only the accelerator. Two campaigns injected 76{,}225 single-bit upsets through
+JTAG with the clock stopped, one between operations and one at a random instant
+inside them. Nearly every bit of the first campaign was injected again in the
+second, so the two instants can be compared bit by bit.
+
+Upsets of the essential configuration bits cause a failure in 40.26\% of the
+cases and account for 99\% of the failure rate. Flip-flops fail in 8.54\% of
+their upsets when struck between operations and in 9.77\% when struck during
+them. The difference comes from datapath registers that hold live data.
+Flip-flops are 0.3\% of the bits of the four classes and 0.1\% of the bits whose upset
+causes a failure. Block-RAM content fails in 1.39 to 1.87\% of its upsets, and
+distributed RAM only when struck during operations, in 0.26\%. Over the
+configuration memory of the device, the failures of the essential bits amount to
+a vulnerability factor of 17.49\%, above the typical 5\% and the worst case of
+10\% that the device vendor gives. None of the sampled upsets made the
+accelerator accept a modified signature. With the vendor's neutron cross-sections, one device fails once in 189 years at
+sea level and once in 138 days at 40\,kft. With published orbit rates of the
+device, it fails about once in two months in the orbit of the International
+Space Station and about once a week in a geostationary orbit. A fleet of $N$
+devices fails $N$ times as often, so 1{,}000 devices at sea level fail once in 69
+days. Most flip-flop
+failures arise in the control registers of the dataflow FIFOs: they are 8.6\%
+of the flip-flops but cause 68 to 77\% of the flip-flop failures at either
+instant, because a shifted FIFO stays misaligned until the next reset. Since the
+release of a signature and the verification decision both fail open, such a
+shift can release an invalid signature. Protection measures at the logic and HLS
+level follow from this. Of these, only verifying each signature before its
+release covers the configuration bits. An equivalent ASIC in the same node,
+which has no configuration memory, would by our estimate fail about 80 to 640
+times less often at the same duty cycle, for an assumed cross-section of its
+flip-flops.

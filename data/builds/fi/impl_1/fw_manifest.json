@@ -1,0 +1,21 @@
+{
+ "made": "2026-12-01T20:47:02",
+ "firmware_build": "fw3 Nov 15 2026 09:52:38",
+ "processor": "hw_fi_i/microblaze_riscv_0",
+ "files": {
+  "elf": "<thesis>\\mldsa_mbv\\sw\\app_component\\build\\app_component.elf",
+  "bit_in": "<thesis>\\mldsa_mbv\\hw_fi\\hw_fi.runs\\impl_1\\hw_fi_wrapper.bit",
+  "mmi": "<thesis>\\mldsa_mbv\\hw_fi\\hw_fi.runs\\impl_1\\hw_fi_wrapper.mmi",
+  "bit_fw": "<thesis>\\mldsa_mbv\\hw_fi\\hw_fi.runs\\impl_1\\hw_fi_wrapper_fw.bit",
+  "ll": "<thesis>\\mldsa_mbv\\hw_fi\\hw_fi.runs\\impl_1\\hw_fi_wrapper.ll",
+  "ebd": "<thesis>\\mldsa_mbv\\hw_fi\\hw_fi.runs\\impl_1\\hw_fi_wrapper.ebd"
+ },
+ "sha256": {
+  "elf": "bf8839a02e6bb527829bcf4c1c7a07e524ccd18bfac70d4128997828aafe82f2",
+  "bit_in": "d5b5e08f2adea387ccb851f08249b82a3ad9deb6ddac0af9163a32599dbda5be",
+  "mmi": "7ace1989a7fef90e3bc7b41a5a7720a5fd8c0d3f34eedc8cd9924664d66577ed",
+  "bit_fw": "830898ae4ec19125c6c6987dcc761cabf316891220a083451558b0e0d60f9ffa",
+  "ll": "562f8775a9a53f118eefbc76ae460d9bfb297f60471a9c7781f321df30225678",
+  "ebd": "01f30bd3498be45e3ba07951ef801f6024c1d350f0f79065f337115dc248ad09"
+ }
+}

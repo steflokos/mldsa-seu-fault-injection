@@ -1,0 +1,142 @@
+# Deployment scenarios of the failure-rate estimate (RQ1). Explained in scenarios/README.md.
+#   .venv\Scripts\python.exe -m mldsafi.rates scenarios\scenarios.toml                    every scenario
+#   .venv\Scripts\python.exe -m mldsafi.rates scenarios\scenarios.toml --only A1,D1       some of them
+#   .venv\Scripts\python.exe -m mldsafi.rates scenarios\scenarios.toml --measure idle=..\..\data\campaign_idle
+# Writes out\rates.md (every step explained) and out\rates.json (for the thesis tables), next to this file.
+#
+# Until the campaigns have run, the failure fractions are placeholders ([vf] below) and the report marks every scenario
+# that uses one. When a campaign exists: name its folder under [measurements] and point [vf] at it.
+
+[calculator]
+inputs = "inputs.toml"
+out = "out"
+failure = "strict"                         # the headline failure definition (rates.py FAILURE_DEFS)
+also = ["lenient", "sdc", "due"]           # further definitions, one line each in the report
+
+[measurements]                             # alias = campaign folder (written by fi.py campaign), relative to this file
+# The thesis campaigns, to name here and restore [vf] below (the thesis rates come from analysis_scripts/failure_rates.py):
+# idle = "../../../data/campaign_idle"
+# during = "../../../data/campaign_during"
+
+[vf]                                       # where each failure fraction comes from (a scenario can override it)
+# "bound" (f = 1), "prior:<name>", a number, or "<alias>:<class>|<timing>". Placeholders; with the campaigns above:
+# ess = "idle:ess|idle", lutram = "idle:lutram|idle", bram = "idle:bram|idle", ff_idle = "idle:ff|idle",
+# ff_during = "during:ff|during"
+ess = "bound"
+lutram = "bound"
+bram = "bound"
+ff_idle = "bound"
+ff_during = "bound"
+# before the idle campaign: ess = "prior:wp462", the others "bound"
+
+[priors.wp462]
+value = 0.2
+low = 0.1
+high = 0.3
+source = "AMD WP462 v1.0 (2015): upsets to essential bits 'have only a 10% to 30% probability of affecting design functionality'"
+
+[adjust]                                   # changes to the populations, each with its reason (off by default)
+# e.g. ff = { delta = -1000, why = "..." }. The FI build's own registers are no longer in ff (DESIGN.md, D10).
+
+# ---------------------------------------------------------------------------------------------------------------------
+# A scenario card. `base` copies another card, then the keys given here replace its keys.
+#   environment     a name in inputs.toml [environment]
+#   devices         number of deployed devices (a fleet multiplies the rate)
+#   mission_hours   powered hours the result is given for (P of at least one failure)
+#   duty            share of powered time the accelerator computes (mixes the flip-flop timings)
+#   ops_per_hour    operations of the accelerator per powered hour (exposure of persistent upsets; per 1e9 operations)
+#   repair          how long a persistent upset stays: {kind = "scrub", period_s} (SEM IP scan),
+#                   {kind = "power_cycle", period_h} (reconfiguration), {kind = "none"} (until the mission ends)
+#   use_window_s    for event-driven use (a boot check): exposure per use -> probability per use
+#   workload        "sign", "verify" or "mixed": checked against the workload of the campaign behind ff_during
+#   target          {fit, label}: a budget per device to compare with
+#   failure / also / vf    override the [calculator] / [vf] defaults
+
+[scenario.A1]
+title = "Car at sea level, one vehicle"
+use = "secure boot and update verification (verify only, at start-up)"
+workload = "verify"
+environment = "sea_level"
+devices = 1
+mission_hours = 8000               # powered hours over 15 years: assumption (example mission profiles use 6,000-12,000 h)
+duty = 1e-6                        # a few verifications per drive
+ops_per_hour = 10
+repair = { kind = "power_cycle", period_h = 1.0 }   # the bitstream is reloaded at every start; mean drive 1 h (assumption)
+use_window_s = 0.1                 # from configuration to the end of the boot verification (assumption)
+target = { fit = 10, label = "ISO 26262-5 PMHF for an ASIL D item (< 10 FIT for the whole item; check the standard)" }
+
+[scenario.A2_1600]
+base = "A1"
+title = "Car at 1,600 m, one vehicle"
+environment = "alt_1600m"
+
+[scenario.A2_3000]
+base = "A1"
+title = "Car at 3,000 m, one vehicle"
+environment = "alt_3000m"
+
+[scenario.A2_4000]
+base = "A1"
+title = "Car at 4,000 m, one vehicle"
+environment = "alt_4000m"
+
+[scenario.A3]
+base = "A1"
+title = "Car fleet at sea level, one million vehicles"
+devices = 1_000_000
+
+[scenario.D1]
+title = "Data centre at sea level, 1,000 accelerators, scrubbed"
+use = "signing service (sign-heavy, around the clock)"
+workload = "sign"
+environment = "sea_level_dc"
+devices = 1000
+mission_hours = 43_830             # five years, always on
+duty = 0.9
+ops_per_hour = 3.6e6               # 1,000 signatures per second per device (a sign takes about 0.8 ms)
+repair = { kind = "scrub", period_s = 0.022 }       # SEM IP, XCKU040: at most 22 ms per scan at ICAP Fmax (PG187 v3.1, Table 2-7)
+target = { fit = 1000, label = "WP395 example: a communications hub needs < 1,000 FIT (per system)" }
+
+[scenario.D1n]
+base = "D1"
+title = "Data centre at sea level, 1,000 accelerators, not scrubbed"
+repair = { kind = "power_cycle", period_h = 720.0 }  # a monthly maintenance reboot (assumption)
+
+[scenario.D2]
+base = "D1"
+title = "Data centre at 2,200 m, 1,000 accelerators, scrubbed"
+environment = "alt_2200m_dc"
+
+[scenario.V1]
+title = "Aircraft at 40,000 ft, mid-latitude, one flight"
+use = "software loading and datalink authentication (verify-heavy)"
+workload = "verify"
+environment = "flight_40kft_mid"
+devices = 1
+mission_hours = 5                  # one flight (assumption)
+duty = 0.01
+ops_per_hour = 100
+repair = { kind = "power_cycle", period_h = 5.0 }   # reconfigured before every flight
+target = { fit = 1, label = "ARP4761: 1e-9 per flight hour = 1 FIT for a catastrophic condition (hazardous 1e-7, major 1e-5)" }
+
+[scenario.V2]
+base = "V1"
+title = "Aircraft at 40,000 ft, polar route, one flight"
+environment = "flight_40kft_polar"
+
+[scenario.S1]
+title = "Low Earth orbit, one satellite"
+use = "telecommand authentication (verify only, low rate)"
+workload = "verify"
+environment = "leo"
+devices = 1
+mission_hours = 43_830             # five years
+duty = 0.001
+ops_per_hour = 60
+repair = { kind = "scrub", period_s = 0.022 }       # scrubbing is required in orbit
+
+[scenario.S2]
+base = "S1"
+title = "Geostationary orbit, one satellite"
+environment = "geo"
+mission_hours = 131_490            # fifteen years

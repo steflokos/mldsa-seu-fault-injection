@@ -1,0 +1,46 @@
+{
+ "status": "new",
+ "stop_reason": "",
+ "sessions": [],
+ "programs_used": 0,
+ "topup_rounds": 0,
+ "audits": [],
+ "last_clean_audit": null,
+ "faults_since_audit": 0,
+ "qualified": {
+  "Q4": {
+   "pass": true,
+   "date": "2026-12-03 08:49:50",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q12": {
+   "pass": true,
+   "date": "2026-12-03 08:50:37",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q13": {
+   "pass": true,
+   "date": "2026-12-03 08:50:52",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q14": {
+   "pass": true,
+   "date": "2026-12-03 08:52:17",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  },
+  "Q16": {
+   "pass": true,
+   "date": "2026-12-03 08:54:26",
+   "fingerprint": "493f6d798d7a98c3",
+   "server": "1.0.11"
+  }
+ },
+ "inflight": null,
+ "rows": 0,
+ "counts": {},
+ "infra_only": {}
+}

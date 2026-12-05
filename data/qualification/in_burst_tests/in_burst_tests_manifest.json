@@ -1,0 +1,119 @@
+{
+ "created": "2026-12-03 08:40:48",
+ "kind": "qualification",
+ "tests": "Q4:500,Q12:500,Q13:500,Q14:300,Q16:25",
+ "design_fingerprint": {
+  "bit": "830898ae4ec19125c6c6987dcc761cabf316891220a083451558b0e0d60f9ffa",
+  "ll": "size 622907772 mtime 1796150590",
+  "ebd": "size 109489625 mtime 1796150526",
+  "xdc": "7c1d5e5516fb740ac44430172f5f11355f86e1d86b040d5b671a680890d8da66"
+ },
+ "design_id": "493f6d798d7a98c3",
+ "pblock": "mldsa_accel_fi",
+ "host": "3.5.3",
+ "config": {
+  "board": {
+   "port": "COM3",
+   "baud": 1250000,
+   "timeout_s": 2.0
+  },
+  "skraft": {
+   "ip": "127.0.0.1",
+   "port": 50051,
+   "serial": "<adapter>",
+   "bit": "hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper_fw.bit",
+   "ll": "hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper.ll",
+   "ebd": "hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper.ebd",
+   "xdc": "scripts/skraft_fi_pblock.xdc",
+   "pblock": "mldsa_accel_fi",
+   "accel_hier": "/mldsa_accelerator_",
+   "instrumentation": "auto",
+   "timing": "idle",
+   "during_window": [
+    0.05,
+    0.95
+   ],
+   "stop_lead_ms": 1.5,
+   "late_check_ms": 2.0,
+   "jtag_latency_ms": 1,
+   "gate_retries": 5
+  },
+  "workload": {
+   "vectors": 4,
+   "vector_seed": 20261115,
+   "signs": 4,
+   "verifies": 4,
+   "negatives": 4,
+   "order": "interleaved",
+   "check_rounds": 1,
+   "pool": "sw/host/pools/pool_42_64x64.json",
+   "pool_seed": 42,
+   "pool_keys": 64,
+   "pool_messages": 64,
+   "strict": false,
+   "sign_timeout_cycles": 0,
+   "verify_timeout_cycles": 0
+  },
+  "observer": {
+   "enabled": true,
+   "ff_capture": true
+  },
+  "recovery": {
+   "rungs": [
+    "reset",
+    "frame",
+    "program"
+   ],
+   "reset_before_fault": true,
+   "lutram_flipback": false,
+   "max_programs": 3,
+   "max_programs_total": 10
+  },
+  "campaign": {
+   "seed": 42,
+   "order": "shuffle",
+   "name": "campaign",
+   "description": "",
+   "fault_model": "sbu",
+   "topup": true,
+   "topup_rounds": 3,
+   "max_infra_in_a_row": 10,
+   "max_hours": 0,
+   "max_faults": 0,
+   "audit_every": 1000,
+   "require_q4": true,
+   "require_q10": true,
+   "require_q12": true,
+   "require_q13": true,
+   "require_qualification": true,
+   "results_dir": "../results"
+  },
+  "sampling": {
+   "confidence": 0.95,
+   "margin": 0.01,
+   "p": 0.5
+  },
+  "qualify": {
+   "tests": "Q0,Q2:200,Q3:100,Q4:500,Q5:100,Q6:100,Q7,Q8,Q9,Q10,Q12:500,Q13:500,Q14:300,Q15,Q16:25,Q17",
+   "full": "Q0,Q2:1000,Q3:1000,Q4:5000,Q5:1000,Q6:1000,Q7,Q8,Q9,Q10,Q12:4000,Q13:2000,Q14:1000,Q15:50,Q16:100,Q17,Q11:16",
+   "bram_controls": [],
+   "pool": "sw/host/pools/pool_42_64x64.json",
+   "background": 4,
+   "smoke": "Q0,Q2:20,Q3:20,Q4:50,Q5:20,Q6:5,Q7,Q8,Q9,Q10,Q12:50,Q13:50,Q14:10,Q15:5,Q16:3,Q11:1,Q17"
+  },
+  "estimate": {
+   "ess": 0.19,
+   "ff": 0.08,
+   "ff_capture": 21.4,
+   "pool_reload_s": 0.155,
+   "reset_before_fault_s": 0.25,
+   "lutram": 0.07,
+   "bram": 0.15,
+   "session_min": 14,
+   "qualify_min": 45,
+   "audit_s": 11,
+   "sign_ms": 0.79,
+   "verify_ms": 0.25
+  }
+ }
+}

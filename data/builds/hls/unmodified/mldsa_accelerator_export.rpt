@@ -1,0 +1,23 @@
+
+
+Implementation tool: Xilinx Vivado v.2025.2
+Project:             mldsa
+Solution:            mldsa2
+Device target:       xcku040-sfva784-1-c
+Report date:         Fri Nov 13 18:04:00 +0200 2026
+
+#=== Post-Synthesis Resource usage ===
+SLICE:            0
+LUT:         168762
+FF:          150073
+DSP:            804
+BRAM:           601
+URAM:             0
+LATCH:            0
+SRL:          10395
+CLB:              0
+
+#=== Final timing ===
+CP required:                     5.000
+CP achieved post-synthesis:      3.981
+Timing met

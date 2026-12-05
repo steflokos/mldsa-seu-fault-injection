@@ -1,0 +1,160 @@
+# Default configuration of the FI host (README.md, "Configuration").
+# Relative paths are relative to the repository root. Override any key with --config <file.toml> (only the keys you
+# change) or on the command line with --set section.key=value (TOML value syntax, e.g. --set skraft.timing='"during"').
+
+[board]
+port = "COM3"
+baud = 1250000
+timeout_s = 2.0
+
+[skraft]
+ip = "127.0.0.1"
+port = 50051
+serial = "<your adapter serial>"                           # JTAG adapter as SK-RAFT lists it
+bit = "hardware/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper_fw.bit"   # WITH the firmware (merge_fw.py)
+ll = "hardware/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper.ll"
+ebd = "hardware/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper.ebd"
+xdc = "hardware/constraints/skraft_fi_pblock.xdc"
+pblock = "mldsa_accel_fi"                                  # injection target (the accelerator); campaigns refuse others
+accel_hier = "/mldsa_accelerator_"                         # flip-flops / block RAMs whose net or cell lacks this are left out
+# The flip-flops the FI build adds (hold, enable and DO_REG-conversion registers), written by scripts/check_doreg_routed.tcl
+# on the routed checkpoint; ff leaves them out (host 3.4.0). "auto" = instrumentation_ffs.tsv next to the .ll (the same
+# build); a path = that file; "" = only nets named bram_hold are left out (the rule up to host 3.3.0).
+instrumentation = "auto"
+# When the fault lands relative to the computation:
+#   "idle"   - clock stopped between commands, the fault is in place before the next burst starts (default)
+#   "during" - clock stopped at a random moment inside a running burst (needs qualification Q4 first)
+timing = "idle"
+during_window = [0.05, 0.95]   # fraction of the calibrated burst length in which the stop should reach the board
+# Host 3.5.3: the stop reaches the board 0.6-1.5 ms after the host's moment (the USB-UART latency of the burst's ack, then
+# the clock-gate write over gRPC, the server and USB-JTAG). Bursts take ~5 ms, so without a lead 12.5 % of the
+# faults of a during run landed after the burst, unflagged. The host draws
+# its moment this much earlier (campaign.Rig.during_at): the stop then lands at most at the window's end. 0 = up to 3.5.2.
+stop_lead_ms = 1.5
+# Host 3.5.3: with the clock stopped, at least this long after the stop, a byte of the burst's report on the UART means the
+# burst had ended before the stop (during-late; campaign.Rig.late_probe). The USB-UART latency timer is 1 ms.
+late_check_ms = 2.0
+jtag_latency_ms = 1            # FTDI latency timer of the JTAG adapter; -1 leaves the server's setting
+gate_retries = 5
+
+[workload]                     # what the board runs while the fault is in place (DESIGN.md)
+vectors = 4                    # distinct vectors per fault = the firmware's 4 slots (DESIGN.md, D1)
+vector_seed = 20261115         # the 4 fixed vectors when no pool is set: NIST tcId 184, max-length, short deterministic, mid
+signs = 4                      # sign operations (a multiple of vectors: a round signs every vector once); D1: one round
+verifies = 4                   # verifications of the valid signature (must accept)
+negatives = 4                  # tampered verifies: one flipped bit, must be rejected (false accepts; DESIGN.md, D2)
+order = "interleaved"          # the only order: one burst, per vector S V N (equal counts of the kinds present) (D5)
+check_rounds = 1               # post-check burst after the repair (one round of every kind per vector) (D6)
+# The input pool (DESIGN.md, D3 / D4 / D7): "" = the 4 fixed vectors above. A path (relative to the repository root) = rotate:
+# every fault draws one key and `vectors` of its messages from it. Build it with `fi.py pool --build`, then run the
+# board's golden run once with `fi.py pool --golden` (a campaign refuses a pool without it).
+pool = ""
+pool_seed = 42                 # 2026-12-02: the campaigns' pool rebuilt with seed 42 (was 20261119)
+pool_keys = 64
+pool_messages = 64
+strict = false                 # restage every input before every op
+sign_timeout_cycles = 0        # 0 = firmware default (5,000,000)
+verify_timeout_cycles = 0      # 0 = firmware default (1,000,000)
+
+[observer]
+# Read the target area before and after every injection: the frame recovery of ess needs it (the flip itself is proven
+# by the qualification). Never inside a running burst: at during timing the column is read before and after the burst,
+# and the flip-flop capture is refused there (DESIGN.md, D9). Block RAM is never observed (host 3.5.0): the server
+# masks block-RAM content readback since SK-RAFT 1.0.5; qualification Q10 and Q16 prove its flip and flip-back.
+enabled = true
+ff_capture = true              # flip-flops need a full capture readback (seconds): a small fraction per campaign file
+
+[recovery]
+# No server scrub: server 1.0.3's essential scrub wiped the design with and without the readback files (runs/scrub_msd,
+# 2026-11-19); an INFRA essential-bit fault goes straight to "program". Pilots 1-3 (3,050 faults) never needed it.
+rungs = ["reset", "frame", "program"]
+# Reset the board before every fault (DESIGN.md, D11; host 3.2.0): the firmware-forced watchdog reset, HELLO, the
+# fault's own inputs, the watchdog armed and one check burst that must be clean, then the injection. Without it a fault
+# meets whatever state the previous fault left once its post-check was clean, and earlier campaigns showed
+# that idle flip-flop faults can leave control state that the post-check does not show. About 0.25 s per
+# fault. The ladder above still runs after a failing post-check; the row's `pre` column says how the start went.
+reset_before_fault = false
+# Flip an injected LUT-RAM bit back after the post-check (host 3.2.0), as the SK-RAFT client's own campaign does with
+# every injected bit (application_examples/test_neo_hardened, run_injection.py; manual 1.3, section 5.4: injected faults
+# stay until you correct them). Blind (readback cannot see LUT-RAM), after the outcome is known, and checked by the next
+# fault's reset and check burst. ess and bram are flipped back anyway, before the post-check (ess checked by readback;
+# bram blind since host 3.5.0, the server masks its readback); a flip-flop is not (its state has moved on, and the reset
+# before the next fault clears it).
+lutram_flipback = false
+max_programs = 3              # programFPGA (about 9 min each) per session; then stop, resumable
+max_programs_total = 10        # per campaign folder, over every session (the state file counts them); 0 = no limit
+
+[campaign]
+seed = 20261115                # campaign files set their own; selftest --qualify draws its few targets with this one
+order = "shuffle"              # "shuffle" or "by-class"
+name = "campaign"              # output stem <YYYY-MM-DD_HHMM>_<name>
+description = ""
+fault_model = "sbu"            # single-bit upset (the only model)
+topup = true                   # replace INFRA / during-late / multi-bit rows from the same seeded stream until each class has n valid
+topup_rounds = 3
+max_infra_in_a_row = 10        # host 3.5.1: this many targets in a row ending INFRA stop the run (the sequence resumes it
+                               # in a new session); 0 = never
+max_hours = 0                  # per session: stop (resumable) after this many hours; 0 = no limit; --hours overrides
+max_faults = 0                 # per session: stop (resumable) after this many faults; 0 = no limit; --limit overrides
+audit_every = 1000             # every N faults a full configuration readback against the golden; 0 = off
+require_q4 = true              # refuse "during" targets until Q4 has passed in the campaign folder
+require_q10 = true             # refuse bram targets until Q10 (content flips take effect) has passed
+require_q12 = true             # refuse bram targets at during timing until Q12 (mid-burst block-RAM access) has passed
+require_q13 = true             # refuse ff targets at during timing until Q13 (in-burst flip-flop double flip) has passed
+                               # on this server version (not for the double_flip control campaign itself)
+# Host 3.5.0: do not start at all until every qualification test the campaign needs (campaign.required_tests: Q0-Q3,
+# Q5-Q8, Q15-Q17, plus Q4, Q10, Q12, Q13, Q14 by its classes and timings) has passed for this design on this SK-RAFT
+# server version, in a record of host 3.5.0 or later. false = only the per-target holds above.
+require_qualification = true
+results_dir = "results"        # relative to the repository root
+
+[sampling]                     # mode = "formula" (Leveugle et al., DATE 2009); each class may override these three
+confidence = 0.95              # t = 1.960
+margin = 0.01                  # e, absolute (0.01 = 1 percentage point)
+p = 0.5                        # assumed failing proportion; 0.5 is the conservative (largest-n) choice
+
+[qualify]                      # `fi.py selftest --qualify` (not part of a campaign): recorded per design in results\qualification
+# Host 3.5.0 (qualify.py; README.md): everything both campaigns need on the server in use. Q10 and
+# Q12 no longer read block-RAM content (the server masks it); Q14 (double flips of every other class and timing), Q15
+# (configuration readback, the audit, the capture), Q16 (the campaigns' own per-fault code with their settings and the
+# pool; needs the pool's golden run of this design) and Q17 (programming inside a session) are new. A campaign uses only
+# records of its server version and of host 3.5.0 or later. About 1 h with attach and programming.
+tests = "Q0,Q2:200,Q3:100,Q4:500,Q5:100,Q6:100,Q7,Q8,Q9,Q10,Q12:500,Q13:500,Q14:300,Q15,Q16:25,Q17"
+# The complete selftest report (--q full): every test with larger n, and Q11 for 16 passes over the pool (65,536 vector
+# runs). One pass is about 3.5 min (estimate: 1,024 set loads at the measured ~120 ms each, plus the
+# 4,096 single-vector bursts, the sham stops, one capture and one audit), so Q11 takes about 1 h; the log gives each
+# pass's time and the time to go.
+full = "Q0,Q2:1000,Q3:1000,Q4:5000,Q5:1000,Q6:1000,Q7,Q8,Q9,Q10,Q12:4000,Q13:2000,Q14:1000,Q15:50,Q16:100,Q17,Q11:16"
+# The block-RAM positive controls of Q10 and Q16: [] = a twiddle bit (entry 200, value bit 5) of the last layer of each
+# forward NTT, found from the .ll and the HLS sources (mldsafi/controls.py); or "far:word:bit" strings.
+bram_controls = []
+# Q6:N repeats the forced reset N times, each followed by a clean burst (the reset before every fault, D11). Q11 follows
+# recovery.reset_before_fault: with it on (set it with --set recovery.reset_before_fault=true, or let a campaign file
+# set it), every set starts with that reset, as a fault does; one pass then takes about 8 min instead of 3.5.
+# Q11 (the no-injection run over the whole pool, --q Q11:N) uses workload.pool, or this one when that is empty:
+pool = "sw/host/pools/pool_42_64x64.json"
+# `fi.py sequence` adds Q11:background to the qualification it runs: the no-injection background of the campaigns on this
+# build and server, with the reset before every fault as the campaigns run (about 8 min per pass; 4 passes = 16,384
+# vector runs, about 32 min). It gates nothing; a failure there is reported as a warning.
+background = 4
+# The smoke test before the real run (`fi.py sequence ... --smoke`, run_smoke_test.cmd): every test once with small counts
+# in one session, written to results\smoke (no campaign reads it: it qualifies nothing). About 20 min: programming ~8 min,
+# the tests ~5 min, Q17's own programming ~8 min; plus ~7 min the first time for the pool's golden run, which the real run
+# then keeps (it saves that run a session: ~15 min). Q11 runs one pass over the first 4 keys of the pool (256 vectors).
+smoke = "Q0,Q2:20,Q3:20,Q4:50,Q5:20,Q6:5,Q7,Q8,Q9,Q10,Q12:50,Q13:50,Q14:10,Q15:5,Q16:3,Q11:1,Q17"
+
+[estimate]                     # dry-run time estimate, seconds per fault incl. recovery (pilots 1-3, 2026-11-15)
+ess = 0.19
+ff = 0.08                      # without the capture observer
+ff_capture = 21.4              # with it (two full captures)
+pool_reload_s = 0.155          # per fault with workload.pool: the fault's key + 4 vectors over the UART (rotation run 2026-11-19)
+reset_before_fault_s = 0.25    # per fault with recovery.reset_before_fault: reset, boot, HELLO, watchdog, check burst (the
+                               # inputs are counted above); faults followed by a reset rung took 0.20-0.31 s longer (2026-11-21)
+lutram = 0.07
+bram = 0.15
+session_min = 14               # attach + programming
+qualify_min = 45               # selftest --qualify (host 3.5.0 default list, Q17's programming included), after attach +
+                               # programming: an estimate from the per-step times of Q9 (2026-11-19), not measured yet
+audit_s = 11                   # one full readback
+sign_ms = 0.79                 # one sign / one verify inside a burst (pilot 1: 10.4 ms for 8 S + 8 V + 8 N); the
+verify_ms = 0.25               # per-fault times above are for that pilot workload and scale with these

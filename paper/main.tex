@@ -1,0 +1,61 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\input{preamble}
+
+\begin{document}
+
+% ------------------------------------------------------------------
+% Title page (Alph numbering keeps its hyperref anchor apart from page 1 of
+% Chapter 1)
+% ------------------------------------------------------------------
+\pagenumbering{Alph}
+\input{frontmatter/titlepage}
+
+% ------------------------------------------------------------------
+% Front matter
+% ------------------------------------------------------------------
+\pagenumbering{roman}
+
+\input{frontmatter/abstract}
+\input{frontmatter/acknowledgments}
+
+\tableofcontents
+\listoffigures
+% Smaller gap between the chapter groups of this list (10pt by default) keeps
+% it on one page.
+{\let\origaddvspace\addvspace
+ \renewcommand*{\addvspace}[1]{\origaddvspace{4pt}}%
+ \listoftables}
+\input{frontmatter/abbreviations}
+
+\clearpage
+\pagenumbering{arabic}
+
+% ------------------------------------------------------------------
+% Chapters
+% ------------------------------------------------------------------
+\input{chapters/01_introduction}
+\input{chapters/02_background}
+\input{chapters/03_methodology}
+\input{chapters/04_implementation}
+\input{chapters/05_evaluation}
+\input{chapters/06_protection}
+\input{chapters/07_conclusion}
+
+% ------------------------------------------------------------------
+% Bibliography
+% ------------------------------------------------------------------
+\printbibliography[heading=bibintoc]
+
+% ------------------------------------------------------------------
+% Appendices
+% ------------------------------------------------------------------
+\appendix
+\input{chapters/appendix_validation}
+\input{chapters/appendix_a}
+\input{chapters/appendix_b}
+\input{chapters/appendix_c}
+
+\end{document}

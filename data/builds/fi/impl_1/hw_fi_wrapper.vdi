@@ -1,0 +1,1327 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Tue Dec  1 19:32:29 2026
+# Process ID         : 24368
+# Current directory  : <thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1
+# Command line       : vivado.exe -log hw_fi_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source hw_fi_wrapper.tcl -notrace
+# Log file           : <thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper.vdi
+# Journal file       : <thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1\vivado.jou
+# Running On         : <host>
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 9 285H
+# CPU Frequency      : 3686 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33820 MB
+# Swap memory        : 5100 MB
+# Total Virtual      : 38920 MB
+# Available Virtual  : 20793 MB
+#-----------------------------------------------------------
+source hw_fi_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '<thesis>/mldsa_mbv/hls/hlsIntegration/mldsa/mldsa2/impl/ip/xilinx_com_hls_mldsa_accelerator_2_1_0'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2025.2/Vivado/data/ip'.
+add_files: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 686.441 ; gain = 141.359
+Command: link_design -top hw_fi_wrapper -part xcku040-sfva784-1-c
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xcku040-sfva784-1-c
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_axi_timebase_wdt_0_0/hw_fi_axi_timebase_wdt_0_0.dcp' for cell 'hw_fi_i/axi_timebase_wdt_0'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_axi_uart16550_0_0/hw_fi_axi_uart16550_0_0.dcp' for cell 'hw_fi_i/axi_uart16550_0'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0.dcp' for cell 'hw_fi_i/clk_wiz_0'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.dcp' for cell 'hw_fi_i/microblaze_riscv_0'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_intc_0/hw_fi_microblaze_riscv_0_axi_intc_0.dcp' for cell 'hw_fi_i/microblaze_riscv_0_axi_intc'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_periph_0/hw_fi_microblaze_riscv_0_axi_periph_0.dcp' for cell 'hw_fi_i/microblaze_riscv_0_axi_periph'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_mldsa_accelerator_2_0_0/hw_fi_mldsa_accelerator_2_0_0.dcp' for cell 'hw_fi_i/mldsa_accelerator_2_0'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_rst_clk_wiz_0_100M_0/hw_fi_rst_clk_wiz_0_100M_0.dcp' for cell 'hw_fi_i/rst_clk_wiz_0_100M'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_skraft_clk_gate_0_0/hw_fi_skraft_clk_gate_0_0.dcp' for cell 'hw_fi_i/skraft_clk_gate_0'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_6/hw_fi_acc_ctrl_6.dcp' for cell 'hw_fi_i/mbox_ctx/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_6/hw_fi_bram_6.dcp' for cell 'hw_fi_i/mbox_ctx/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_6/hw_fi_cpu_ctrl_6.dcp' for cell 'hw_fi_i/mbox_ctx/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_0/hw_fi_acc_ctrl_0.dcp' for cell 'hw_fi_i/mbox_m/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_0/hw_fi_bram_0.dcp' for cell 'hw_fi_i/mbox_m/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_0/hw_fi_cpu_ctrl_0.dcp' for cell 'hw_fi_i/mbox_m/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_4/hw_fi_acc_ctrl_4.dcp' for cell 'hw_fi_i/mbox_out/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_4/hw_fi_bram_4.dcp' for cell 'hw_fi_i/mbox_out/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_4/hw_fi_cpu_ctrl_4.dcp' for cell 'hw_fi_i/mbox_out/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_3/hw_fi_acc_ctrl_3.dcp' for cell 'hw_fi_i/mbox_pk/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_3/hw_fi_bram_3.dcp' for cell 'hw_fi_i/mbox_pk/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_3/hw_fi_cpu_ctrl_3.dcp' for cell 'hw_fi_i/mbox_pk/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_5/hw_fi_acc_ctrl_5.dcp' for cell 'hw_fi_i/mbox_rnd/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_5/hw_fi_bram_5.dcp' for cell 'hw_fi_i/mbox_rnd/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_5/hw_fi_cpu_ctrl_5.dcp' for cell 'hw_fi_i/mbox_rnd/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_1/hw_fi_acc_ctrl_1.dcp' for cell 'hw_fi_i/mbox_sig/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_1/hw_fi_bram_1.dcp' for cell 'hw_fi_i/mbox_sig/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_1/hw_fi_cpu_ctrl_1.dcp' for cell 'hw_fi_i/mbox_sig/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_acc_ctrl_2/hw_fi_acc_ctrl_2.dcp' for cell 'hw_fi_i/mbox_sk/acc_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_bram_2/hw_fi_bram_2.dcp' for cell 'hw_fi_i/mbox_sk/bram'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_cpu_ctrl_2/hw_fi_cpu_ctrl_2.dcp' for cell 'hw_fi_i/mbox_sk/cpu_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_dlmb_bram_if_cntlr_0/hw_fi_dlmb_bram_if_cntlr_0.dcp' for cell 'hw_fi_i/microblaze_riscv_0_local_memory/dlmb_bram_if_cntlr'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_dlmb_v10_0/hw_fi_dlmb_v10_0.dcp' for cell 'hw_fi_i/microblaze_riscv_0_local_memory/dlmb_v10'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_ilmb_bram_if_cntlr_0/hw_fi_ilmb_bram_if_cntlr_0.dcp' for cell 'hw_fi_i/microblaze_riscv_0_local_memory/ilmb_bram_if_cntlr'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_ilmb_v10_0/hw_fi_ilmb_v10_0.dcp' for cell 'hw_fi_i/microblaze_riscv_0_local_memory/ilmb_v10'
+INFO: [Project 1-454] Reading design checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_lmb_bram_0/hw_fi_lmb_bram_0.dcp' for cell 'hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram'
+Netlist sorting complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1824.035 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 12005 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 8 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0_board.xdc] for cell 'hw_fi_i/clk_wiz_0/inst'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0_board.xdc] for cell 'hw_fi_i/clk_wiz_0/inst'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0.xdc] for cell 'hw_fi_i/clk_wiz_0/inst'
+INFO: [Timing 38-35] Done setting XDC timing constraints. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0.xdc:54]
+INFO: [Timing 38-2] Deriving generated clocks [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0.xdc:54]
+get_clocks: Time (s): cpu = 00:00:41 ; elapsed = 00:00:26 . Memory (MB): peak = 3562.762 ; gain = 1290.191
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0.xdc] for cell 'hw_fi_i/clk_wiz_0/inst'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc] for cell 'hw_fi_i/microblaze_riscv_0/U0'
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:4]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:4]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:4]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:4]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:7]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:7]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:7]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:7]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:10]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:10]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:10]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:10]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:13]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:13]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:13]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPIP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:13]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:16]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:16]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:16]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-1' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:16]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:19]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:19]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:19]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-2' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:19]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:22]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:22]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:22]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:22]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:25]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:25]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:25]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:25]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:28]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:28]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:28]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-3' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:28]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:31]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:31]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:31]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:31]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:34]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:34]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:34]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:34]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I1/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:37]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I2/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:37]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I3/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:37]
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'DPOP-4' object list specifies likely unusable hierarchical instance 'hw_fi_i/microblaze_riscv_0/U0/riscv_core_I/Base.Core/Data_Flow_I/MUL_Unit_I/Use_HW_MUL.RV32_MUL.Using_DSP48_Architectures.dsp_module_I4/Using_DSP48E1.DSP48E1_I1'. [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc:37]
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/hw_fi_microblaze_riscv_0_0.xdc] for cell 'hw_fi_i/microblaze_riscv_0/U0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_periph_0/bd_0/ip/ip_1/bd_cf80_psr_aclk_0_board.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_periph/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_periph_0/bd_0/ip/ip_1/bd_cf80_psr_aclk_0_board.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_periph/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_periph_0/smartconnect.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_periph/inst'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_periph_0/smartconnect.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_periph/inst'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_intc_0/hw_fi_microblaze_riscv_0_axi_intc_0.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_intc/U0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_intc_0/hw_fi_microblaze_riscv_0_axi_intc_0.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_intc/U0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_rst_clk_wiz_0_100M_0/hw_fi_rst_clk_wiz_0_100M_0_board.xdc] for cell 'hw_fi_i/rst_clk_wiz_0_100M/U0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_rst_clk_wiz_0_100M_0/hw_fi_rst_clk_wiz_0_100M_0_board.xdc] for cell 'hw_fi_i/rst_clk_wiz_0_100M/U0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_axi_uart16550_0_0/hw_fi_axi_uart16550_0_0_board.xdc] for cell 'hw_fi_i/axi_uart16550_0/U0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_axi_uart16550_0_0/hw_fi_axi_uart16550_0_0_board.xdc] for cell 'hw_fi_i/axi_uart16550_0/U0'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.srcs/constrs_1/new/config.xdc]
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.srcs/constrs_1/new/config.xdc]
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.srcs/constrs_1/new/soc_floorplan.xdc]
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.srcs/constrs_1/new/soc_floorplan.xdc]
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.srcs/constrs_1/new/skraft_clock_gate.xdc]
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.srcs/constrs_1/new/skraft_clock_gate.xdc]
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.srcs/constrs_1/new/skraft_bram_hold.xdc]
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.srcs/constrs_1/new/skraft_bram_hold.xdc]
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0_late.xdc] for cell 'hw_fi_i/clk_wiz_0/inst'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_clk_wiz_0_0/hw_fi_clk_wiz_0_0_late.xdc] for cell 'hw_fi_i/clk_wiz_0/inst'
+Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_intc_0/hw_fi_microblaze_riscv_0_axi_intc_0_clocks.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_intc/U0'
+Finished Parsing XDC File [<thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_axi_intc_0/hw_fi_microblaze_riscv_0_axi_intc_0_clocks.xdc] for cell 'hw_fi_i/microblaze_riscv_0_axi_intc/U0'
+INFO: [Project 1-1714] 149 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/mbox_ctx/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/mbox_m/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/mbox_out/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/mbox_pk/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/mbox_rnd/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/mbox_sig/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/mbox_sk/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[10].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[11].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[12].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[13].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[14].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[15].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[2].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[3].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[4].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[5].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[6].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[7].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[8].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[9].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+Generating merged BMM file for the design top 'hw_fi_wrapper'...
+INFO: [Memdata 28-144] Successfully populated the BRAM INIT strings from the following elf files: <thesis>/mldsa_mbv/hw_fi/hw_fi.gen/sources_1/bd/hw_fi/ip/hw_fi_microblaze_riscv_0_0/data/riscv_bootloop.elf 
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.142 . Memory (MB): peak = 3572.395 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 3723 instances were transformed.
+  DSP48E1 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 4 instances
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 808 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 1 instance 
+  IBUFDS => IBUFDS (DIFFINBUF, IBUFCTRL): 1 instance 
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 64 instances
+  RAM128X1S => RAM128X1S (MUXF7, RAMS64E(x2)): 16 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 32 instances
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 1 instance 
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 16 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 16 instances
+  RAM32X1S => RAM32X1S (RAMS32): 216 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 2480 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 68 instances
+
+73 Infos, 48 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:01:50 ; elapsed = 00:01:43 . Memory (MB): peak = 3572.395 ; gain = 2885.953
+source <thesis>/mldsa_mbv/scripts/check_bram_cascades.tcl
+CASCADE-CHECK: 241 block RAMs, 0 in a cascade
+source <thesis>/mldsa_mbv/scripts/bram_hold/bram_hold_hook.tcl
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3572.395 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3572.395 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.027 . Memory (MB): peak = 3572.395 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3572.395 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3572.395 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.015 . Memory (MB): peak = 3572.395 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.053 . Memory (MB): peak = 3572.395 ; gain = 0.000
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.382 . Memory (MB): peak = 3572.395 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper_prehold.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:24 ; elapsed = 00:00:17 . Memory (MB): peak = 3572.395 ; gain = 0.000
+BRAM DO_REG conversion
+  block RAMs with DO_REG = 1: 59
+  ports converted:           94
+  fabric registers:          1443
+  ports without loads:       0
+  ports refused:             0
+  audit problems:            0
+
+BRAM hold pass
+  block RAM cells:          241
+  ports held:               365
+  hold FFs:                 6013
+  enable FFs / LUTs:        262 / 155
+  ports skipped, DO_REG = 1: 0
+  ports skipped, no loads:  107
+  ports skipped, held:      0
+  ports skipped, disabled:  0
+  cells not changed:        0
+  cells excluded:           0
+  pins on non-hold opposite-edge FFs (protected): 0
+  opposite-edge loads / DO-hold mux LUTs: 0 / 0
+  clock level warnings:     0
+  errors:                   0
+
+hw_fi_i/mbox_ctx/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 32 pins; port B: held 32 pins
+hw_fi_i/mbox_m/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 32 pins; port B: held 32 pins
+hw_fi_i/mbox_out/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 32 pins; port B: held 32 pins
+hw_fi_i/mbox_pk/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 32 pins; port B: held 32 pins
+hw_fi_i/mbox_rnd/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 32 pins; port B: held 32 pins
+hw_fi_i/mbox_sig/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 32 pins; port B: held 32 pins
+hw_fi_i/mbox_sk/bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 32 pins; port B: held 32 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[10].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[11].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[12].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[13].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[14].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[15].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[2].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[3].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[4].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[5].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[6].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[7].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[8].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/microblaze_riscv_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[9].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram (RAMB36E2): port A: held 2 pins; port B: held 2 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/gmemctx_m_axi_U/load_unit_0/buff_rdata/fifo_depth_gt1_gen.fifo_mem_gen.U_ffo_mem/mem_reg (RAMB18E2): SDP read port: held 34 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/gmemm_m_axi_U/load_unit_0/buff_rdata/fifo_depth_gt1_gen.fifo_mem_gen.U_ffo_mem/mem_reg (RAMB18E2): SDP read port: held 34 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/gmempk_m_axi_U/load_unit_0/buff_rdata/fifo_depth_gt1_gen.fifo_mem_gen.U_ffo_mem/mem_reg (RAMB18E2): SDP read port: held 34 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/gmemrnd_m_axi_U/load_unit_0/buff_rdata/fifo_depth_gt1_gen.fifo_mem_gen.U_ffo_mem/mem_reg (RAMB18E2): SDP read port: held 34 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/gmemsign_m_axi_U/load_unit_0/buff_rdata/fifo_depth_gt1_gen.fifo_mem_gen.U_ffo_mem/mem_reg (RAMB18E2): SDP read port: held 34 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/gmemsk_m_axi_U/load_unit_0/buff_rdata/fifo_depth_gt1_gen.fifo_mem_gen.U_ffo_mem/mem_reg (RAMB18E2): SDP read port: held 34 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/challengeVer_139_U0/c_U/ram_reg_bram_0 (RAMB18E2): port A: held 2 pins; port B: no loads
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_100_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_101_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_102_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_65_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_66_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_67_U0/index_reg_291_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_68_U0/index_reg_291_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_69_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_70_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_71_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_80_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_81_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_82_U0/index_reg_291_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_83_U0/index_reg_291_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_84_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_85_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_86_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_88_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_89_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_90_U0/index_reg_291_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_91_U0/index_reg_291_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_92_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_93_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_94_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_96_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_97_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_98_U0/index_reg_291_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/invnttVer_layerVer_int_99_U0/index_reg_291_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/montgomeryVer_add_130_U0/tmp_U/ram_reg_bram_0 (RAMB36E2): port A: held 32 pins; port B: no loads
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_34_U0/zetas79_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_35_U0/zetas80_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_36_U0/zetas81_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_37_U0/zetas82_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_38_U0/zetas83_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_39_U0/zetas84_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_40_U0/zetas86_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_42_U0/zetas87_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_43_U0/zetas88_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_44_U0/zetas89_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_45_U0/zetas90_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_46_U0/zetas91_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_47_U0/zetas92_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_48_U0/zetas93_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_50_U0/zetas95_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_51_U0/zetas96_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_52_U0/zetas97_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_53_U0/zetas98_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_54_U0/zetas99_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_55_U0/zetas100_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_56_U0/zetas101_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_58_U0/zetas102_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_59_U0/zetas103_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_60_U0/zetas105_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_61_U0/zetas106_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_62_U0/zetas107_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_63_U0/zetas108_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_64_U0/zetas109_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_74_U0/zetas111_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_75_U0/zetas112_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_76_U0/zetas113_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_77_U0/zetas114_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_78_U0/zetas115_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_79_U0/zetas116_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/nttVer_layerVer_U0/zetas62_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/repeatVer_int_142_U0/tmp_U/ram_reg (RAMB18E2): port A: held 18 pins; port B: held 14 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/repeatVer_int_150_U0/tmp_U/ram_reg (RAMB18E2): port A: held 18 pins; port B: held 14 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/repeatVer_int_159_U0/tmp_U/ram_reg (RAMB18E2): port A: held 18 pins; port B: held 14 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/repeatVerlVer_int_128_U0/tmp_U/ram_reg_bram_0 (RAMB36E2): port A: held 32 pins; port B: no loads
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_buf_gamma_U/U_mldsa_accelerator_fifo_w32_d1536_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 18 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_buf_gamma_U/U_mldsa_accelerator_fifo_w32_d1536_A_ram/mem_reg_bram_1 (RAMB36E2): port A: no loads; port B: held 14 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_cp_1_U/U_mldsa_accelerator_fifo_w32_d1000_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_cp_t_0_U/U_mldsa_accelerator_fifo_w32_d256_A_ram/mem_reg (RAMB18E2): SDP read port: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_cp_t_0_r_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_cp_t_1_3_U/U_mldsa_accelerator_fifo_w32_d256_A_ram/mem_reg (RAMB18E2): SDP read port: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_cp_t_1_U/U_mldsa_accelerator_fifo_w32_d256_A_ram/mem_reg (RAMB18E2): SDP read port: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_cp_t_1_r_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_cp_t_2_U/U_mldsa_accelerator_fifo_w32_d256_A_ram/mem_reg (RAMB18E2): SDP read port: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_cp_t_2_r_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_h_f_2_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_h_f_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_h_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_h_i_2_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_h_i_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_h_m_2_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_h_m_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_h_r_0_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_h_r_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_h_r_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_m_sign_U/U_mldsa_accelerator_fifo_w8_d1024_A_x_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mat_1_U/U_mldsa_accelerator_fifo_w32_d4096_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 18 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mat_1_U/U_mldsa_accelerator_fifo_w32_d4096_A_x_ram/mem_reg_bram_1 (RAMB36E2): port A: no loads; port B: held 18 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mat_1_U/U_mldsa_accelerator_fifo_w32_d4096_A_x_ram/mem_reg_bram_2 (RAMB36E2): port A: no loads; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mat_buf_1_U/U_mldsa_accelerator_fifo_w24_d1000_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 23 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mat_r_U/U_mldsa_accelerator_fifo_w32_d4096_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 18 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mat_r_U/U_mldsa_accelerator_fifo_w32_d4096_A_x_ram/mem_reg_bram_1 (RAMB36E2): port A: no loads; port B: held 18 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mat_r_U/U_mldsa_accelerator_fifo_w32_d4096_A_x_ram/mem_reg_bram_2 (RAMB36E2): port A: no loads; port B: held 9 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mat_r_U/U_mldsa_accelerator_fifo_w32_d4096_A_x_ram/mem_reg_bram_3 (RAMB36E2): port A: no loads; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mu_0_U/U_mldsa_accelerator_fifo_w8_d1000_A_x_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mu_1_U/U_mldsa_accelerator_fifo_w8_d1000_A_x_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mu_1_r_U/U_mldsa_accelerator_fifo_w8_d1000_A_x_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mu_mrg_sign_U/U_mldsa_accelerator_fifo_w8_d1408_A_x_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_p_U/U_mldsa_accelerator_fifo_w8_d1000_A_x_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_s1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_s1_t_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_s1_t_r_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_s2_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_s2_t_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_s2_t_r_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_seed_1_U/U_mldsa_accelerator_fifo_w8_d3000_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_seed_gamma_U/U_mldsa_accelerator_fifo_w16_d1000_A_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 16 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_sig_0_U/U_mldsa_accelerator_fifo_w8_d1000_A_x_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_sig_1_2_U/U_mldsa_accelerator_fifo_w8_d1000_A_x_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_sig_1_U/U_mldsa_accelerator_fifo_w8_d1000_A_x_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_sig_p_U/U_mldsa_accelerator_fifo_w8_d4840_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_sig_p_U/U_mldsa_accelerator_fifo_w8_d4840_A_ram/mem_reg_bram_1 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_t0_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_t0_t_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_t0_t_r_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w0_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w0_a_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w0_r_0_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w0_r_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w0_r_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w0_s_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w1_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w1_c_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w1_d_0_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 12 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w1_d_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w1_d_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w1_f_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w1_i_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w1_m_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_w1_r_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_y_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_y_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_z_1_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_z_a_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_z_f_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_z_i_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_z_m_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_z_r_0_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_z_r_1_0_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_z_r_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 24 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_z_rl_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_z_t_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_x_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/challengeVer_U0/c_U/ram_reg_bram_0 (RAMB18E2): port A: held 2 pins; port B: no loads
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/invnttVer_layerVer_int_25_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/invnttVer_layerVer_int_26_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/invnttVer_layerVer_int_27_U0/index_reg_291_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/invnttVer_layerVer_int_28_U0/index_reg_291_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/invnttVer_layerVer_int_29_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/invnttVer_layerVer_int_30_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/invnttVer_layerVer_int_31_U0/index_reg_293_reg_rep (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/montgomeryVer_add_U0/tmp_U/ram_reg_bram_0 (RAMB36E2): port A: held 32 pins; port B: no loads
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_10_U0/zetas63_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_11_U0/zetas64_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_12_U0/zetas65_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_13_U0/zetas66_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_14_U0/zetas67_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_15_U0/zetas68_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_16_U0/zetas69_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_18_U0/zetas70_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_19_U0/zetas71_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_20_U0/zetas73_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_21_U0/zetas74_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_22_U0/zetas75_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_23_U0/zetas76_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_24_U0/zetas77_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_2_U0/zetas72_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_3_U0/zetas78_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_4_U0/zetas85_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_5_U0/zetas94_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_6_U0/zetas104_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_7_U0/zetas110_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/nttVer_layerVer_8_U0/zetas117_U/q0_reg (RAMB18E2): port A: held 18 pins; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/repeatVer_int_U0/tmp_U/ram_reg (RAMB18E2): port A: held 18 pins; port B: held 14 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/repeatVerlVer_int_U0/tmp_U/ram_reg_bram_0 (RAMB36E2): port A: held 32 pins; port B: no loads
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_buf_U/U_mldsa_accelerator_fifo_w8_d768_A_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 1 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_m_U/U_mldsa_accelerator_fifo_w8_d1024_A_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_mat_U/U_mldsa_accelerator_fifo_w32_d4096_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 18 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_mat_U/U_mldsa_accelerator_fifo_w32_d4096_A_ram/mem_reg_bram_1 (RAMB36E2): port A: no loads; port B: held 18 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_mat_U/U_mldsa_accelerator_fifo_w32_d4096_A_ram/mem_reg_bram_2 (RAMB36E2): port A: no loads; port B: held 5 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_mat_buf_U/U_mldsa_accelerator_fifo_w24_d1000_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 23 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_mu_mrg_U/U_mldsa_accelerator_fifo_w8_d1408_A_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_mubuf_U/U_mldsa_accelerator_fifo_w8_d832_A_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_seed_U/U_mldsa_accelerator_fifo_w8_d3000_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_sig_U/U_mldsa_accelerator_fifo_w8_d1000_A_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 8 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_t1_U/U_mldsa_accelerator_fifo_w32_d1000_A_ram/mem_reg_bram_0 (RAMB18E2): port A: no loads; port B: held 10 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_t1_m_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_t1_s_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 19 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_t1_t_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_w1_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_w1_c_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_w1_f_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_w1_h_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 12 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_w1_i_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_w1_m_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_w1_r_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_w1_s_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_z_0_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_z_1_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_z_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_z_r_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/s_z_t_U/U_mldsa_accelerator_fifo_w32_d1024_A_ram/mem_reg_bram_0 (RAMB36E2): port A: no loads; port B: held 32 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_113_U0/s_U/ram_reg_bram_0 (RAMB36E2): port A: held 36 pins; port B: held 36 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_113_U0/s_U/ram_reg_bram_1 (RAMB36E2): port A: held 28 pins; port B: held 28 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_170_U0/s_U/ram_reg_bram_0 (RAMB36E2): port A: held 36 pins; port B: held 36 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_170_U0/s_U/ram_reg_bram_1 (RAMB36E2): port A: held 28 pins; port B: held 28 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_U0/s_U/ram_reg_bram_0 (RAMB36E2): port A: held 36 pins; port B: held 36 pins
+hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_U0/s_U/ram_reg_bram_1 (RAMB36E2): port A: held 28 pins; port B: held 28 pins
+bram_hold: cache statistics hits 41361 misses 1415 cached 796 not_cached_bram 0 invalidated 0 max_edit_fanout 70
+CACHE-AUDIT remembered nets 796, mismatches 0
+BRAM-DOREG CHECK: 1443 converted pins held (BRAM -> hold FF -> fabric FF); no DO_REG = 1 port with loads
+Command: opt_design -directive ExploreWithRemap
+INFO: [Vivado_Tcl 4-136] Directive used for opt_design is: ExploreWithRemap
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 3601.355 ; gain = 28.961
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 176fc64d3
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.334 . Memory (MB): peak = 3965.090 ; gain = 0.000
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 176fc64d3
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.549 . Memory (MB): peak = 3965.090 ; gain = 0.000
+Phase 1 Initialization | Checksum: 176fc64d3
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.575 . Memory (MB): peak = 3965.090 ; gain = 0.000
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: 176fc64d3
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.867 . Memory (MB): peak = 4099.645 ; gain = 134.555
+
+Phase 2.2 Timer Update
+Phase 2.2 Timer Update | Checksum: 176fc64d3
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:09 . Memory (MB): peak = 4099.645 ; gain = 134.555
+
+Phase 2.3 Timing Data Collection
+Phase 2.3 Timing Data Collection | Checksum: 176fc64d3
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:09 . Memory (MB): peak = 4099.645 ; gain = 134.555
+Phase 2 Timer Update And Timing Data Collection | Checksum: 176fc64d3
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:09 . Memory (MB): peak = 4099.645 ; gain = 134.555
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-1566] Pulled 244 inverters resulting in an inversion of 1840 pins
+INFO: [Opt 31-138] Pushed 189 inverter(s) to 32621 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 1f65678f7
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:16 . Memory (MB): peak = 4099.645 ; gain = 134.555
+Retarget | Checksum: 1f65678f7
+INFO: [Opt 31-389] Phase Retarget created 346 cells and removed 845 cells
+INFO: [Opt 31-1021] In phase Retarget, 268 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 11 inverter(s) to 11 load pin(s).
+Phase 4 Constant propagation | Checksum: 1e4b07425
+
+Time (s): cpu = 00:00:25 ; elapsed = 00:00:18 . Memory (MB): peak = 4099.645 ; gain = 134.555
+Constant propagation | Checksum: 1e4b07425
+INFO: [Opt 31-389] Phase Constant propagation created 252 cells and removed 1584 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 268 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.566 . Memory (MB): peak = 4099.645 ; gain = 0.000
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.559 . Memory (MB): peak = 4099.645 ; gain = 0.000
+Phase 5 Sweep | Checksum: 1bfa6fccd
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:27 . Memory (MB): peak = 4099.645 ; gain = 134.555
+Sweep | Checksum: 1bfa6fccd
+INFO: [Opt 31-389] Phase Sweep created 2 cells and removed 1419 cells
+INFO: [Opt 31-1021] In phase Sweep, 8059 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 6 BUFG optimization
+INFO: [Opt 31-1077] Phase BUFG optimization inserted 0 global clock buffer(s) for CLOCK_LOW_FANOUT.
+INFO: [Opt 31-129] Inserted BUFG to drive high-fanout reset|set|enable net. BUFG cell: hw_fi_i/rst_clk_wiz_0_100M/U0/peripheral_aresetn[0]_BUFG_inst, Net: hw_fi_i/rst_clk_wiz_0_100M/U0/peripheral_aresetn[0]
+INFO: [Opt 31-274] Optimized connectivity to 2 cascaded buffer cells
+Phase 6 BUFG optimization | Checksum: 173ba1285
+
+Time (s): cpu = 00:00:44 ; elapsed = 00:00:32 . Memory (MB): peak = 4099.645 ; gain = 134.555
+BUFG optimization | Checksum: 173ba1285
+INFO: [Opt 31-662] Phase BUFG optimization created 3 cells of which 1 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 173ba1285
+
+Time (s): cpu = 00:00:44 ; elapsed = 00:00:33 . Memory (MB): peak = 4099.645 ; gain = 134.555
+Shift Register Optimization | Checksum: 173ba1285
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+INFO: [Opt 31-1555] control_set_opt supports Versal devices only, and device xcku040 is unsupported
+
+Phase 8 Remap
+Phase 8 Remap | Checksum: 16a0fca42
+
+Time (s): cpu = 00:01:08 ; elapsed = 00:00:57 . Memory (MB): peak = 4124.715 ; gain = 159.625
+Remap | Checksum: 16a0fca42
+INFO: [Opt 31-389] Phase Remap created 4307 cells and removed 4044 cells
+INFO: [Opt 31-1021] In phase Remap, 15 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 9 Post Processing Netlist
+Phase 9 Post Processing Netlist | Checksum: 1bdb87189
+
+Time (s): cpu = 00:01:09 ; elapsed = 00:00:59 . Memory (MB): peak = 4124.715 ; gain = 159.625
+Post Processing Netlist | Checksum: 1bdb87189
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 368 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 10 Finalization
+
+Phase 10.1 Finalizing Design Cores and Updating Shapes
+Phase 10.1 Finalizing Design Cores and Updating Shapes | Checksum: 13ffd5f49
+
+Time (s): cpu = 00:01:15 ; elapsed = 00:01:04 . Memory (MB): peak = 4124.715 ; gain = 159.625
+
+Phase 10.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.472 . Memory (MB): peak = 4124.715 ; gain = 0.000
+Phase 10.2 Verifying Netlist Connectivity | Checksum: 13ffd5f49
+
+Time (s): cpu = 00:01:16 ; elapsed = 00:01:05 . Memory (MB): peak = 4124.715 ; gain = 159.625
+Phase 10 Finalization | Checksum: 13ffd5f49
+
+Time (s): cpu = 00:01:16 ; elapsed = 00:01:05 . Memory (MB): peak = 4124.715 ; gain = 159.625
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |             346  |             845  |                                            268  |
+|  Constant propagation         |             252  |            1584  |                                            268  |
+|  Sweep                        |               2  |            1419  |                                           8059  |
+|  BUFG optimization            |               3  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Remap                        |            4307  |            4044  |                                             15  |
+|  Post Processing Netlist      |               0  |               0  |                                            368  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 13ffd5f49
+
+Time (s): cpu = 00:01:16 ; elapsed = 00:01:05 . Memory (MB): peak = 4124.715 ; gain = 159.625
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.141 . Memory (MB): peak = 4124.715 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+106 Infos, 48 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:01:21 ; elapsed = 00:01:23 . Memory (MB): peak = 4124.715 ; gain = 552.320
+INFO: [Vivado 12-24828] Executing command : report_drc -file hw_fi_wrapper_drc_opted.rpt -pb hw_fi_wrapper_drc_opted.pb -rpx hw_fi_wrapper_drc_opted.rpx
+Command: report_drc -file hw_fi_wrapper_drc_opted.rpt -pb hw_fi_wrapper_drc_opted.pb -rpx hw_fi_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file <thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper_drc_opted.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:24 ; elapsed = 00:00:16 . Memory (MB): peak = 4124.715 ; gain = 0.000
+generate_parallel_reports: Time (s): cpu = 00:00:24 ; elapsed = 00:00:16 . Memory (MB): peak = 4124.715 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4124.715 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4124.715 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.378 . Memory (MB): peak = 4124.715 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.610 . Memory (MB): peak = 4124.715 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4124.715 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4124.715 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 4124.715 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.632 . Memory (MB): peak = 4124.715 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper_opt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:25 ; elapsed = 00:00:17 . Memory (MB): peak = 4124.715 ; gain = 0.000
+source <thesis>/mldsa_mbv/scripts/pre_place_gate_lut.tcl
+pre_place_gate_lut: added 1 optimiser-created gate cell(s) to pb_soc: hw_fi_i/skraft_clk_gate_0/U0/xlnx_opt_clk_en_syncAND
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 2 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.144 . Memory (MB): peak = 4689.684 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: e37c3c0d
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.233 . Memory (MB): peak = 4689.684 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.142 . Memory (MB): peak = 4689.684 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 183d18240
+
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:24 . Memory (MB): peak = 5851.594 ; gain = 1161.910
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 1fa29da49
+
+Time (s): cpu = 00:02:51 ; elapsed = 00:02:06 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 1fa29da49
+
+Time (s): cpu = 00:02:52 ; elapsed = 00:02:06 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+Phase 1 Placer Initialization | Checksum: 1fa29da49
+
+Time (s): cpu = 00:02:53 ; elapsed = 00:02:07 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 26af8a0a2
+
+Time (s): cpu = 00:03:25 ; elapsed = 00:02:27 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 1bf551652
+
+Time (s): cpu = 00:03:52 ; elapsed = 00:02:45 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 1bf551652
+
+Time (s): cpu = 00:03:53 ; elapsed = 00:02:46 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 2.4 Global Place Phase1
+INFO: [Place 30-3162] Check ILP status : ILP-based clock placer completed successfully.
+Phase 2.4 Global Place Phase1 | Checksum: 228ead103
+
+Time (s): cpu = 00:07:54 ; elapsed = 00:05:29 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 2.5 Global Place Phase2
+
+Phase 2.5.1 UpdateTiming Before Physical Synthesis
+Phase 2.5.1 UpdateTiming Before Physical Synthesis | Checksum: 1ce09d43d
+
+Time (s): cpu = 00:08:37 ; elapsed = 00:05:54 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 2.5.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 5730 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 2399 nets or LUTs. Breaked 0 LUT, combined 2399 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register to Pipeline Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.148 . Memory (MB): peak = 8163.969 ; gain = 0.000
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |           2399  |                  2399  |           0  |           1  |  00:00:04  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:01  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |           2399  |                  2399  |           0  |           4  |  00:00:05  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.5.2 Physical Synthesis In Placer | Checksum: 243723880
+
+Time (s): cpu = 00:09:20 ; elapsed = 00:06:27 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+Phase 2.5 Global Place Phase2 | Checksum: 26322c484
+
+Time (s): cpu = 00:09:31 ; elapsed = 00:06:35 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+Phase 2 Global Placement | Checksum: 26322c484
+
+Time (s): cpu = 00:09:31 ; elapsed = 00:06:36 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 1bad815c8
+
+Time (s): cpu = 00:10:02 ; elapsed = 00:06:55 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 26bf2d63e
+
+Time (s): cpu = 00:10:52 ; elapsed = 00:07:28 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 3.3 Small Shape DP
+
+Phase 3.3.1 Small Shape Clustering
+Phase 3.3.1 Small Shape Clustering | Checksum: 230bc3c73
+
+Time (s): cpu = 00:11:18 ; elapsed = 00:07:50 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 3.3.2 DP Optimization
+Phase 3.3.2 DP Optimization | Checksum: 2678ba22f
+
+Time (s): cpu = 00:14:27 ; elapsed = 00:09:46 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 3.3.3 Flow Legalize Slice Clusters
+Phase 3.3.3 Flow Legalize Slice Clusters | Checksum: 1cbfcbfff
+
+Time (s): cpu = 00:14:29 ; elapsed = 00:09:48 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 3.3.4 Slice Area Swap
+
+Phase 3.3.4.1 Slice Area Swap Initial
+Phase 3.3.4.1 Slice Area Swap Initial | Checksum: 26c695f3b
+
+Time (s): cpu = 00:15:01 ; elapsed = 00:10:24 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+Phase 3.3.4 Slice Area Swap | Checksum: 26c695f3b
+
+Time (s): cpu = 00:15:02 ; elapsed = 00:10:24 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+Phase 3.3 Small Shape DP | Checksum: 1726d2a1d
+
+Time (s): cpu = 00:16:07 ; elapsed = 00:11:01 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 3.4 Re-assign LUT pins
+Phase 3.4 Re-assign LUT pins | Checksum: 22013811e
+
+Time (s): cpu = 00:16:29 ; elapsed = 00:11:23 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 3.5 Pipeline Register Optimization
+Phase 3.5 Pipeline Register Optimization | Checksum: 29b7f3372
+
+Time (s): cpu = 00:16:30 ; elapsed = 00:11:24 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+Phase 3 Detail Placement | Checksum: 29b7f3372
+
+Time (s): cpu = 00:16:31 ; elapsed = 00:11:24 . Memory (MB): peak = 8163.969 ; gain = 3474.285
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 16bb2a10f
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 2 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=0.610 | TNS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: b0cb91d8
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:07 . Memory (MB): peak = 8886.277 ; gain = 0.000
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/make_bufVer_U0/s_9_1_i_reg_774[0], inserted BUFG to drive 2944 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_seed_1_U/j_02_fu_19810_out, inserted BUFG to drive 1680 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_mu_mrg_sign_U/j_02_fu_19810_out, inserted BUFG to drive 1680 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/s_p_U/j_02_fu_19810_out, inserted BUFG to drive 1680 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_sign_mprime_U0/mul_32ns_34ns_65_5_1_U1301/CEA1, inserted BUFG to drive 1659 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/state_write_assign_4_fu_250[63]_i_1_n_337, inserted BUFG to drive 1344 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/state_write_assign_4_fu_250[63]_i_1_n_337, inserted BUFG to drive 1344 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/make_bufVer_U0/grp_make_bufVer_stateVer_fu_1095/ap_NS_fsm128_out, inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_mu_p_U0/ap_CS_fsm_state5, inserted BUFG to drive 1600 loads.
+INFO: [Place 46-45] Replicated bufg driver hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_mu_p_U0/ap_CS_fsm_reg[4]_replica
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_sign_mprime_U0/grp_absorb_rate_fu_1749/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_KeccakF1600_StatePermute_fu_479/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_make_buf_squeeze_out_fu_535/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[7][0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_make_buf_state_fu_421/grp_absorb_rate_fu_467/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[1]_0, inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_make_buf_state_fu_421/grp_absorb_rate_fu_467/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[6][0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_make_buf_state_fu_421/grp_absorb_rate_fu_467/flow_control_loop_pipe_sequential_init_U/ap_done_cache_reg_0[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake4_U0/grp_KeccakF1600_StatePermute_fu_323/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[3]_0[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_sign_mprime_U0/grp_KeccakF1600_StatePermute_fu_1782/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_mu_p_U0/grp_KeccakF1600_StatePermute_fu_261/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_sign_mprime_U0/grp_absorb_rate_fu_1749/flow_control_loop_pipe_sequential_init_U/ap_predicate_pred472_state12_reg[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_sign_mprime_U0/grp_absorb_rate_fu_1749/flow_control_loop_pipe_sequential_init_U/ap_done_cache_reg_0[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/make_bufVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_1128/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[10]_0[0], inserted BUFG to drive 1600 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_U0/grp_KeccakF1600_StatePermuteVer_fu_117/grp_KeccakF1600_StatePermuteVer_Pipeline_permute_fu_390/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/state_write_assign_9_fu_270[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/state_write_assign_9_fu_270[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/make_bufVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_1128/state_write_assign_9_fu_270[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/make_bufVer_U0/reg_17940, inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_113_U0/grp_KeccakF1600_StatePermuteVer_fu_117/grp_KeccakF1600_StatePermuteVer_Pipeline_permute_fu_390/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/shakeVer_170_U0/grp_KeccakF1600_StatePermuteVer_fu_145/grp_KeccakF1600_StatePermuteVer_Pipeline_permute_fu_390/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1536 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_mu_p_U0/grp_absorb_rate_fu_300/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[7]_0[0], inserted BUFG to drive 1472 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/make_buf_U0/grp_make_buf_state_fu_421/grp_absorb_rate_fu_467/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm_reg[6]_rep__11[3], inserted BUFG to drive 1344 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_k_verify_1_fu_693/challengeVer_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1088 loads.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/challengeVer_139_U0/grp_KeccakF1600_StatePermuteVer_103_fu_2795/flow_control_loop_pipe_sequential_init_U/E[0], inserted BUFG to drive 1088 loads.
+INFO: [Place 46-33] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_mu_p_U0/grp_shake_mu_p_Pipeline_VITIS_LOOP_2125_1_fu_236/flow_control_loop_pipe_sequential_init_U/SR[0], BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-35] Processed net hw_fi_i/mldsa_accelerator_2_0/U0/grp_dataflow_fu_864/shake_key_mu_U0/p_0_in, inserted BUFG to drive 1032 loads.
+INFO: [Place 46-56] BUFG insertion identified 34 candidate nets. Inserted BUFG: 33, Replicated BUFG Driver: 1, Skipped due to Placement/Routing Conflicts: 1, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 1db9113d4
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:26 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Phase 4.1.1.1 BUFG Insertion | Checksum: 20b7c8595
+
+Time (s): cpu = 00:20:03 ; elapsed = 00:13:58 . Memory (MB): peak = 8886.277 ; gain = 4196.594
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=0.610. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 169182ab7
+
+Time (s): cpu = 00:20:05 ; elapsed = 00:14:00 . Memory (MB): peak = 8886.277 ; gain = 4196.594
+
+Time (s): cpu = 00:20:05 ; elapsed = 00:14:00 . Memory (MB): peak = 8886.277 ; gain = 4196.594
+Phase 4.1 Post Commit Optimization | Checksum: 15dddbe1e
+
+Time (s): cpu = 00:20:06 ; elapsed = 00:14:01 . Memory (MB): peak = 8886.277 ; gain = 4196.594
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.559 . Memory (MB): peak = 8886.277 ; gain = 0.000
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 196e90996
+
+Time (s): cpu = 00:20:14 ; elapsed = 00:14:08 . Memory (MB): peak = 8886.277 ; gain = 4196.594
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                1x1|                8x8|
+|___________|___________________|___________________|
+|      South|                1x1|                8x8|
+|___________|___________________|___________________|
+|       East|                1x1|                8x8|
+|___________|___________________|___________________|
+|       West|                1x1|                8x8|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 196e90996
+
+Time (s): cpu = 00:20:16 ; elapsed = 00:14:10 . Memory (MB): peak = 8886.277 ; gain = 4196.594
+Phase 4.3 Placer Reporting | Checksum: 196e90996
+
+Time (s): cpu = 00:20:17 ; elapsed = 00:14:10 . Memory (MB): peak = 8886.277 ; gain = 4196.594
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.141 . Memory (MB): peak = 8886.277 ; gain = 0.000
+
+Time (s): cpu = 00:20:17 ; elapsed = 00:14:11 . Memory (MB): peak = 8886.277 ; gain = 4196.594
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 1b20107b3
+
+Time (s): cpu = 00:20:18 ; elapsed = 00:14:11 . Memory (MB): peak = 8886.277 ; gain = 4196.594
+Ending Placer Task | Checksum: 18cd76c39
+
+Time (s): cpu = 00:20:19 ; elapsed = 00:14:12 . Memory (MB): peak = 8886.277 ; gain = 4196.594
+177 Infos, 48 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:21:13 ; elapsed = 00:14:58 . Memory (MB): peak = 8886.277 ; gain = 4761.562
+INFO: [Vivado 12-24838] Running report commands "report_control_sets, report_io, report_utilization" in parallel.
+Running report generation with 2 threads.
+INFO: [Vivado 12-24828] Executing command : report_io -file hw_fi_wrapper_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.098 . Memory (MB): peak = 8886.277 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_control_sets -verbose -file hw_fi_wrapper_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.847 . Memory (MB): peak = 8886.277 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_utilization -file hw_fi_wrapper_utilization_placed.rpt -pb hw_fi_wrapper_utilization_placed.pb
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.552 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.615 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:22 ; elapsed = 00:00:08 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.400 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:25 ; elapsed = 00:00:10 . Memory (MB): peak = 8886.277 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper_placed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:38 ; elapsed = 00:00:23 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:02:11 ; elapsed = 00:01:18 . Memory (MB): peak = 8886.277 ; gain = 0.000
+INFO: [Vivado_Tcl 4-2279] Estimated Timing Summary | WNS= 0.610 | TNS= 0.000 | 
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. All physical synthesis setup optimizations will be skipped.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+188 Infos, 48 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:02:14 ; elapsed = 00:01:35 . Memory (MB): peak = 8886.277 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.528 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.632 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:23 ; elapsed = 00:00:08 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.403 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:26 ; elapsed = 00:00:10 . Memory (MB): peak = 8886.277 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper_physopt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:39 ; elapsed = 00:00:23 . Memory (MB): peak = 8886.277 ; gain = 0.000
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 2 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: bb391a5c ConstDB: 0 ShapeSum: 47adb22a RouteDB: 89f09fb3
+Post Restoration Checksum: NetGraph: 807ed546 | NumContArr: 9f89e342 | Constraints: bbfe05f6 | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 29eafb91b
+
+Time (s): cpu = 00:02:41 ; elapsed = 00:01:43 . Memory (MB): peak = 8886.277 ; gain = 0.000
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 29eafb91b
+
+Time (s): cpu = 00:02:42 ; elapsed = 00:01:44 . Memory (MB): peak = 8886.277 ; gain = 0.000
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 29eafb91b
+
+Time (s): cpu = 00:02:44 ; elapsed = 00:01:45 . Memory (MB): peak = 8886.277 ; gain = 0.000
+
+Phase 2.3 Global Clock Net Routing
+ Number of Nodes with overlaps = 0
+Phase 2.3 Global Clock Net Routing | Checksum: 136e3e7a0
+
+Time (s): cpu = 00:02:56 ; elapsed = 00:01:55 . Memory (MB): peak = 8886.277 ; gain = 0.000
+
+Phase 2.4 Update Timing
+Phase 2.4 Update Timing | Checksum: 2e3201dfb
+
+Time (s): cpu = 00:04:18 ; elapsed = 00:02:48 . Memory (MB): peak = 8886.277 ; gain = 0.000
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.756  | TNS=0.000  | WHS=-0.148 | THS=-131.228|
+
+
+Phase 2.5 Soft Constraint Pins - Fast Budgeting
+Phase 2.5 Soft Constraint Pins - Fast Budgeting | Checksum: 25d044f59
+
+Time (s): cpu = 00:05:48 ; elapsed = 00:03:43 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.00454797 %
+  Global Horizontal Routing Utilization  = 0.00457257 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 339316
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 272946
+  Number of Partially Routed Nets     = 66370
+  Number of Node Overlaps             = 74
+
+Phase 2 Router Initialization | Checksum: 266f29d03
+
+Time (s): cpu = 00:05:54 ; elapsed = 00:03:48 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 3 Global Routing
+Phase 3 Global Routing | Checksum: 266f29d03
+
+Time (s): cpu = 00:05:55 ; elapsed = 00:03:48 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 22614c362
+
+Time (s): cpu = 00:06:42 ; elapsed = 00:04:16 . Memory (MB): peak = 9526.426 ; gain = 640.148
+Phase 4 Initial Routing | Checksum: 21e42f245
+
+Time (s): cpu = 00:06:45 ; elapsed = 00:04:18 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 90227
+ Number of Nodes with overlaps = 6549
+ Number of Nodes with overlaps = 529
+INFO: [Route 35-443] CLB routing congestion detected. Several CLBs have high routing utilization, which can impact timing closure. Congested CLBs and Nets are dumped in: iter_19_CongestedCLBsAndNets.txt
+ Number of Nodes with overlaps = 54
+ Number of Nodes with overlaps = 7
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 1
+INFO: [Route 35-443] CLB routing congestion detected. Several CLBs have high routing utilization, which can impact timing closure. Congested CLBs and Nets are dumped in: iter_39_CongestedCLBsAndNets.txt
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.541  | TNS=0.000  | WHS=-0.024 | THS=-0.487 |
+
+Phase 5.1 Global Iteration 0 | Checksum: 1fa2c0933
+
+Time (s): cpu = 00:14:53 ; elapsed = 00:09:30 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 5.2 Global Iteration 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.541  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 5.2 Global Iteration 1 | Checksum: 1718ae3fe
+
+Time (s): cpu = 00:15:42 ; elapsed = 00:10:00 . Memory (MB): peak = 9526.426 ; gain = 640.148
+Phase 5 Rip-up And Reroute | Checksum: 1718ae3fe
+
+Time (s): cpu = 00:15:43 ; elapsed = 00:10:01 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 2354fa7be
+
+Time (s): cpu = 00:17:03 ; elapsed = 00:10:49 . Memory (MB): peak = 9526.426 ; gain = 640.148
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.541  | TNS=0.000  | WHS=0.029  | THS=0.000  |
+
+Phase 6.1 Delay CleanUp | Checksum: 2354fa7be
+
+Time (s): cpu = 00:17:05 ; elapsed = 00:10:50 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 2354fa7be
+
+Time (s): cpu = 00:17:06 ; elapsed = 00:10:50 . Memory (MB): peak = 9526.426 ; gain = 640.148
+Phase 6 Delay and Skew Optimization | Checksum: 2354fa7be
+
+Time (s): cpu = 00:17:07 ; elapsed = 00:10:51 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.541  | TNS=0.000  | WHS=0.029  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 1eba33f1b
+
+Time (s): cpu = 00:18:26 ; elapsed = 00:11:38 . Memory (MB): peak = 9526.426 ; gain = 640.148
+Phase 7 Post Hold Fix | Checksum: 1eba33f1b
+
+Time (s): cpu = 00:18:27 ; elapsed = 00:11:39 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 17.1195 %
+  Global Horizontal Routing Utilization  = 19.2036 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 8 Route finalize | Checksum: 16d5cdd08
+
+Time (s): cpu = 00:18:44 ; elapsed = 00:11:52 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 16d5cdd08
+
+Time (s): cpu = 00:18:46 ; elapsed = 00:11:53 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 16d5cdd08
+
+Time (s): cpu = 00:19:37 ; elapsed = 00:12:38 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 11 Post Process Routing
+Phase 11 Post Process Routing | Checksum: 16d5cdd08
+
+Time (s): cpu = 00:19:40 ; elapsed = 00:12:40 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Phase 12 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=0.541  | TNS=0.000  | WHS=0.029  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 12 Post Router Timing | Checksum: 16d5cdd08
+
+Time (s): cpu = 00:19:42 ; elapsed = 00:12:41 . Memory (MB): peak = 9526.426 ; gain = 640.148
+Total Elapsed time in route_design: 761.155 secs
+
+Phase 13 Post-Route Event Processing
+Phase 13 Post-Route Event Processing | Checksum: 9523e37a
+
+Time (s): cpu = 00:19:44 ; elapsed = 00:12:42 . Memory (MB): peak = 9526.426 ; gain = 640.148
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 9523e37a
+
+Time (s): cpu = 00:19:46 ; elapsed = 00:12:44 . Memory (MB): peak = 9526.426 ; gain = 640.148
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+203 Infos, 48 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:19:50 ; elapsed = 00:13:01 . Memory (MB): peak = 9526.426 ; gain = 640.148
+INFO: [Vivado 12-24828] Executing command : report_drc -file hw_fi_wrapper_drc_routed.rpt -pb hw_fi_wrapper_drc_routed.pb -rpx hw_fi_wrapper_drc_routed.rpx
+Command: report_drc -file hw_fi_wrapper_drc_routed.rpt -pb hw_fi_wrapper_drc_routed.pb -rpx hw_fi_wrapper_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file <thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper_drc_routed.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:01:40 ; elapsed = 00:01:00 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_methodology -file hw_fi_wrapper_methodology_drc_routed.rpt -pb hw_fi_wrapper_methodology_drc_routed.pb -rpx hw_fi_wrapper_methodology_drc_routed.rpx
+Command: report_methodology -file hw_fi_wrapper_methodology_drc_routed.rpt -pb hw_fi_wrapper_methodology_drc_routed.pb -rpx hw_fi_wrapper_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 2 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file <thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper_methodology_drc_routed.rpt.
+report_methodology completed successfully
+report_methodology: Time (s): cpu = 00:05:09 ; elapsed = 00:02:55 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -routable_nets -report_unconstrained -file hw_fi_wrapper_timing_summary_routed.rpt -pb hw_fi_wrapper_timing_summary_routed.pb -rpx hw_fi_wrapper_timing_summary_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+report_timing_summary: Time (s): cpu = 00:01:55 ; elapsed = 00:01:12 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Vivado 12-24838] Running report commands "report_incremental_reuse, report_route_status" in parallel.
+Running report generation with 2 threads.
+INFO: [Vivado 12-24828] Executing command : report_incremental_reuse -file hw_fi_wrapper_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [Vivado 12-24828] Executing command : report_route_status -file hw_fi_wrapper_route_status.rpt -pb hw_fi_wrapper_route_status.pb
+report_route_status: Time (s): cpu = 00:00:09 ; elapsed = 00:00:06 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_power -file hw_fi_wrapper_power_routed.rpt -pb hw_fi_wrapper_power_summary_routed.pb -rpx hw_fi_wrapper_power_routed.rpx
+Command: report_power -file hw_fi_wrapper_power_routed.rpt -pb hw_fi_wrapper_power_summary_routed.pb -rpx hw_fi_wrapper_power_routed.rpx
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+220 Infos, 49 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:02:06 ; elapsed = 00:01:34 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_clock_utilization -file hw_fi_wrapper_clock_utilization_routed.rpt
+report_clock_utilization: Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file hw_fi_wrapper_bus_skew_routed.rpt -pb hw_fi_wrapper_bus_skew_routed.pb -rpx hw_fi_wrapper_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+generate_parallel_reports: Time (s): cpu = 00:11:13 ; elapsed = 00:07:01 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:04 ; elapsed = 00:00:00.988 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:18 ; elapsed = 00:00:04 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:26 ; elapsed = 00:00:13 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.598 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.031 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:44 ; elapsed = 00:00:18 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper_routed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:01:05 ; elapsed = 00:00:40 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Vivado_Tcl 4-241] Physical synthesis in post route mode 
+INFO: [Vivado_Tcl 4-2279] Estimated Timing Summary | WNS= 0.542 | TNS= 0.000 | 
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. All physical synthesis setup optimizations will be skipped.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+232 Infos, 49 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:00:20 ; elapsed = 00:00:34 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -report_unconstrained -warn_on_violation -file hw_fi_wrapper_timing_summary_postroute_physopted.rpt -pb hw_fi_wrapper_timing_summary_postroute_physopted.pb -rpx hw_fi_wrapper_timing_summary_postroute_physopted.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+report_timing_summary: Time (s): cpu = 00:00:42 ; elapsed = 00:00:28 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file hw_fi_wrapper_bus_skew_postroute_physopted.rpt -pb hw_fi_wrapper_bus_skew_postroute_physopted.pb -rpx hw_fi_wrapper_bus_skew_postroute_physopted.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+generate_parallel_reports: Time (s): cpu = 00:00:42 ; elapsed = 00:00:28 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:05 ; elapsed = 00:00:01 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:21 ; elapsed = 00:00:05 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:29 ; elapsed = 00:00:15 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.631 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.028 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:51 ; elapsed = 00:00:21 . Memory (MB): peak = 9526.426 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint '<thesis>/mldsa_mbv/hw_fi/hw_fi.runs/impl_1/hw_fi_wrapper_postroute_physopt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:01:13 ; elapsed = 00:00:44 . Memory (MB): peak = 9526.426 ; gain = 0.000
+write_mem_info: Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 9526.426 ; gain = 0.000
+Command: write_bitstream -force hw_fi_wrapper.bit -logic_location_file
+Attempting to get a license for feature 'Implementation' and/or device 'xcku040'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku040'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+Integrating Hard IP ELF/MEM with the PDI.
+INFO: [Designutils 20-2272] Running write_bitstream with 2 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./hw_fi_wrapper.bit...
+Creating bitstream...
+Writing bitstream ./hw_fi_wrapper.ebc...
+Creating essential bits data...
+This design has 47974744 essential bits out of 103048736 total (46.56%).
+Creating bitstream...
+Writing bitstream ./hw_fi_wrapper.ebd...
+Creating logic location data...
+Writing logic location file ./hw_fi_wrapper.ll...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Implementation
+248 Infos, 49 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:06:18 ; elapsed = 00:05:14 . Memory (MB): peak = 14325.555 ; gain = 4799.129
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  1 20:43:18 2026...

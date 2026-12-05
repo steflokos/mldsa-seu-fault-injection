@@ -1,0 +1,65 @@
+\chapter{Starting Points for the Protection Measures}
+\label{app:measures}
+
+This appendix locates the measures of Section~\ref{sec:protection-measures} in
+the HLS source~\cite{bscloca2025hls} and in the platform, for work that
+implements them. Table~\ref{tab:measure-sites} lists them from the smallest
+change to the largest.
+
+\begin{table}[htbp]
+\centering
+\caption[Starting points for the protection measures]{Starting points for the
+protection measures of Table~\ref{tab:measures} in the firmware, the block
+design and the HLS source, from the smallest change to the largest.}
+\label{tab:measure-sites}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+Measure & Where & Change \\
+\midrule
+M1 & firmware & After S, start the accelerator with \texttt{kem\_cfg}~=~1 on
+the signature just produced and the public key of the vector, and release the
+signature only if it is accepted. The accelerator stays unchanged. \\
+M6 & block design, firmware & Drive the reset input of the accelerator from a
+GPIO bit as well, and pulse it before each operation, while the bus ports of the
+accelerator are idle. The reset returns the FIFO pointers to their initial
+values. \\
+M4 & \texttt{k\_sign} & End the loop \texttt{while (n < 1)} after 814
+iterations, counted by \texttt{nonce}, with an error code in
+\texttt{ret\_out}. \\
+M5 & \texttt{STREAM} pragmas of the check and release streams & Cut each stream
+to the tokens it carries: \texttt{s\_ver}, \texttt{s\_ver\_pre\_0} and
+\texttt{s\_ver\_pre\_1} carry one per verification at depth 100;
+\texttt{s\_signal\_z}, \texttt{s\_signal\_w0}, \texttt{s\_signal\_h} and
+\texttt{s\_signal\_n} one per signing iteration and \texttt{s\_signal\_rej} 16,
+at depth 200. \\
+M3 & producers \texttt{chknormVer}, \texttt{make\_hint},
+\texttt{unpackVer\_\allowbreak sigVer}; decisions \texttt{write\_discard},
+\texttt{make\_verVer} & The producers write a fixed multi-bit pass code combined
+with the operation number instead of 0 or a count
+(Listing~\ref{lst:decisions}). The decisions release or accept only on an exact
+match, and verification returns the pass code instead of 0. In signing the
+number is \texttt{nonce}, which \texttt{dataflow} already receives,
+and verification needs it as a new argument. \\
+M2 & every \texttt{hls::stream}, first those of \texttt{nttVer} and
+\texttt{invnttVer} & Carry a last bit with each value. Each consumer checks
+that it arrives on the last read of a polynomial and passes an error flag on to
+the decisions. \\
+M7 & twiddle-factor tables (\texttt{zetas}) & Twiddle factors computed on the
+fly, or block RAM with error correction (64-bit words of a 36\,Kb block RAM,
+no correction of the stored copy). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For M5, the RTL co-simulation shows whether a shorter FIFO stalls the
+dataflow. The
+campaigns are then repeated with the same host, classes, timings and sample
+sizes. Only M1 leaves the accelerator unchanged, so only its campaigns can
+inject the same bits and use the paired comparison of
+Section~\ref{sec:fi-paired}. Its decision runs on the processor, outside
+the injection region. Every other change alters the placement and the essential
+bits, so its campaigns draw new samples, compared by class and by role. The
+strict VF is not expected to fall. What each measure should change is the share
+of failures that end in a detected error rather than an SDC, an invalid
+signature or a hang.

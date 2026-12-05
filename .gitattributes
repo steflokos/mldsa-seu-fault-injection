@@ -1,0 +1,7 @@
+# text files are stored with LF and checked out with the platform's line ending
+* text=auto
+# Windows batch files need CRLF everywhere
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.pdf binary

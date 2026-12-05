@@ -1,0 +1,55 @@
+# cd thesis\mldsa_mbv; python -I scripts\build_report.py baseline=hw_baseline\hw_baseline.runs\impl_1 same=hw_baseline\hw_baseline.runs\impl_1 --netlist
+# (the script needs two runs; the same run is given twice)
+
+== FLOW (a difference here makes the builds not comparable)
+                        baseline                                            same                                                
+Vivado                  v2025.2 6299465                                     v2025.2 6299465                                     
+run started             Fri Nov 13 21:53:11 2026                            Fri Nov 13 21:53:11 2026                            
+synth_design            synth_design -part xcku040-sfva784-1-c              synth_design -part xcku040-sfva784-1-c              
+incremental synthesis   no                                                  no                                                  
+link_design             -top hw_baseline_wrapper -part xcku040-sfva784-1-c  -top hw_baseline_wrapper -part xcku040-sfva784-1-c  
+opt_design              -directive ExploreWithRemap                         -directive ExploreWithRemap                         
+place_design            (defaults)                                          (defaults)                                          
+phys_opt_design         (defaults) | (defaults)                             (defaults) | (defaults)                             
+route_design            (defaults)                                          (defaults)                                          
+write_bitstream         -force hw_baseline_wrapper.bit                      -force hw_baseline_wrapper.bit                      
+phys_opt result         no violation, netlist unchanged                     no violation, netlist unchanged                     
+set_param (non-benign)  general.usePosixSpawnForFork 1                      general.usePosixSpawnForFork 1                      
+
+== CONSTRAINT FILES (differences are expected only where a feature is under test)
+                baseline                    same                        
+impl read_xdc   config.xdc                  config.xdc                  
+synth read_xdc  config.xdc, dont_touch.xdc  config.xdc, dont_touch.xdc  
+
+== RESULTS (utilization = post-place report, timing/power = post-route)
+                     baseline              same                  
+CLB LUTs             179482                179482                
+  LUT as logic       153405                153405                
+  LUT as dist. RAM   20232                 20232                 
+  LUT as SRL         5845                  5845                  
+CLB registers        166288                166288                
+BRAM tiles           178.5                 178.5                 
+  RAMB36 / RAMB18    116 / 125             116 / 125             
+DSP                  812                   812                   
+CARRY8               3908                  3908                  
+control sets         5002                  5002                  
+WNS / WHS (ns)       0.519 / 0.028         0.519 / 0.028         
+endpoints (failing)  679926 (0)            679926 (0)            
+power total (W)      4.683                 4.683                 
+  dynamic            4.142                 4.142                 
+  static             0.540                 0.540                 
+  Tj (C)             35.2                  35.2                  
+  confidence         Medium                Medium                
+  signals            1.833                 1.833                 
+  CLB logic          1.197                 1.197                 
+  clocks             0.350                 0.350                 
+  block RAM          0.459                 0.459                 
+essential bits       47,509,999 (46.10%)   47,509,999 (46.10%)   
+unrouted nets        0                     0                     
+methodology          ULMTCS-1:1 CLKC-55:1  ULMTCS-1:1 CLKC-55:1  
+
+== ACCELERATOR NETLIST (synthesized out of context; equal counts = same design)
+  baseline     373076 instances, 2213 cells, 912482 nets
+  same         373076 instances, 2213 cells, 912482 nets
+
+FLOW IDENTICAL

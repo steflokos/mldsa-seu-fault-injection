@@ -1,0 +1,184 @@
+{
+ "Q4": {
+  "pass": true,
+  "cycles": 500,
+  "failed": 0,
+  "late": 0,
+  "errors": []
+ },
+ "Q12": {
+  "pass": true,
+  "cycles": 500,
+  "failed": 0,
+  "late": 0,
+  "targets": 500,
+  "inject_ms": 43.2,
+  "recovered": {},
+  "errors": []
+ },
+ "Q13": {
+  "pass": true,
+  "cycles": 500,
+  "failed": 0,
+  "late": 0,
+  "targets": 500,
+  "inject_ms": 8.8,
+  "recovered": {},
+  "errors": []
+ },
+ "Q14": {
+  "pass": true,
+  "cycles": 1800,
+  "failed": 0,
+  "not_restored": 0,
+  "cells": {
+   "ess idle": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 2.1,
+    "recovered": {},
+    "errors": [],
+    "not_restored": 0,
+    "failed_hidden": 0
+   },
+   "ess during": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 2.2,
+    "recovered": {},
+    "errors": [],
+    "not_restored": 0,
+    "failed_hidden": 0
+   },
+   "lutram idle": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 6.6,
+    "recovered": {},
+    "errors": [],
+    "not_restored": 0,
+    "failed_hidden": 0
+   },
+   "lutram during": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 6.5,
+    "recovered": {},
+    "errors": [],
+    "not_restored": 0,
+    "failed_hidden": 0
+   },
+   "ff idle": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 8.9,
+    "recovered": {},
+    "errors": []
+   },
+   "bram idle": {
+    "pass": true,
+    "cycles": 300,
+    "failed": 0,
+    "late": 0,
+    "targets": 300,
+    "inject_ms": 43.4,
+    "recovered": {},
+    "errors": []
+   }
+  }
+ },
+ "Q16": {
+  "pass": true,
+  "faults": 216,
+  "planned": 216,
+  "per_class": 25,
+  "controls": 16,
+  "n_problems": 0,
+  "problems": [],
+  "outcomes": {
+   "lutram during": {
+    "MASKED": 25
+   },
+   "bram during": {
+    "MASKED": 25
+   },
+   "ff idle": {
+    "MASKED": 22,
+    "SDC": 1,
+    "DUE_HANG": 2
+   },
+   "lutram idle": {
+    "MASKED": 25
+   },
+   "bram idle": {
+    "MASKED": 25
+   },
+   "ess idle": {
+    "MASKED": 14,
+    "DUE_HANG": 2,
+    "SDC": 9
+   },
+   "ff during": {
+    "SDC": 1,
+    "MASKED": 22,
+    "DUE_HANG": 2
+   },
+   "control idle": {
+    "SDC": 4,
+    "DUE_HANG": 4
+   },
+   "ess during": {
+    "MASKED": 14,
+    "SDC": 9,
+    "DUE_HANG": 2
+   },
+   "control during": {
+    "SDC": 4,
+    "DUE_HANG": 4
+   }
+  },
+  "final_check_clean": true,
+  "ess_other_bits": 0,
+  "audit_bits": 0,
+  "audit_diff": [],
+  "s": 128,
+  "settings": "reset before every fault, LUT-RAM flip-back, pool inputs, ess observed, one flip-flop captured at idle, lutram and bram unobserved",
+  "s_per_fault": {
+   "bram during": 0.319,
+   "bram idle": 0.319,
+   "ess during": 0.346,
+   "ess idle": 0.342,
+   "ff during": 0.297,
+   "ff idle": 0.297,
+   "ff idle observed": 22.061,
+   "lutram during": 0.249,
+   "lutram idle": 0.25
+  },
+  "campaign_hours": {
+   "idle_all": {
+    "faults": 37809,
+    "hours": 3.8
+   },
+   "during_all": {
+    "faults": 38416,
+    "hours": 3.3
+   }
+  },
+  "file": "<thesis>\\results\\qualification\\2026-12-03_0840_493f6d79\\q16\\q16_results.csv"
+ }
+}

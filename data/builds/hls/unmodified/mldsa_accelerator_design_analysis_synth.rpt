@@ -1,0 +1,78 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Fri Nov 13 17:59:58 2026
+| Host         : <host> running 64-bit major release  (build 9200)
+| Command      : report_design_analysis -file ./report/mldsa_accelerator_design_analysis_synth.rpt
+| Design       : bd_0_wrapper
+| Device       : xcku040
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Design Analysis
+
+Table of Contents
+-----------------
+1. Setup Path Characteristics 1-1
+2. Logic Level Distribution
+3. Placer Final Level Congestion Reporting
+
+1. Setup Path Characteristics 1-1
+---------------------------------
+
++---------------------------+-------------------------------------------------------------------------------+
+|      Characteristics      |                                    Path #1                                    |
++---------------------------+-------------------------------------------------------------------------------+
+| Requirement               | 5.000                                                                         |
+| Path Delay                | 4.009                                                                         |
+| Logic Delay               | 3.094(78%)                                                                    |
+| Net Delay                 | 0.915(22%)                                                                    |
+| Clock Skew                | 0.000                                                                         |
+| Slack                     | 1.019                                                                         |
+| Clock Uncertainty         | 0.035                                                                         |
+| Clock Pair Classification | Timed                                                                         |
+| Clock Delay Group         | Same Clock                                                                    |
+| Logic Levels              | 6                                                                             |
+| Routes                    | NA                                                                            |
+| Logical Path              | RAMB36E2/CLKBWRCLK-(1)-RAMB36E2-RAMB36E2-LUT3-(1)-CARRY8-CARRY8-CARRY8-FDRE/D |
+| Start Point Clock         | ap_clk                                                                        |
+| End Point Clock           | ap_clk                                                                        |
+| DSP Block                 | None                                                                          |
+| RAM Registers             | DO_REG(0)-None                                                                |
+| IO Crossings              | 0                                                                             |
+| Config Crossings          | 0                                                                             |
+| SLR Crossings             | 0                                                                             |
+| PBlocks                   | 0                                                                             |
+| High Fanout               | 1                                                                             |
+| ASYNC REG                 | 0                                                                             |
+| Dont Touch                | 0                                                                             |
+| Mark Debug                | 0                                                                             |
+| Start Point Pin Primitive | RAMB36E2/CLKBWRCLK                                                            |
+| End Point Pin Primitive   | FDRE/D                                                                        |
+| Start Point Pin           | mem_reg_bram_0/CLKBWRCLK                                                      |
+| End Point Pin             | t_279_reg_171_reg[30]/D                                                       |
++---------------------------+-------------------------------------------------------------------------------+
+* Bounding box calculated as % of dimensions for the target device (1938, 619)
+
+
+2. Logic Level Distribution
+---------------------------
+
++-----------------+-------------+----+-----+----+----+-----+----+----+
+| End Point Clock | Requirement |  2 |  3  |  4 |  5 |  6  |  7 |  8 |
++-----------------+-------------+----+-----+----+----+-----+----+----+
+| ap_clk          | 5.000ns     | 62 | 128 | 39 | 43 | 622 | 85 | 21 |
++-----------------+-------------+----+-----+----+----+-----+----+----+
+* Columns represent the logic levels per end point clock
+** Distribution is for top worst 1000 paths
+
+
+3. Placer Final Level Congestion Reporting
+------------------------------------------
+
++-----------+------+-------+------------+--------+---------------+----------------+-----+--------+------+------+------+------+-----+-------+-----+------------+
+| Direction | Type | Level | Congestion | Window | Combined LUTs | Avg LUT Inputs | LUT | LUTRAM | Flop | MUXF | RAMB | URAM | DSP | CARRY | SRL | Cell Names |
++-----------+------+-------+------------+--------+---------------+----------------+-----+--------+------+------+------+------+-----+-------+-----+------------+
+* The design has not been placed, hence congestion data is not available. The command report_design_analysis -congestion should be run only after place_design has completed.
+
+

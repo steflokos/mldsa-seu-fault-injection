@@ -1,0 +1,196 @@
+# Physics and device inputs of the deployment-rate calculator (mldsafi/rates.py). Every number carries its source and a
+# status; scenarios/README.md explains each one and lists the open points.
+#   status: official    AMD / JEDEC document for this device family
+#           literature  peer-reviewed or lab report, not AMD
+#           proxy       official, but for another device of the same technology
+#           estimate    our own calculation, to be replaced
+#           assumption  no data: a stated choice with a range
+# Uncertainties: `rel = [low, high]` relative to the value (-0.18 = 18 % lower); a factor `[mid, low, high]`.
+
+[device]
+part = "XCKU040-1SFVA784C on the Trenz TE0841"
+part_source = "the FI build's Vivado part xcku040-sfva784-1-c, board part trenz.biz:te0841_40_1c (hardware/scripts/create_project.tcl)"
+config_frames = 32_530
+config_array_bits = 128_038_080   # 32,530 frames x 123 words x 32 bits
+config_source = "AMD UG570 v1.20.1 (2025-03-04), Table 1: KU040 bitstream 128,055,264 bits, 32,530 frames of 123 words"
+clb_flip_flops = 484_800
+distributed_ram_mb = 7.0
+block_ram_mb = 21.1
+resources_source = "AMD DS890 v4.10 (2026-05-21), Kintex UltraScale table, KU040"
+
+[reference]
+neutron_flux = 13.0
+neutron_flux_source = "JESD89A (2006): sea level, New York City, neutrons above 10 MeV, 13 n/cm2/h"
+
+[populations]   # N_c when no campaign manifest gives it: the injection region of the FI build, disjoint classes
+ess = 44_519_491     # the region's 46,373,723 essential bits without the .ll state bits (1,658,880 LUT-RAM, 172,869 latch
+                     # positions) and the middle words of each frame (22,483 clock-row bits, not counted by SK-RAFT)
+ff = 167_211         # the design flip-flops: without 5,501 block-RAM output latches and 157 hold-pass registers
+lutram = 1_658_880
+bram = 5_732_352
+source = "FI build, injection region mldsa_accel_fi, population rules of 2026-11-20 (DESIGN.md, D10; ess middle words left out)"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The classes. ess and bram have vendor data; ff and lutram are derived from ess by a stated ratio (no vendor data).
+
+[class.ess]
+label = "essential configuration bits (CRAM)"
+persistent = true          # stays until scrubbed or reconfigured
+
+[class.bram]
+label = "block-RAM content"
+persistent = true          # constant tables (ROMs) keep a flip; written data is overwritten (conservative: persistent)
+
+[class.lutram]
+label = "distributed RAM and shift registers (LUT-RAM)"
+persistent = true
+derive = { from = "ess", ratio = 1.0, low = 1.0, high = 10.0, status = "assumption", source = "UG116 gives no LUT-RAM data. LUT-RAM bits are LUT configuration cells, so the CRAM value is the base; up to 10x because Agiakatsikas et al. (2024) measured shift registers about 10x CRAM on the 16 nm XCZU9EG" }
+
+[class.ff]
+label = "the design's flip-flops"
+persistent = false         # the design rewrites them: the duty-cycle mix of the idle and during timings applies
+derive = { from = "ess", ratio = 1.0, low = 0.1, high = 10.0, status = "assumption", source = "UG116 gives no flip-flop data; PG187 v3.1 and WP462 call the flip-flop contribution negligible/very low. Same per-bit rate as CRAM, range 0.1x-10x. Matters little for the FPGA (167,211 FFs vs 44.5 M essential bits) and everything for the ASIC (RQ3)" }
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Particle components. kind:
+#   sigma_flux   per-bit rate [1/h] = cross-section [cm2/bit] x reference flux x environment factor
+#   fit_per_mb   per-bit rate [1/h] = FIT/Mb x 1e-15 x environment factor
+#   per_bit_day  per-bit rate [1/h] = upsets/bit/day / 24 x environment factor
+
+[component.neutron]
+kind = "sigma_flux"
+label = "atmospheric neutrons above 10 MeV"
+
+[component.neutron.ess]
+value = 2.55e-15
+rel = [-0.18, 0.18]
+status = "official"
+source = "AMD UG116, Table 1 (CRAM, 20 nm UltraScale, LANSCE): 2.55e-15 cm2/bit, +-18 % at 90 % confidence"
+
+[component.neutron.bram]
+value = 4.43e-15
+rel = [-0.18, 0.18]
+status = "official"
+source = "AMD UG116, Table 2 (BRAM, 20 nm UltraScale, LANSCE): 4.43e-15 cm2/bit, +-18 % at 90 % confidence"
+
+[component.thermal]
+kind = "fit_per_mb"
+label = "thermal neutrons"
+
+[component.thermal.ess]
+value = 0.5
+rel = [-0.13, 0.16]
+status = "official"
+source = "AMD UG116, Table 1 (CRAM, 20 nm UltraScale): 0.5 FIT/Mb thermal neutrons (-13 %/+16 %)"
+
+[component.thermal.bram]
+value = 1.1
+rel = [-0.13, 0.16]
+status = "official"
+source = "AMD UG116, Table 2 (BRAM, 20 nm UltraScale): 1.1 FIT/Mb thermal neutrons (-13 %/+16 %)"
+
+[component.alpha]
+kind = "fit_per_mb"
+label = "alpha particles from the package (independent of location)"
+
+[component.alpha.ess]
+value = 9.0
+rel = [-0.64, 3.74]
+status = "official"
+source = "AMD UG116, Table 1 (CRAM, 20 nm UltraScale): 9 FIT/Mb alpha (-64 %/+374 %), estimated from underground real-time tests; excluded from the real-time neutron figures"
+
+[component.alpha.bram]
+value = 16.0
+rel = [-0.64, 3.74]
+status = "official"
+source = "AMD UG116, Table 2 (BRAM, 20 nm UltraScale): 16 FIT/Mb alpha (-64 %/+374 %)"
+
+[component.geo]
+kind = "per_bit_day"
+label = "geostationary orbit, protons and heavy ions (CREME96)"
+
+[component.geo.ess]
+value = 9.5e-9
+rel = [-0.40, 0.40]
+status = "proxy"
+source = "AMD DS882 v1.5 (2026-04-24), Table 1, XQRKU060 (space-grade 20 nm Kintex UltraScale): CRAM 9.5e-9 upsets/bit/day, GEO, CREME96 solar minimum, 100 mils Al, +-40 % at 90 %. Cross-check for the XCKU040 itself: Lee et al. (2015) CREME96, same conditions, about 7.5e-9 (to verify in their Table II)"
+
+[component.geo.bram]
+value = 2.3e-8
+rel = [-0.40, 0.40]
+status = "proxy"
+source = "AMD DS882 v1.5, Table 1, XQRKU060: BRAM 2.3e-8 upsets/bit/day, GEO, CREME96 solar minimum, 100 mils Al (the AMD product page lists 8.5e-9: conflict, open point)"
+
+[component.leo]
+kind = "per_bit_day"
+label = "low Earth orbit, trapped protons and heavy ions"
+# no ess / bram entries: missing input (open point: run CREME96, SPENVIS or OMERE for the chosen orbit)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Environments: the factor of each component relative to its reference (a number, or [mid, low, high]).
+
+[environment.sea_level]
+label = "sea level, New York City"
+status = "official"
+source = "JESD89A reference conditions"
+factors = { neutron = 1.0, thermal = 1.0, alpha = 1.0 }
+
+[environment.alt_1600m]
+label = "1,600 m, mid-latitude (Denver-like)"
+status = "estimate"
+source = "exp((1033.7 - d)/131.3) with d = 852 g/cm2 (standard atmosphere): the attenuation form quoted from JESD89A Annex A (Gordon et al. 2004), constants to verify; latitude and solar activity not included. Microchip states 'more than three times' New York for Denver"
+factors = { neutron = 4.0, thermal = 4.0, alpha = 1.0 }
+
+[environment.alt_2200m]
+label = "2,200 m, mid-latitude"
+status = "estimate"
+source = "same model, d = 791 g/cm2. Cross-check: Asorey & Mayo-Garcia (2022) simulate 26.4 n/cm2/h above 50 MeV at Los Alamos (2,125 m) against 3.7 at Guangzhou sea level (about 7x)"
+factors = { neutron = 6.4, thermal = 6.4, alpha = 1.0 }
+
+[environment.alt_2200m_dc]
+label = "2,200 m, inside a data centre (Los Alamos-type site)"
+status = "estimate"
+source = "alt_2200m; thermal neutrons x1.2 for concrete floors and water cooling (a 2020 J. Supercomputing study measured up to 20 % more thermal neutrons from data-centre materials)"
+factors = { neutron = 6.4, thermal = 7.7, alpha = 1.0 }
+
+[environment.sea_level_dc]
+label = "sea level, inside a data centre"
+status = "estimate"
+source = "sea_level; thermal neutrons x1.2 for data-centre materials (2020 J. Supercomputing study, up to 20 %)"
+factors = { neutron = 1.0, thermal = 1.2, alpha = 1.0 }
+
+[environment.alt_3000m]
+label = "3,000 m, mid-latitude (mountain road or city)"
+status = "estimate"
+source = "same model, d = 715 g/cm2"
+factors = { neutron = 11.3, thermal = 11.3, alpha = 1.0 }
+
+[environment.alt_4000m]
+label = "4,000 m, mid-latitude (high mountain pass)"
+status = "estimate"
+source = "same model, d = 629 g/cm2. At low latitude (higher geomagnetic cutoff) the flux is lower: open point"
+factors = { neutron = 21.9, thermal = 21.9, alpha = 1.0 }
+
+[environment.flight_40kft_mid]
+label = "40,000 ft, mid-latitude flight"
+status = "literature"
+source = "about 300x sea level up to 40,000 ft (ORNL report, OSTI 1261513); replace with IEC 62396-1 Annex D. Thermal neutrons scaled alike (assumption)"
+factors = { neutron = 300.0, thermal = 300.0, alpha = 1.0 }
+
+[environment.flight_40kft_polar]
+label = "40,000 ft, above 60 deg latitude (polar route)"
+status = "literature"
+source = "about 500x sea level (Agiakatsikas et al. 2024, the thesis's current factor); replace with IEC 62396-1 Annex D. Thermal neutrons scaled alike (assumption)"
+factors = { neutron = 500.0, thermal = 500.0, alpha = 1.0 }
+
+[environment.geo]
+label = "geostationary orbit, solar minimum, 100 mils Al"
+status = "proxy"
+source = "DS882 XQRKU060 CREME96 rates (component geo); package alpha as on the ground"
+factors = { geo = 1.0, alpha = 1.0 }
+
+[environment.leo]
+label = "low Earth orbit (to be chosen, e.g. 800 km sun-synchronous), solar minimum, 100 mils Al"
+status = "missing"
+source = "no rates yet (component leo): open point"
+factors = { leo = 1.0, alpha = 1.0 }

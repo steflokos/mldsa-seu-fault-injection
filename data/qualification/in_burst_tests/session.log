@@ -1,0 +1,552 @@
+08:40:48 SK-RAFT server 1.0.11; attaching <adapter> (takes minutes)
+08:40:50 attached in 2 s
+08:40:54 design uploaded in 4 s
+08:40:54 programming (about 9 minutes with the full .ll / .ebd)
+08:49:33 programmed in 519 s; gate after programming 0, now running
+08:49:33   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:49:33   board: BOOT,1,cold,wdt=0x000059c0
+08:49:33 after programming: BOOT,1,cold,wdt=0x000059c0
+08:49:34 Q1 golden: firmware fw3 Nov 15 2026 09:52:38, every vector byte-exact; main burst 5.6 ms, duty 78%
+08:49:34 populations: region mldsa_accel_fi; reading the .ll index
+08:49:34   .ll index from cache ll_1a03b12548961552.pickle
+08:49:42   ff: 163,153 design flip-flops; left out 5,501 block-RAM output latches, 7,160 registers of the hold pass and the DO_REG conversion (instrumentation list) and 0 more named bram_hold
+08:49:43   ess: 44,770,068 essential bits; left out 1,658,880 LUT-RAM and 175,814 flip-flop positions (they are lutram and ff) and 23,679 bits of the middle words 60-62 (not counted by SK-RAFT)
+08:49:43   bram       host    5,732,352   server      5732352
+08:49:43   ff         host      175,814   server       175814   drawn from 163,153
+08:49:44   ess        host   46,628,441   server     46612973   drawn from 44,770,068
+08:49:44   lutram     host    1,658,880   server      1658880
+08:49:44 --- Q4
+08:49:45   Q4 100/500: 0 failed, 0 late
+08:49:46   Q4 200/500: 0 failed, 0 late
+08:49:48   Q4 300/500: 0 failed, 0 late
+08:49:49   Q4 400/500: 0 failed, 0 late
+08:49:50   Q4 500/500: 0 failed, 0 late
+08:49:50 Q4: {"pass": true, "cycles": 500, "failed": 0, "late": 0, "errors": []}
+08:49:50 --- Q12
+08:50:00   Q12 100/500: 0 failed, 0 late
+08:50:09   Q12 200/500: 0 failed, 0 late
+08:50:19   Q12 300/500: 0 failed, 0 late
+08:50:28   Q12 400/500: 0 failed, 0 late
+08:50:37   Q12 500/500: 0 failed, 0 late
+08:50:37 Q12: {"pass": true, "cycles": 500, "failed": 0, "late": 0, "targets": 500, "inject_ms": 43.2, "recovered": {}, "errors": []}
+08:50:37 --- Q13
+08:50:40   Q13 100/500: 0 failed, 0 late
+08:50:43   Q13 200/500: 0 failed, 0 late
+08:50:46   Q13 300/500: 0 failed, 0 late
+08:50:49   Q13 400/500: 0 failed, 0 late
+08:50:52   Q13 500/500: 0 failed, 0 late
+08:50:52 Q13: {"pass": true, "cycles": 500, "failed": 0, "late": 0, "targets": 500, "inject_ms": 8.8, "recovered": {}, "errors": []}
+08:50:52 --- Q14
+08:50:56   Q14 ess idle 100/300: 0 failed, 0 columns not restored
+08:51:01   Q14 ess idle 200/300: 0 failed, 0 columns not restored
+08:51:05   Q14 ess idle 300/300: 0 failed, 0 columns not restored
+08:51:05   Q14 ess idle: 0 of 300 bursts failed, inject_at 2.1 ms, 0 columns not restored (0 failed with the column restored)
+08:51:09   Q14 ess during 100/300: 0 failed, 0 late, 0 columns not restored
+08:51:14   Q14 ess during 200/300: 0 failed, 0 late, 0 columns not restored
+08:51:18   Q14 ess during 300/300: 0 failed, 0 late, 0 columns not restored
+08:51:18   Q14 ess during: 0 of 300 bursts failed, inject_at 2.2 ms, 0 columns not restored (0 failed with the column restored)
+08:51:22   Q14 lutram idle 100/300: 0 failed, 0 columns not restored
+08:51:25   Q14 lutram idle 200/300: 0 failed, 0 columns not restored
+08:51:29   Q14 lutram idle 300/300: 0 failed, 0 columns not restored
+08:51:29   Q14 lutram idle: 0 of 300 bursts failed, inject_at 6.6 ms, 0 columns not restored (0 failed with the column restored)
+08:51:32   Q14 lutram during 100/300: 0 failed, 0 late, 0 columns not restored
+08:51:36   Q14 lutram during 200/300: 0 failed, 0 late, 0 columns not restored
+08:51:39   Q14 lutram during 300/300: 0 failed, 0 late, 0 columns not restored
+08:51:39   Q14 lutram during: 0 of 300 bursts failed, inject_at 6.5 ms, 0 columns not restored (0 failed with the column restored)
+08:51:42   Q14 ff idle 100/300: 0 failed
+08:51:45   Q14 ff idle 200/300: 0 failed
+08:51:48   Q14 ff idle 300/300: 0 failed
+08:51:48   Q14 ff idle: 0 of 300 bursts failed, inject_at 8.9 ms
+08:51:58   Q14 bram idle 100/300: 0 failed
+08:52:07   Q14 bram idle 200/300: 0 failed
+08:52:17   Q14 bram idle 300/300: 0 failed
+08:52:17   Q14 bram idle: 0 of 300 bursts failed, inject_at 43.4 ms
+08:52:17 Q14: {"pass": true, "cycles": 1800, "failed": 0, "not_restored": 0, "cells": {"ess idle": {"pass": true, "cycles": 300, "failed": 0, "late": 0, "targets": 300, "inject_ms": 2.1, "recovered": {}, "errors": [], "not_restored": 0, "failed_hidden": 0}, "ess during": {"pass": true, "cycles": 300, "failed": 0, "late": 0, "targets": 300, "inject_ms": 2.2, "recovered": {}, "errors": [], "not_restored": 0, "failed_hidden": 0}, "lutram idle": {"pass": true, "cycles": 300, "failed": 0, "late": 0, "targets": 300, "inject_ms": 6.6, "recovered": {}, "errors": [], "not_restored": 0, "failed_hidden": 0}, "lutram during": {"pass": true, "cycles": 300, "failed": 0, "late": 0, "targets": 300, "inject_ms": 6.5, "recovered": {}, "errors": [], "not_restored": 0, "failed_hidden": 0}, "ff idle": {"pass": true, "cycles": 300, "failed": 0, "late": 0, "targets": 300, "inject_ms": 8.9, "recovered": {}, "errors": []}, "bram idle": {"pass": true, "cycles": 300, "failed": 0, "late": 0, "targets": 300, "inject_ms": 43.4, "recovered": {}, "errors": []}}}
+08:52:17 --- Q16
+08:52:17   .ll index from cache ll_1a03b12548961552.pickle
+08:52:18 block-RAM controls: 0x00820099:66:0 control sign zetas101_U entry 200 bit 5 (table bit 1); 0x00820119:116:0 control sign zetas109_U entry 200 bit 5 (table bit 1); 0x00800299:43:0 control sign zetas62_U entry 200 bit 5 (table bit 1); 0x00800099:86:0 control sign zetas86_U entry 200 bit 5 (table bit 1); 0x00800199:66:0 control sign zetas93_U entry 200 bit 5 (table bit 1); 0x00820399:33:0 control verify zetas117_U entry 200 bit 5 (table bit 1); 0x00820499:43:0 control verify zetas69_U entry 200 bit 5 (table bit 1); 0x00820499:33:0 control verify zetas77_U entry 200 bit 5 (table bit 1)
+08:52:18   .ll index from cache ll_1a03b12548961552.pickle
+08:52:40 audit: golden of 26,109 configuration frames (10.6 s per read); 1,849,208 state bits and 0 bits that change by themselves are masked
+08:52:40   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:40   board: BOOT,2,forced,wdt=0x000059c8
+08:52:40   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:40   board: BOOT,3,forced,wdt=0x000059c8
+08:52:40   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:40   board: BOOT,4,forced,wdt=0x000059c8
+08:52:41   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:41   board: BOOT,5,forced,wdt=0x000059c8
+08:52:41   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:41   board: BOOT,6,forced,wdt=0x000059c8
+08:52:41   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:41   board: BOOT,7,forced,wdt=0x000059c8
+08:52:41   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:41   board: BOOT,8,forced,wdt=0x000059c8
+08:52:42   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:42   board: BOOT,9,forced,wdt=0x000059c8
+08:52:42   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:42   board: BOOT,10,forced,wdt=0x000059c8
+08:52:42   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:42   board: BOOT,11,forced,wdt=0x000059c8
+08:52:43   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:43   board: BOOT,12,forced,wdt=0x000059c8
+08:52:43   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:43   board: BOOT,13,forced,wdt=0x000059c8
+08:52:43   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:43   board: BOOT,14,forced,wdt=0x000059c8
+08:52:43   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:43   board: BOOT,15,forced,wdt=0x000059c8
+08:52:44   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:44   board: BOOT,16,forced,wdt=0x000059c8
+08:52:44   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:44   board: BOOT,17,forced,wdt=0x000059c8
+08:52:45   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:45   board: BOOT,18,forced,wdt=0x000059c8
+08:52:45   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:45   board: BOOT,19,forced,wdt=0x000059c8
+08:52:45   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:45   board: BOOT,20,forced,wdt=0x000059c8
+08:52:45   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:45   board: BOOT,21,forced,wdt=0x000059c8
+08:52:46   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:46   board: BOOT,22,forced,wdt=0x000059c8
+08:52:46   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:46   board: BOOT,23,forced,wdt=0x000059c8
+08:52:46   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:46   board: BOOT,24,forced,wdt=0x000059c8
+08:52:47   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:47   board: BOOT,25,forced,wdt=0x000059c8
+08:52:47   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:47   board: BOOT,26,forced,wdt=0x000059c8
+08:52:47   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:47   board: BOOT,27,forced,wdt=0x000059c8
+08:52:47   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:47   board: BOOT,28,forced,wdt=0x000059c8
+08:52:48   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:48   board: BOOT,29,forced,wdt=0x000059c8
+08:52:48   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:48   board: BOOT,30,forced,wdt=0x000059c8
+08:52:48   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:48   board: BOOT,31,forced,wdt=0x000059c8
+08:52:49   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:49   board: BOOT,32,forced,wdt=0x000059c8
+08:52:49   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:49   board: BOOT,33,forced,wdt=0x000059c8
+08:52:49   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:49   board: BOOT,34,forced,wdt=0x000059c8
+08:52:49   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:49   board: BOOT,35,forced,wdt=0x000059c8
+08:52:50   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:50   board: BOOT,36,forced,wdt=0x000059c8
+08:52:50   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:50   board: BOOT,37,forced,wdt=0x000059c8
+08:52:50   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:50   board: BOOT,38,forced,wdt=0x000059c8
+08:52:51   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:51   board: BOOT,39,forced,wdt=0x000059c8
+08:52:51   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:51   board: BOOT,40,forced,wdt=0x000059c8
+08:52:51   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:51   board: BOOT,41,forced,wdt=0x000059c8
+08:52:51   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:51   board: BOOT,42,forced,wdt=0x000059c8
+08:52:52   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:52   board: BOOT,43,forced,wdt=0x000059c8
+08:52:52   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:52   board: BOOT,44,forced,wdt=0x000059c8
+08:52:52   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:52   board: BOOT,45,forced,wdt=0x000059c8
+08:52:52   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:52   board: BOOT,46,forced,wdt=0x000059c8
+08:52:53   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:53   board: BOOT,47,forced,wdt=0x000059c8
+08:52:53   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:53   board: BOOT,48,forced,wdt=0x000059c8
+08:52:53   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:53   board: BOOT,49,forced,wdt=0x000059c8
+08:52:54   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:54   board: BOOT,50,forced,wdt=0x000059c8
+08:52:54   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:54   board: BOOT,51,forced,wdt=0x000059c8
+08:52:54   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:54   board: BOOT,52,forced,wdt=0x000059c8
+08:52:54   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:54   board: BOOT,53,forced,wdt=0x000059c8
+08:52:55   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:55   board: BOOT,54,forced,wdt=0x000059c8
+08:52:55   Q16 50/216 faults, 37 s
+08:52:55   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:55   board: BOOT,55,forced,wdt=0x000059c8
+08:52:55   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:55   board: BOOT,56,forced,wdt=0x000059c8
+08:52:56   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:56   board: BOOT,57,forced,wdt=0x000059c8
+08:52:56   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:56   board: BOOT,58,forced,wdt=0x000059c8
+08:52:56   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:56   board: BOOT,59,forced,wdt=0x000059c8
+08:52:56   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:56   board: BOOT,60,forced,wdt=0x000059c8
+08:52:57   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:57   board: BOOT,61,forced,wdt=0x000059c8
+08:52:57   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:57   board: BOOT,62,forced,wdt=0x000059c8
+08:52:58   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:58   board: BOOT,63,forced,wdt=0x000059c8
+08:52:58   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:58   board: BOOT,64,forced,wdt=0x000059c8
+08:52:58   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:58   board: BOOT,65,forced,wdt=0x000059c8
+08:52:58   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:58   board: BOOT,66,forced,wdt=0x000059c8
+08:52:59   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:59   board: BOOT,67,forced,wdt=0x000059c8
+08:52:59   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:59   board: BOOT,68,forced,wdt=0x000059c8
+08:52:59   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:52:59   board: BOOT,69,forced,wdt=0x000059c8
+08:53:00   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:00   board: BOOT,70,forced,wdt=0x000059c8
+08:53:00   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:00   board: BOOT,71,forced,wdt=0x000059c8
+08:53:00   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:00   board: BOOT,72,forced,wdt=0x000059c8
+08:53:01   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:01   board: BOOT,73,forced,wdt=0x000059c8
+08:53:01   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:01   board: BOOT,74,forced,wdt=0x000059c8
+08:53:01   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:01   board: BOOT,75,forced,wdt=0x000059c8
+08:53:01   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:01   board: BOOT,76,forced,wdt=0x000059c8
+08:53:02   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:02   board: BOOT,77,forced,wdt=0x000059c8
+08:53:24   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:24   board: BOOT,78,forced,wdt=0x000059c8
+08:53:24   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:24   board: BOOT,79,forced,wdt=0x000059c8
+08:53:24   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:24   board: BOOT,80,forced,wdt=0x000059c8
+08:53:25   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:25   board: BOOT,81,forced,wdt=0x000059c8
+08:53:25   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:25   board: BOOT,82,forced,wdt=0x000059c8
+08:53:26   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:26   board: BOOT,83,forced,wdt=0x000059c8
+08:53:26   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:26   board: BOOT,84,forced,wdt=0x000059c8
+08:53:26   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:26   board: BOOT,85,forced,wdt=0x000059c8
+08:53:26   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:26   board: BOOT,86,forced,wdt=0x000059c8
+08:53:26   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:26   board: BOOT,87,forced,wdt=0x000059c8
+08:53:27   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:27   board: BOOT,88,forced,wdt=0x000059c8
+08:53:27   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:27   board: BOOT,89,forced,wdt=0x000059c8
+08:53:27   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:27   board: BOOT,90,forced,wdt=0x000059c8
+08:53:28   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:28   board: BOOT,91,forced,wdt=0x000059c8
+08:53:28   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:28   board: BOOT,92,forced,wdt=0x000059c8
+08:53:28   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:28   board: BOOT,93,forced,wdt=0x000059c8
+08:53:29   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:29   board: BOOT,94,forced,wdt=0x000059c8
+08:53:29   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:29   board: BOOT,95,forced,wdt=0x000059c8
+08:53:29   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:29   board: BOOT,96,forced,wdt=0x000059c8
+08:53:29   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:29   board: BOOT,97,forced,wdt=0x000059c8
+08:53:30   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:30   board: BOOT,98,forced,wdt=0x000059c8
+08:53:30   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:30   board: BOOT,99,forced,wdt=0x000059c8
+08:53:30   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:30   board: BOOT,100,forced,wdt=0x000059c8
+08:53:30   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:30   board: BOOT,101,forced,wdt=0x000059c8
+08:53:31   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:31   board: BOOT,102,forced,wdt=0x000059c8
+08:53:31   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:31   board: BOOT,103,forced,wdt=0x000059c8
+08:53:32   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:32   board: BOOT,104,forced,wdt=0x000059c8
+08:53:32   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:32   board: BOOT,105,forced,wdt=0x000059c8
+08:53:32   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:32   board: BOOT,106,forced,wdt=0x000059c8
+08:53:33   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:33   board: BOOT,107,forced,wdt=0x000059c8
+08:53:33   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:33   board: BOOT,108,forced,wdt=0x000059c8
+08:53:33   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:33   board: BOOT,109,forced,wdt=0x000059c8
+08:53:34   Q16 100/216 faults, 76 s
+08:53:34   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:34   board: BOOT,110,forced,wdt=0x000059c8
+08:53:34   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:34   board: BOOT,111,forced,wdt=0x000059c8
+08:53:34   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:34   board: BOOT,112,forced,wdt=0x000059c8
+08:53:35   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:35   board: BOOT,113,forced,wdt=0x000059c8
+08:53:35   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:35   board: BOOT,114,forced,wdt=0x000059c8
+08:53:35   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:35   board: BOOT,115,forced,wdt=0x000059c8
+08:53:36   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:36   board: BOOT,116,forced,wdt=0x000059c8
+08:53:36   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:36   board: BOOT,117,forced,wdt=0x000059c8
+08:53:36   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:36   board: BOOT,118,forced,wdt=0x000059c8
+08:53:37   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:37   board: BOOT,119,forced,wdt=0x000059c8
+08:53:37   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:37   board: BOOT,120,forced,wdt=0x000059c8
+08:53:37   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:37   board: BOOT,121,forced,wdt=0x000059c8
+08:53:37   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:37   board: BOOT,122,forced,wdt=0x000059c8
+08:53:38   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:38   board: BOOT,123,forced,wdt=0x000059c8
+08:53:38   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:38   board: BOOT,124,forced,wdt=0x000059c8
+08:53:38   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:38   board: BOOT,125,forced,wdt=0x000059c8
+08:53:39   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:39   board: BOOT,126,forced,wdt=0x000059c8
+08:53:39   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:39   board: BOOT,127,forced,wdt=0x000059c8
+08:53:39   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:39   board: BOOT,128,forced,wdt=0x000059c8
+08:53:40   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:40   board: BOOT,129,forced,wdt=0x000059c8
+08:53:40   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:40   board: BOOT,130,forced,wdt=0x000059c8
+08:53:41   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:41   board: BOOT,131,forced,wdt=0x000059c8
+08:53:41   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:41   board: BOOT,132,forced,wdt=0x000059c8
+08:53:41   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:41   board: BOOT,133,forced,wdt=0x000059c8
+08:53:42   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:42   board: BOOT,134,forced,wdt=0x000059c8
+08:53:42   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:42   board: BOOT,135,forced,wdt=0x000059c8
+08:53:43   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:43   board: BOOT,136,forced,wdt=0x000059c8
+08:53:43   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:43   board: BOOT,137,forced,wdt=0x000059c8
+08:53:43   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:43   board: BOOT,138,forced,wdt=0x000059c8
+08:53:43   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:43   board: BOOT,139,forced,wdt=0x000059c8
+08:53:44   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:44   board: BOOT,140,forced,wdt=0x000059c8
+08:53:44   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:44   board: BOOT,141,forced,wdt=0x000059c8
+08:53:45   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:45   board: BOOT,142,forced,wdt=0x000059c8
+08:53:45   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:45   board: BOOT,143,forced,wdt=0x000059c8
+08:53:45   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:45   board: BOOT,144,forced,wdt=0x000059c8
+08:53:45   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:45   board: BOOT,145,forced,wdt=0x000059c8
+08:53:46   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:46   board: BOOT,146,forced,wdt=0x000059c8
+08:53:46   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:46   board: BOOT,147,forced,wdt=0x000059c8
+08:53:47   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:47   board: BOOT,148,forced,wdt=0x000059c8
+08:53:47   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:47   board: BOOT,149,forced,wdt=0x000059c8
+08:53:47   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:47   board: BOOT,150,forced,wdt=0x000059c8
+08:53:48   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:48   board: BOOT,151,forced,wdt=0x000059c8
+08:53:48   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:48   board: BOOT,152,forced,wdt=0x000059c8
+08:53:49   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:49   board: BOOT,153,forced,wdt=0x000059c8
+08:53:49   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:49   board: BOOT,154,forced,wdt=0x000059c8
+08:53:49   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:49   board: BOOT,155,forced,wdt=0x000059c8
+08:53:50   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:50   board: BOOT,156,forced,wdt=0x000059c8
+08:53:50   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:50   board: BOOT,157,forced,wdt=0x000059c8
+08:53:50   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:50   board: BOOT,158,forced,wdt=0x000059c8
+08:53:50   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:50   board: BOOT,159,forced,wdt=0x000059c8
+08:53:51   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:51   board: BOOT,160,forced,wdt=0x000059c8
+08:53:51   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:51   board: BOOT,161,forced,wdt=0x000059c8
+08:53:51   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:51   board: BOOT,162,forced,wdt=0x000059c8
+08:53:52   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:52   board: BOOT,163,forced,wdt=0x000059c8
+08:53:52   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:52   board: BOOT,164,forced,wdt=0x000059c8
+08:53:52   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:52   board: BOOT,165,forced,wdt=0x000059c8
+08:53:53   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:53   board: BOOT,166,forced,wdt=0x000059c8
+08:53:53   Q16 150/216 faults, 95 s
+08:53:53   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:53   board: BOOT,167,forced,wdt=0x000059c8
+08:53:53   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:53   board: BOOT,168,forced,wdt=0x000059c8
+08:53:54   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:54   board: BOOT,169,forced,wdt=0x000059c8
+08:53:54   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:54   board: BOOT,170,forced,wdt=0x000059c8
+08:53:54   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:54   board: BOOT,171,forced,wdt=0x000059c8
+08:53:54   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:54   board: BOOT,172,forced,wdt=0x000059c8
+08:53:55   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:55   board: BOOT,173,forced,wdt=0x000059c8
+08:53:55   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:55   board: BOOT,174,forced,wdt=0x000059c8
+08:53:55   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:55   board: BOOT,175,forced,wdt=0x000059c8
+08:53:56   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:56   board: BOOT,176,forced,wdt=0x000059c8
+08:53:56   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:56   board: BOOT,177,forced,wdt=0x000059c8
+08:53:57   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:57   board: BOOT,178,forced,wdt=0x000059c8
+08:53:57   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:57   board: BOOT,179,forced,wdt=0x000059c8
+08:53:57   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:57   board: BOOT,180,forced,wdt=0x000059c8
+08:53:58   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:58   board: BOOT,181,forced,wdt=0x000059c8
+08:53:58   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:58   board: BOOT,182,forced,wdt=0x000059c8
+08:53:58   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:58   board: BOOT,183,forced,wdt=0x000059c8
+08:53:59   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:59   board: BOOT,184,forced,wdt=0x000059c8
+08:53:59   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:59   board: BOOT,185,forced,wdt=0x000059c8
+08:53:59   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:59   board: BOOT,186,forced,wdt=0x000059c8
+08:53:59   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:53:59   board: BOOT,187,forced,wdt=0x000059c8
+08:54:00   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:00   board: BOOT,188,forced,wdt=0x000059c8
+08:54:00   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:00   board: BOOT,189,forced,wdt=0x000059c8
+08:54:00   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:00   board: BOOT,190,forced,wdt=0x000059c8
+08:54:01   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:01   board: BOOT,191,forced,wdt=0x000059c8
+08:54:01   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:01   board: BOOT,192,forced,wdt=0x000059c8
+08:54:01   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:01   board: BOOT,193,forced,wdt=0x000059c8
+08:54:02   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:02   board: BOOT,194,forced,wdt=0x000059c8
+08:54:02   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:02   board: BOOT,195,forced,wdt=0x000059c8
+08:54:02   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:02   board: BOOT,196,forced,wdt=0x000059c8
+08:54:02   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:02   board: BOOT,197,forced,wdt=0x000059c8
+08:54:03   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:03   board: BOOT,198,forced,wdt=0x000059c8
+08:54:03   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:03   board: BOOT,199,forced,wdt=0x000059c8
+08:54:03   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:03   board: BOOT,200,forced,wdt=0x000059c8
+08:54:04   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:04   board: BOOT,201,forced,wdt=0x000059c8
+08:54:04   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:04   board: BOOT,202,forced,wdt=0x000059c8
+08:54:04   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:04   board: BOOT,203,forced,wdt=0x000059c8
+08:54:05   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:05   board: BOOT,204,forced,wdt=0x000059c8
+08:54:05   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:05   board: BOOT,205,forced,wdt=0x000059c8
+08:54:05   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:05   board: BOOT,206,forced,wdt=0x000059c8
+08:54:06   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:06   board: BOOT,207,forced,wdt=0x000059c8
+08:54:06   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:06   board: BOOT,208,forced,wdt=0x000059c8
+08:54:06   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:06   board: BOOT,209,forced,wdt=0x000059c8
+08:54:07   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:07   board: BOOT,210,forced,wdt=0x000059c8
+08:54:07   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:07   board: BOOT,211,forced,wdt=0x000059c8
+08:54:07   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:07   board: BOOT,212,forced,wdt=0x000059c8
+08:54:07   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:07   board: BOOT,213,forced,wdt=0x000059c8
+08:54:08   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:08   board: BOOT,214,forced,wdt=0x000059c8
+08:54:08   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:08   board: BOOT,215,forced,wdt=0x000059c8
+08:54:08   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:08   board: BOOT,216,forced,wdt=0x000059c8
+08:54:09   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:09   board: BOOT,217,forced,wdt=0x000059c8
+08:54:09   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:09   board: BOOT,218,forced,wdt=0x000059c8
+08:54:09   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:09   board: BOOT,219,forced,wdt=0x000059c8
+08:54:10   Q16 200/216 faults, 112 s
+08:54:10   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:10   board: BOOT,220,forced,wdt=0x000059c8
+08:54:10   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:10   board: BOOT,221,forced,wdt=0x000059c8
+08:54:10   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:10   board: BOOT,222,forced,wdt=0x000059c8
+08:54:10   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:10   board: BOOT,223,forced,wdt=0x000059c8
+08:54:11   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:11   board: BOOT,224,forced,wdt=0x000059c8
+08:54:11   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:11   board: BOOT,225,forced,wdt=0x000059c8
+08:54:11   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:11   board: BOOT,226,forced,wdt=0x000059c8
+08:54:11   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:11   board: BOOT,227,forced,wdt=0x000059c8
+08:54:12   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:12   board: BOOT,228,forced,wdt=0x000059c8
+08:54:12   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:12   board: BOOT,229,forced,wdt=0x000059c8
+08:54:13   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:13   board: BOOT,230,forced,wdt=0x000059c8
+08:54:13   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:13   board: BOOT,231,forced,wdt=0x000059c8
+08:54:13   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:13   board: BOOT,232,forced,wdt=0x000059c8
+08:54:13   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:13   board: BOOT,233,forced,wdt=0x000059c8
+08:54:14   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:14   board: BOOT,234,forced,wdt=0x000059c8
+08:54:14   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:14   board: BOOT,235,forced,wdt=0x000059c8
+08:54:14   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:14   board: BOOT,236,forced,wdt=0x000059c8
+08:54:15   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:15   board: BOOT,237,forced,wdt=0x000059c8
+08:54:15   board: MLDSA-FW3 fw3 Nov 15 2026 09:52:38
+08:54:15   board: BOOT,238,forced,wdt=0x000059c8
+08:54:26 Q16: {"pass": true, "faults": 216, "planned": 216, "per_class": 25, "controls": 16, "n_problems": 0, "problems": [], "outcomes": {"lutram during": {"MASKED": 25}, "bram during": {"MASKED": 25}, "ff idle": {"MASKED": 22, "SDC": 1, "DUE_HANG": 2}, "lutram idle": {"MASKED": 25}, "bram idle": {"MASKED": 25}, "ess idle": {"MASKED": 14, "DUE_HANG": 2, "SDC": 9}, "ff during": {"SDC": 1, "MASKED": 22, "DUE_HANG": 2}, "control idle": {"SDC": 4, "DUE_HANG": 4}, "ess during": {"MASKED": 14, "SDC": 9, "DUE_HANG": 2}, "control during": {"SDC": 4, "DUE_HANG": 4}}, "final_check_clean": true, "ess_other_bits": 0, "audit_bits": 0, "audit_diff": [], "s": 128, "settings": "reset before every fault, LUT-RAM flip-back, pool inputs, ess observed, one flip-flop captured at idle, lutram and bram unobserved", "s_per_fault": {"bram during": 0.319, "bram idle": 0.319, "ess during": 0.346, "ess idle": 0.342, "ff during": 0.297, "ff idle": 0.297, "ff idle observed": 22.061, "lutram during": 0.249, "lutram idle": 0.25}, "campaign_hours": {"idle_all": {"faults": 37809, "hours": 3.8}, "during_all": {"faults": 38416, "hours": 3.3}}, "file": "<thesis>\\results\\qualification\\2026-12-03_0840_493f6d79\\q16\\q16_results.csv"}
+08:54:26 report: <thesis>\results\qualification\2026-12-03_0840_493f6d79\2026-12-03_0840_493f6d79_summary.md
+08:54:26 qualification: Q4 pass, Q12 pass, Q13 pass, Q14 pass, Q16 pass, Q1 pass
+08:54:26 record: <thesis>\results\qualification\2026-12-03_0840_493f6d79\2026-12-03_0840_493f6d79_qualify.json
+08:54:26 QUALIFY PASS

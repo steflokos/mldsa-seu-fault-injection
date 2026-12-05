@@ -1,0 +1,42 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[fig,
+    q/.style={blk, text width=60mm, minimum height=8mm},
+    o/.style={blk, minimum width=34mm, minimum height=8mm, fill=gray!30},
+    yes/.style={pos=0.5, font=\scriptsize},
+  ]
+  \node[blk, text width=60mm, minimum height=7mm, rounded corners=3mm] (start)
+  at (0,0.2) {Fault injected};
+  \node[q] (q1) at (0,-1.1) {Injection succeeded?};
+  \node[q] (q2) at (0,-2.4) {Report of the main burst received?};
+  \node[q] (q3) at (0,-3.7) {All operations finished in time?};
+  \node[q] (q4) at (0,-5.0) {All outputs of the main burst correct?};
+  \node[q] (q5) at (0,-6.3) {Post-check burst correct?};
+  \node[blk, minimum width=34mm, minimum height=8mm] (masked) at (0,-7.6)
+  {Masked};
+
+  \node[blk, dashed, minimum width=34mm, minimum height=8mm, align=center]
+  (infra) at (6.2,-1.1) {Infrastructure\\[-1pt]{\scriptsize excluded, injected
+  again}};
+  \node[o] (crash) at (6.2,-2.4) {DUE (crash)};
+  \node[o] (hang) at (6.2,-3.7) {DUE (hang)};
+  \node[o, align=center] (sdc) at (6.2,-5.0) {SDC\\[-1pt]{\scriptsize transient
+  or persistent}};
+  \node[o] (latent) at (6.2,-6.3) {Latent};
+
+  \draw[->] (start) -- (q1);
+  \foreach \a/\b in {q1/q2, q2/q3, q3/q4, q4/q5, q5/masked} \draw[->] (\a) --
+  node[right, yes] {yes} (\b);
+  \foreach \a/\b in {q1/infra, q2/crash, q3/hang, q4/sdc, q5/latent} \draw[->]
+  (\a) -- node[above, yes] {no} (\b);
+
+  \draw[decorate, decoration={brace, amplitude=5pt}] (8.2,-2.0) --
+  node[right=7pt, align=left, font=\scriptsize] {failures,\\counted in\\the VF}
+  (8.2,-6.7);
+\end{tikzpicture}
+\caption[Classification of the outcome of one fault]{Classification of the
+outcome of one fault. The checks are applied in this order, so each fault
+receives exactly one outcome. A wrong signature that the reference verifier
+accepts is an SDC under the strict VF and is not counted under the lenient VF.}
+\label{fig:outcomes}
+\end{figure}

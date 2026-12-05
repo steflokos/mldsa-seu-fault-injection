@@ -1,0 +1,97 @@
+\chapter{Statistical Procedures}
+\label{app:statistics}
+
+This appendix details the sampling of Section~\ref{sec:fi-statistics} and the
+paired comparison of Section~\ref{sec:fi-paired}.
+
+\section{Sample Sizes}
+\label{app:sample-sizes}
+
+Three points govern the use of Equation~\eqref{eq:sample-size}. First, $N$ is the size of the fault space. At idle
+timing a fault is a bit and $N$ is the number of bits of the class in the
+injection region. At during timing a fault is a bit together with an instant of
+a burst of about $5\times10^{5}$ clock cycles, so $N$ is effectively
+infinite~\cite{leveugle2009date} and $n = t^{2}p(1-p)/e^{2}$. Second, the formula treats each injection as an independent
+Bernoulli trial with a single failure probability. Independence follows from the
+reset and the check burst before every fault (Section~\ref{sec:fi-recovery}),
+which give every fault the same clean system regardless of the faults before it.
+A single failure probability holds within a class but not across classes of
+different vulnerability~\cite{ruospo2023date}. It is therefore applied to each
+class separately, and a rate over several classes weights each class by its
+population (Equation~\eqref{eq:app-rate}). Third, the margin is absolute, so a class
+with a rate near zero is reported by the upper end of its interval.
+
+The flip-flops are sampled like the other classes, 9{,}070 at idle timing and
+9{,}604 at during timing. With these sizes the idle campaign comprises 37{,}809
+valid faults and the during campaign 38{,}416, not counting the replaced faults
+(Table~\ref{tab:fi-campaigns}). Rates are given per kernel and per register
+role, whose samples are large enough, but not per module, whose samples would
+give wide intervals.
+
+\begin{table}[htbp]
+\centering
+\caption[Number of faults to inject per class]{Number of faults to inject per
+class at 95\% confidence and $p = 0.5$ (Equation~\eqref{eq:sample-size}). The
+populations are the target populations of Table~\ref{tab:region-shares}
+(Section~\ref{sec:fi-model}). At during timing every population is
+effectively infinite.}
+\label{tab:sample-sizes}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Class & Population $N$ & $e = 5\%$ & $e = 2\%$ & $e = 1\%$ \\
+\midrule
+Essential configuration bits           & 44{,}770{,}068 & 385 & 2{,}401 &
+9{,}602 \\
+Flip-flops, idle timing                & 163{,}153 & 384 & 2{,}367 & 9{,}070 \\
+Distributed RAM and shift registers    & 1{,}658{,}880 & 385 & 2{,}398 & 9{,}549
+\\
+Block-RAM content                      & 5{,}732{,}352 & 385 & 2{,}400 & 9{,}588
+\\
+Any class, during timing               & $\infty$ & 385 & 2{,}401 & 9{,}604 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Use of the Paired Comparison}
+\label{app:paired}
+
+The comparison serves the analysis in five ways:
+\begin{itemize}
+  \item \emph{Choice of the timing model.} A significant difference for a class
+  shows that its failure fraction depends on when the upset arrives, and
+  justifies combining both timings with the duty cycle of the accelerator
+  (Equation~\eqref{eq:ff-duty}). For a class without a significant difference the
+  idle value alone serves the rate estimate, and the confidence interval of the
+  difference bounds the error made by using it.
+  \item \emph{Direction of the effect.} During-only failures ($c$) are bits that
+  matter only when they are struck while their data is live, such as registers
+  of the datapath and its pipelines. Idle-only failures ($b$) are bits whose
+  fault matters only when it is present from the start of a burst, such as a
+  configuration bit whose use precedes the instant of a during injection, or a
+  register that is read once at the start of an operation
+  (Section~\ref{sec:fi-reach}).
+  \item \emph{Location in the design.} The nets of the flip-flops are named in
+  the logic-location file, so the discordant pairs can be mapped to the kernels
+  of the accelerator. Kernels with many during-only failures depend on live
+  data, and kernels that fail at both timings hold control state.
+  \item \emph{Kind of failure.} The same pairing applied to each failure kind
+  (SDC, DUE, latent) and to false accepts shows whether the timing changes how a
+  fault fails, not only whether it fails.
+  \item \emph{Check of the setup.} A lasting fault meets more operations at idle
+  timing than at during timing (Section~\ref{sec:fi-reach}), so for the
+  configuration bits $b \geq c$ is expected. A clear excess of during-only
+  failures in a lasting class would point to an artefact of the during
+  injection, such as a disturbance caused by the stop of the clock.
+\end{itemize}
+
+The test is applied per class to the four classes, all injected at both
+timings. A pair exists
+only where the bit was injected validly in both campaigns: an injection that
+fails is replaced by the next target of the stream, which can leave the replaced
+bit without a partner. Targets of the during campaign beyond those of the idle
+campaign have no partner and count only towards the during failure fraction.
+Finally, the during outcome of a bit is the outcome at one random instant, so a
+single during-only failure is a property of the bit and the instant together.
+The test therefore compares the idle outcome with the outcome averaged over the instants
+of the burst.

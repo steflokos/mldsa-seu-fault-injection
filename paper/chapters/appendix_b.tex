@@ -1,0 +1,132 @@
+\chapter{Build Details}
+\label{app:builds}
+
+This appendix gives the utilization, the differences and the power of the four
+system builds of Section~\ref{sec:soc-utilization}.
+
+\begin{table}[htbp]
+\centering
+\caption[Post-implementation utilization of the complete
+system]{Post-implementation utilization of the complete system,
+\texttt{xcku040-\allowbreak sfva784-\allowbreak 1-c}, 100\,MHz clock. The
+$f_{\max}$ estimate is the reciprocal of the 10\,ns period reduced by the worst
+negative slack and is an indication only.}
+\label{tab:soc-utilization}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Resource & Baseline & WDT & WDT + region & FI \\
+\midrule
+CLB LUTs (total)                   & 179{,}482 (74.0\%) & 179{,}653 (74.1\%) &
+179{,}604 (74.1\%) & 179{,}818 (74.2\%) \\
+\quad LUT as logic                 & 153{,}405 (63.3\%) & 153{,}576 (63.4\%) &
+153{,}527 (63.3\%) & 153{,}741 (63.4\%) \\
+\quad LUT as distributed RAM       & 20{,}232 & 20{,}232 & 20{,}232 & 20{,}232
+\\
+\quad LUT as shift register        & 5{,}845 & 5{,}845 & 5{,}845 & 5{,}845 \\
+CLB registers (FF)                 & 166{,}288 (34.3\%) & 166{,}464 (34.3\%) &
+166{,}464 (34.3\%) & 174{,}191 (35.9\%) \\
+CLBs                               & 29{,}356 (96.9\%) & 29{,}457 (97.2\%) &
+29{,}171 (96.3\%) & 29{,}367 (96.9\%) \\
+Block RAM (BRAM\_18K)              & 357 (29.8\%) & 357 (29.8\%) & 357 (29.8\%)
+& 357 (29.8\%) \\
+DSP                                & 812 (42.3\%) & 812 (42.3\%) & 812 (42.3\%)
+& 812 (42.3\%) \\
+CARRY8                             & 3{,}908 (12.9\%) & 3{,}912 (12.9\%) &
+3{,}912 (12.9\%) & 3{,}912 (12.9\%) \\
+Unique control sets                & 5{,}002 & 5{,}019 & 5{,}019 & 5{,}321 \\
+Worst negative slack               & +0.519\,ns & +0.385\,ns & +0.376\,ns &
++0.542\,ns \\
+$f_{\max}$ estimate (MHz)          & 105.5 & 104.0 & 103.9 & 105.7 \\
+Worst hold slack                   & +0.028\,ns & +0.029\,ns & +0.029\,ns &
++0.029\,ns \\
+Essential configuration bits       & 47{,}509{,}999 & 47{,}405{,}553 &
+47{,}450{,}624 & 47{,}974{,}744 \\
+\quad share of all configuration bits & 46.1\% & 46.0\% & 46.0\% & 46.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+The watchdog costs 171 lookup tables, 176 flip-flops and 0.014\,W, with no block
+RAM or DSP block. The exclusive region leaves the logic unchanged, and its
+differences in lookup tables, power and essential bits arise in placement and
+routing. The clock gate, the hold pass and the fabric registers that replace the
+block-RAM output registers (Section~\ref{sec:impl-hold-pass}) add 214 lookup
+tables and 7{,}727 flip-flops, of which the hold pass accounts for 6{,}275, the
+fabric registers for 1{,}443 and the gate for 9. The
+essential-bit count depends on placement and routing as well as on the logic:
+the watchdog build has 104{,}446 fewer essential bits than the Baseline although
+it adds logic, and the three builds without the FI logic differ by at most
+0.2\%. The clock gate and the hold pass add 524{,}120 essential bits (1.1\%),
+five times that spread, most likely the configuration of their 7{,}727 registers
+and of their routing. These bits remain in the essential class of the FI build
+(Section~\ref{sec:fi-model}).
+
+Vivado's utilization report counts 174{,}191 registers in the FI build, whereas
+the logic-location file holds 174{,}267 flip-flop positions
+(Table~\ref{tab:fault-space}). The netlist was not changed after placement, and
+the injected flip-flops are taken from the logic-location file.
+
+No build has a failing timing endpoint. In the Baseline, WDT and
+WDT + region builds the worst paths lie inside the accelerator, connect two
+registers through one logic level, and consist almost entirely of routing delay,
+which reflects the occupancy of 96 to 97\% of the CLBs at 74\% of the lookup
+tables. The accelerator accounts for 3.973\,W of the 4.142\,W of dynamic power
+of the Baseline. Each build was implemented once, so the spread of these figures
+over placements was not measured. The fault-injection results all come from the
+one FI build.
+
+\begin{table}[htbp]
+\centering
+\caption[Differences between the system builds]{Difference between neighbouring builds of
+Table~\ref{tab:soc-utilization}. The last column is the difference between the
+FI build and the Baseline.}
+\label{tab:build-cost}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & Watchdog & Region & \shortstack{Gate and\\hold pass} &
+ \shortstack{Baseline\\to FI} \\
+\midrule
+CLB LUTs                           & +171 & $-$49 & +214 & +336 \\
+CLB registers (FF)                 & +176 & 0 & +7{,}727 & +7{,}903 \\
+Block RAM (BRAM\_18K)              & 0 & 0 & 0 & 0 \\
+Unique control sets                & +17 & 0 & +302 & +319 \\
+Total on-chip power (W)            & +0.014 & $-$0.042 & +0.037 & +0.009 \\
+Essential configuration bits       & $-$104{,}446 & +45{,}071 & +524{,}120 &
++464{,}745 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption[On-chip power of the complete system]{On-chip power of the complete
+system in watts (vector-less estimate of medium confidence), 100\,MHz clock,
+Vivado's default thermal conditions (ambient 25\,\textdegree C, airflow
+250\,LFM, medium heat sink).}
+\label{tab:soc-power}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Component & Baseline & WDT & WDT + region & FI \\
+\midrule
+Signals                          & 1.833 & 1.844 & 1.797 & 1.821 \\
+CLB logic                        & 1.197 & 1.199 & 1.201 & 1.201 \\
+Clocks                           & 0.350 & 0.351 & 0.351 & 0.358 \\
+Block RAM                        & 0.459 & 0.460 & 0.462 & 0.465 \\
+DSP                              & 0.186 & 0.186 & 0.187 & 0.188 \\
+MMCM                             & 0.114 & 0.114 & 0.114 & 0.114 \\
+I/O                              & 0.003 & 0.003 & 0.003 & 0.003 \\
+Device static                    & 0.540 & 0.541 & 0.540 & 0.541 \\
+\midrule
+Total                            & 4.683 & 4.697 & 4.655 & 4.692 \\
+Junction temperature             & 35.2\,\textdegree C & 35.2\,\textdegree C &
+35.1\,\textdegree C & 35.2\,\textdegree C \\
+\bottomrule
+\end{tabular}
+\end{table}

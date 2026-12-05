@@ -1,0 +1,43 @@
+# python -I hls_blocks.py unmodified/...hierarchical_synth.rpt current/...hierarchical_synth.rpt
+# (script: <work>/migration_2025.2/hls_blocks.py)
+totals  LUT 168762 -> 182968 (+14206)  FF 150073 -> 163707 (+13634)  DSP 804 -> 808 (+4)  BRAM_18K 601 -> 312 (-289)  SRL 10395 -> 10626
+  AXI master adapters            LUT    3879 ->    5082 ( +1203)  FF    4770 ->    6268 ( +1498)  DSP +0  BRAM_18K +2
+  control interface              LUT     376 ->     420 (   +44)  FF     414 ->     454 (   +40)  DSP +0  BRAM_18K +0
+  glue (top level)               LUT      10 ->      14 (    +4)  FF     361 ->     402 (   +41)  DSP +0  BRAM_18K +0
+  signing (dataflow, k_sign)     LUT   99599 ->  113406 (+13807)  FF   86784 ->   98894 (+12110)  DSP +4  BRAM_18K -103
+  verification (k_verify)        LUT   64898 ->   64046 (  -852)  FF   57744 ->   57689 (   -55)  DSP +0  BRAM_18K -188
+  sum of deltas                  LUT +14206  FF +13634  DSP +4  BRAM_18K -289
+new block in Current: shake_sign_mprime: LUT 10140 FF 10540 DSP 4 BRAM_18K 0
+FIFO block RAM by path, width x depth (instances, BRAM_18K): Unmodified -> Current
+  sign   w8   x d1000      7 inst    7 BRAM  ->    7 inst    7 BRAM  (+0)
+  sign   w8   x d1024      0 inst    0 BRAM  ->    1 inst    1 BRAM  (+1)
+  sign   w8   x d1408      0 inst    0 BRAM  ->    1 inst    1 BRAM  (+1)
+  sign   w8   x d3000      1 inst    2 BRAM  ->    1 inst    2 BRAM  (+0)
+  sign   w8   x d4840      1 inst    4 BRAM  ->    1 inst    4 BRAM  (+0)
+  sign   w16  x d1000      1 inst    1 BRAM  ->    1 inst    1 BRAM  (+0)
+  sign   w24  x d1000      1 inst    2 BRAM  ->    1 inst    2 BRAM  (+0)
+  sign   w32  x d512       4 inst    4 BRAM  ->    0 inst    0 BRAM  (-4)
+  sign   w32  x d1000      1 inst    2 BRAM  ->    1 inst    2 BRAM  (+0)
+  sign   w32  x d1024      0 inst    0 BRAM  ->   49 inst   98 BRAM  (+98)
+  sign   w32  x d1536      1 inst    4 BRAM  ->    1 inst    4 BRAM  (+0)
+  sign   w32  x d2048     49 inst  191 BRAM  ->    0 inst    0 BRAM  (-191)
+  sign   w32  x d4096      0 inst    0 BRAM  ->    2 inst   14 BRAM  (+14)
+  sign   w32  x d8192      2 inst   26 BRAM  ->    0 inst    0 BRAM  (-26)
+  sign   FIFO total -107 BRAM_18K
+  verify w8   x d768       0 inst    0 BRAM  ->    1 inst    1 BRAM  (+1)
+  verify w8   x d832       0 inst    0 BRAM  ->    1 inst    1 BRAM  (+1)
+  verify w8   x d1000      1 inst    1 BRAM  ->    1 inst    1 BRAM  (+0)
+  verify w8   x d1024      0 inst    0 BRAM  ->    1 inst    1 BRAM  (+1)
+  verify w8   x d1408      0 inst    0 BRAM  ->    1 inst    1 BRAM  (+1)
+  verify w8   x d3000      1 inst    2 BRAM  ->    1 inst    2 BRAM  (+0)
+  verify w8   x d5000      2 inst    8 BRAM  ->    0 inst    0 BRAM  (-8)
+  verify w24  x d1000      1 inst    2 BRAM  ->    1 inst    2 BRAM  (+0)
+  verify w32  x d1000      1 inst    1 BRAM  ->    1 inst    1 BRAM  (+0)
+  verify w32  x d1024      0 inst    0 BRAM  ->   17 inst   33 BRAM  (+33)
+  verify w32  x d4096      0 inst    0 BRAM  ->    1 inst    6 BRAM  (+6)
+  verify w32  x d5000     17 inst  208 BRAM  ->    0 inst    0 BRAM  (-208)
+  verify w32  x d10000     1 inst   15 BRAM  ->    0 inst    0 BRAM  (-15)
+  verify FIFO total -188 BRAM_18K
+  other  FIFO total +0 BRAM_18K
+DSP Unmodified: signing 556, verification 248
+DSP Current: signing 560, verification 248
