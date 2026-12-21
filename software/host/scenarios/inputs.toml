@@ -65,13 +65,13 @@ label = "atmospheric neutrons above 10 MeV"
 value = 2.55e-15
 rel = [-0.18, 0.18]
 status = "official"
-source = "AMD UG116, Table 1 (CRAM, 20 nm UltraScale, LANSCE): 2.55e-15 cm2/bit, +-18 % at 90 % confidence"
+source = "AMD UG116, Table 1 (CRAM, 20 nm UltraScale, LANSCE): 2.55e-15 cm2/bit, +-18 %"
 
 [component.neutron.bram]
 value = 4.43e-15
 rel = [-0.18, 0.18]
 status = "official"
-source = "AMD UG116, Table 2 (BRAM, 20 nm UltraScale, LANSCE): 4.43e-15 cm2/bit, +-18 % at 90 % confidence"
+source = "AMD UG116, Table 2 (BRAM, 20 nm UltraScale, LANSCE): 4.43e-15 cm2/bit, +-18 %"
 
 [component.thermal]
 kind = "fit_per_mb"

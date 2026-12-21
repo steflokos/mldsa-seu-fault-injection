@@ -18,6 +18,9 @@ signature that still verifies is not a failure):
 The same per failure kind (SDC, DUE_HANG, DUE_CRASH, LATENT, and false accepts), and per module of the flip-flops (from
 their net names): exploratory, with Holm-adjusted p (Holm 1979) over the modules with enough discordant pairs.
 
+The thesis reports only the mid-p McNemar test of the table above. Newcombe's interval, the asymptotic p, the ratio
+c / b and the Holm adjustment are computed for exploration and cross-checks and are not reported there.
+
     python -m mldsafi.paired <idle folder> <during folder> [--depth 2] [--min-discordant 10] [--out f.md] [--json f.json]
 """
 from __future__ import annotations

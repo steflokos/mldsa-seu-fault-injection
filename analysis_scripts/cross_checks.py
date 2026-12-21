@@ -10,7 +10,7 @@ out/cross_checks.json and out/cross_checks.md.
   3. the duty-cycle sensitivity: the bursts keep the accelerator busy a share beta of the time, so the during VF is a
      mix of busy and gap instants; f_busy = (f_during - (1 - beta) f_idle) / beta and its effect on the d = 1 rate;
   4. which checks of Verify_internal can reject the tampered signature of each vector (N operation);
-  5. whether the two campaigns ran the same bits in related orders (the drift argument of Appendix A.4);
+  5. whether the two campaigns ran the same bits in related orders (the drift argument of Appendix A.3);
   6. reconciliations: the instrumentation flip-flops inside the region, the McNemar p of the block-RAM FIFOs.
 
 Run:  cd analysis_scripts;  ..\\software\\host\\.venv\\Scripts\\python.exe -I cross_checks.py
