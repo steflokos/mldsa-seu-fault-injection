@@ -241,9 +241,14 @@ print(f"  95 % interval envelope: {lo:.1f} to {hi:.1f} FIT; cross-section +-18 %
 out["rate"] = {"d0": lam[0], "d1": lam[1], "geo": geo, "ff_lut": ffl, "R_ess": Re, "R_bram": Rb, "P_year": P,
                "P_year_ffl": P2, "lenient": len_, "lenient_upper": len_up, "ci": [lo, hi], "ess_fit_f1": ess_fit,
                "bram_fit_f1": bram_fit}
-# twiddle tables (M7): their failing bits at idle
+# The FI build's logic-location file maps the forward and inverse tables
+# to 56 and 35 RAMB18 blocks. Count all positions, including parity.
+bram_tables_bits = (56 + 35) * 18_432
+bram_other = N["bram"] - bram_tables_bits
+
+# Apportion the aggregate FPGA BRAM rate using observed failures (M7).
 tb = A["bram_tables"]
-tab_bits_share = (tb["forward"]["n"] + tb["inverse"]["n"]) / sum(v["n"] for v in tb.values())
+tab_bits_share = bram_tables_bits / N["bram"]
 tab_k = tb["forward"]["k"] + tb["inverse"]["k"]
 tab_fit = bram_fit * tab_k / sum(v["n"] for v in tb.values())
 print(f"  twiddle tables: {100*tab_bits_share:.1f} % of the block-RAM bits, {tab_k} failures at idle,"
@@ -254,14 +259,14 @@ print(f"  FIFOs + arrays at during: {fd['fifo']['k']}+{fd['array']['k']} failure
 
 # -- ASIC
 print("\n== 10. ASIC (application-memory terms, BRAM cross-section as SRAM proxy, sea level)")
-ti = A["bram_tables"]
-oth_share = (ti["fifo"]["n"] + ti["array"]["n"]) / sum(v["n"] for v in ti.values())
-bram_other = N["bram"] * oth_share
-oth_idle_bound = 3 / (ti["fifo"]["n"] + ti["array"]["n"])
+# Variant B retains only FIFOs and working arrays. Trial counts determine
+# the VF and its idle upper limit, while the implementation gives the bit count.
+oth_share = bram_other / N["bram"]
+oth_idle_bound = 3 / (tb["fifo"]["n"] + tb["array"]["n"])
 oth_dur = (fd["fifo"]["k"] + fd["array"]["k"]) / (fd["fifo"]["n"] + fd["array"]["n"])
 # review 2026-12-04: the distributed RAM, which also never failed at idle timing, takes the same 3/n bound there
 lut_idle = max(f[("idle", "lutram")], 3 / vf[("idle", "lutram")]["n"])
-print(f"  other block RAM (FIFOs, arrays): {100*oth_share:.2f} % = {bram_other:,.0f} bits; idle bound {100*oth_idle_bound:.3f} %,"
+print(f"  other block RAM (FIFOs, arrays): {100*oth_share:.2f} % = {bram_other:,} bits; idle bound {100*oth_idle_bound:.3f} %,"
       f" during {100*oth_dur:.3f} %; distributed RAM idle bound {100*lut_idle:.3f} %")
 asic = {}
 for node, s in (("20 nm planar", SIG["bram"]), ("16 nm FinFET", SIG["bram16"])):

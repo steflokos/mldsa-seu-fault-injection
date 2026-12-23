@@ -1,0 +1,430 @@
+\chapter{Implementation}
+\label{chap:implementation}
+
+\section{Starting Point and Retargeting}
+\label{sec:impl-integration}
+
+The accelerator is based on the ML-DSA module of the BSC-LOCA
+repository~\cite{bscloca2025hls} at commit \texttt{d49395e}. The repository
+provides the HLS source, a synthesis script, and a VHDL wrapper, and refers
+to SELENE, a separate SoC project, for system integration~\cite{bscloca2025hls}. Its documentation
+specifies Vitis HLS 2021.2 and Vivado 2020.2. The synthesis script targets an
+Alveo U280 at 300\,MHz.
+
+In this work, the accelerator was exported as an intellectual property
+core with Vitis HLS 2025.2 for the Kintex UltraScale XCKU040. The platform
+described in Section~\ref{sec:platform-architecture} was built around this core
+in Vivado.
+Table~\ref{tab:integration-changes} summarizes the differences from the
+original implementation. For the resource comparison in
+Section~\ref{sec:resource-comparison}, both accelerator versions were
+synthesized for the XCKU040 with the same tool version and clock target.
+
+\begin{table}[htbp]
+\centering
+\caption[Differences between the original and the revised
+accelerator]{Differences between the original implementation and the accelerator
+used in this work.}
+\label{tab:integration-changes}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+Item & Original implementation & This work \\
+\midrule
+Target device & Alveo U280 (\texttt{xcu280-\allowbreak fsvh2892-\allowbreak
+2L-e}) & Kintex UltraScale \texttt{xcku040-\allowbreak sfva784-\allowbreak 1-c} \\
+HLS clock target & 300\,MHz & 200\,MHz \\
+Vitis HLS version & 2021.2 & 2025.2 \\
+Exported RTL & Verilog & VHDL \\
+Signing variant & Deterministic & Deterministic or hedged, with supplied randomness \\
+Context string & No separate input & Up to 255 bytes \\
+Message representative $\mu$ & Supplied by the caller for signing and computed
+from the supplied message for verification & Computed on chip from the
+formatted message for both operations \\
+AXI master ports & 5 & 7 \\
+FIFO depths & Mostly larger than needed, for example 5{,}000 words
+(verification) or 2{,}048 words (signing) for a stream carrying 1{,}024 words
+& Selected according to the data volume of each stream \\
+System integration & SELENE SoC & MicroBlaze~V system \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{ML-DSA Interface Changes}
+\label{sec:fips-conformance}
+
+The accelerator implements pure ML-DSA-44 signing and verification in two
+HLS kernels, \texttt{k\_sign} and \texttt{k\_verify}. It does not implement
+key generation or HashML-DSA.
+
+As described in Section~\ref{sec:mldsa-overview}, FIPS~204 defines the
+external functions \texttt{ML-DSA.Sign} and \texttt{ML-DSA.Verify} and the
+internal functions \texttt{Sign\_internal} and \texttt{Verify\_internal}.
+The external functions format the message with its context string. The
+signing function also supplies the 32-byte value $\mathrm{rnd}$.
+
+\subsection{Original Kernel Interfaces}
+\label{sec:fips-deviations}
+
+A comparison of the original kernels with FIPS~204~\cite{fips204} identified
+three differences between their interfaces and the external signing and
+verification functions.
+
+\begin{enumerate}
+  \item The signing kernel fixed $\mathrm{rnd}$ to 32 zero bytes. This
+  implements the deterministic variant permitted by FIPS~204 and does not
+  support the default hedged variant.
+  \item The verification kernel computed the message representative from
+  the message supplied by the caller. The caller was responsible for
+  formatting the message with its context string.
+  \item The signing kernel accepted a precomputed 64-byte message
+  representative $\mu$. Message formatting and the computation of $\mu$
+  therefore took place outside the kernel.
+\end{enumerate}
+
+These interface choices are compatible with FIPS~204 provided that the
+caller performs the required input preparation. In particular, FIPS~204
+permits a separate cryptographic module to compute
+$\mu$~\cite[Alg.~7, line~6]{fips204}. NIST describes how this computation
+can be separated from signing~\cite{nist2025externalmu}.
+
+The revised kernels accept the raw message and context string and compute
+$\mu$ on chip for both operations. The signing kernel also accepts
+$\mathrm{rnd}$.
+
+\subsection{Signing Randomness}
+\label{sec:fips-rnd}
+
+The two signing variants of FIPS~204 differ in the 32-byte value
+$\mathrm{rnd}$ supplied to \texttt{Sign\_internal}. The hedged variant uses
+a fresh random value for each signature, ideally from an approved random
+bit generator~\cite[Sec.~3.6.1]{fips204}. The deterministic variant
+uses 32 zero bytes~\cite[Alg.~2, line~5]{fips204}.
+
+Both variants derive the seed $\rho''$ as follows~\cite[Alg.~7, line~7]{fips204}:
+\begin{equation}
+  \rho'' \leftarrow H(K \,\|\, \mathrm{rnd} \,\|\, \mu,\ 64).
+  \label{eq:rhopp}
+\end{equation}
+The original signing kernel fixed $\mathrm{rnd}$ to zero in the hash
+computation. The revised kernel accepts it as an input and passes it
+unchanged to the same computation. For the same $K$ and $\mu$, supplying
+32 zero bytes therefore gives the same $\rho''$ as the original kernel.
+
+The accelerator does not generate randomness. For hedged signing, FIPS~204
+requires the cryptographic module that runs \texttt{Sign\_internal} to
+generate $\mathrm{rnd}$~\cite[Secs.~5.4 and~6]{fips204}. A deployed hedged signer
+would therefore need a source of fresh randomness within that module.
+
+\subsection{Context-String Domain Separation}
+\label{sec:fips-ctx}
+
+The external signing and verification functions accept a context string
+$\mathit{ctx}$ of at most 255 bytes. For pure ML-DSA, both functions
+construct the formatted message $M'$ before calling their internal
+procedures~\cite[Alg.~2, line~10 and Alg.~3, line~5]{fips204}:
+\begin{equation}
+  M' \leftarrow \mathrm{BytesToBits}\bigl(
+    \mathrm{IntegerToBytes}(0,1) \,\|\,
+    \mathrm{IntegerToBytes}(|\mathit{ctx}|,1) \,\|\,
+    \mathit{ctx}
+  \bigr) \,\|\, M.
+  \label{eq:mprime}
+\end{equation}
+This construction binds the signature to the context in which it was
+produced. Even an empty context string adds two zero bytes before the
+message. Hashing only the raw message would therefore omit part of the input
+required by FIPS~204.
+
+Both revised kernels construct $M'$ with the same function,
+\texttt{make\_mprime}. The length of the context string is passed as an
+eight-bit value, so it cannot exceed 255 bytes.
+
+The message representative is then computed as
+\begin{equation}
+  \mu \leftarrow H(\mathrm{BytesToBits}(\mathit{tr}) \,\|\, M',\ 64),
+  \label{eq:mu}
+\end{equation}
+where $\mathit{tr}$ is the hash of the public key. The verification kernel
+computes $\mathit{tr}$ from the supplied public key, as before, and now hashes
+the formatted message instead of the bytes supplied by the
+caller~\cite[Alg.~8, lines~6--7]{fips204}.
+
+\subsection{On-Chip Message Representative for Signing}
+\label{sec:fips-sign-mu}
+
+The original signing kernel accepted $\mu$ as an input. The revised kernel
+instead reads the raw message and context string and computes $\mu$
+according to Equation~\eqref{eq:mu}~\cite[Alg.~7, line~6]{fips204}.
+
+The signing kernel obtains $\mathit{tr}$ directly from the private key
+through \texttt{unpack\_sk}. It constructs the formatted message with
+\texttt{make\_mprime} and computes the message representative with
+\texttt{shake\_sign\_mprime}.
+
+The signing kernel repeats these steps on each iteration of the rejection
+loop. It therefore reads and hashes the same message and context string
+again and obtains the same $\mu$ each time. This follows the structure of the
+original kernel, which also reads the private key again on each iteration.
+
+\paragraph{Message length.}\label{sec:fips-buffers} The message FIFOs
+of both kernels are sized for messages of up to 1{,}024 bytes. This limit is
+not part of FIPS~204. It was chosen to keep the memory use of the FIFOs low.
+Longer messages were not evaluated.
+
+\subsection{Correspondence with FIPS 204}
+\label{sec:fips-validity}
+
+Table~\ref{tab:fips-changes} relates the revised computations to the
+corresponding steps of FIPS~204 and the functions that implement them.
+
+\begin{table}[htbp]
+\centering
+\caption[Correspondence between the revised accelerator and
+FIPS~204]{Correspondence between the revised accelerator and
+FIPS~204~\cite{fips204}.}
+\label{tab:fips-changes}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Change & FIPS~204 step & Kernel function \\
+\midrule
+Use of supplied $\mathrm{rnd}$ & Alg.~7, line~7 & \texttt{keccak\_absorb\_key\_mu} \\[1ex]
+Construction of $M'$ & \shortstack[l]{Alg.~2, line~10\\Alg.~3, line~5} & \texttt{make\_mprime} \\[1ex]
+$\mu$ for verification & Alg.~8, line~7 & \texttt{k\_verify}, \texttt{shakeVer} \\[1ex]
+$\mu$ for signing & Alg.~7, line~6 & \shortstack[l]{\texttt{unpack\_sk}\\\texttt{shake\_sign\_mprime}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The revised kernels perform the signing and verification computations of
+pure ML-DSA-44 from the raw message and context string, with $\mathrm{rnd}$
+supplied as an additional signing input.
+
+In the experiments, $\mathrm{rnd}$ is fixed for each input vector so that
+the expected signature can be reproduced and compared byte for byte with
+the accelerator output. The experimental platform does not generate fresh
+randomness for each signature.
+
+\section{Functional Verification}
+\label{sec:verification-methodology}
+
+\subsection{Reference Implementation}
+\label{sec:verification-cross}
+
+The expected outputs were computed with
+\texttt{dilithium-py}~\cite{pope2024dilithiumpy}, a Python implementation
+of FIPS~204 that is independent of the accelerator and its toolchain.
+Its \texttt{Sign\_internal} function produces the expected signature from the
+private key, the formatted message, and the supplied $\mathrm{rnd}$.
+
+The reference was itself checked against a published result. The first
+input vector (Section~\ref{sec:fi-observation}) is case~184 of group~13 from
+the NIST ACVP-Server, a test of hedged ML-DSA-44
+signing~\cite{nist2024acvpserver}. The test case provides the private key but not
+the public key, which was derived from it. The reference reproduced the
+published signature byte for byte and verified it with the derived public
+key.
+
+\subsection{C Simulation and RTL Co-Simulation}
+\label{sec:verification-simulation}
+
+The revised kernels were tested with published ML-DSA-44 test cases from the
+NIST ACVP-Server~\cite{nist2024acvpserver}. The selected groups, 1 and~13 for
+signing and 1 for verification, use the external interface, which takes the raw message and context string. They
+include deterministic and hedged signing cases, as well as verification cases
+with valid signatures and with modified signatures or messages.
+
+Of the 45 test cases in these groups, 12 have messages within the
+1{,}024-byte limit of the accelerator. They comprise three deterministic
+signing cases, four hedged signing cases, and five verification cases. The
+remaining 33 exceed the limit and were excluded.
+
+Additional tests covered the limits of the inputs, such as empty and 255-byte
+context strings and messages of 0 and 1{,}024 bytes. The expected results for
+these tests were computed with \texttt{dilithium-py}.
+
+Table~\ref{tab:simulation-cases} gives the number of cases executed in C
+simulation and RTL co-simulation. RTL co-simulation is much slower, so it
+used a subset that includes both signing variants and both valid and invalid
+signatures. All executed cases passed.
+
+The simulated source code is identical to that of the final implementation,
+which was also tested on the board (Section~\ref{sec:verification-hardware}).
+
+\begin{table}[htbp]
+\centering
+\caption[Test cases executed in C simulation and RTL co-simulation]{Test cases
+executed in C simulation and RTL co-simulation.}
+\label{tab:simulation-cases}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test set & C simulation & RTL co-simulation \\
+\midrule
+NIST signing & 7 & 2 \\
+NIST verification & 5 & 2 \\
+Additional signing cases & 16 & 4 \\
+Additional verification cases & 49 & 6 \\
+\midrule
+Total & 77 & 14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Execution on the Board}
+\label{sec:verification-hardware}
+
+Before the fault-injection campaigns, the implemented accelerator was
+checked on the board without injected faults. This \emph{golden run} used all
+4{,}096 vectors of the input pool described in
+Section~\ref{sec:fi-observation}.
+
+For each vector, the accelerator signed the message, verified the reference
+signature, and verified a copy of that signature with one bit inverted.
+These checks comprised 12{,}288 operations at the 100\,MHz system clock
+frequency.
+
+Every generated signature matched the reference byte for byte. The
+accelerator accepted all 4{,}096 valid signatures and rejected all 4{,}096
+modified signatures.
+
+These results show that the accelerator produced the expected outputs for all
+tested inputs. Formal validation against FIPS~204 was outside the scope of
+this work.
+
+\section{Platform Implementation}
+\label{sec:impl-platform}
+
+\subsection{Implementation Flow}
+\label{sec:platform-flow}
+
+All system builds used Vivado 2025.2, the same target device, and a 100\,MHz
+clock constraint. Keeping these settings fixed limits the influence of the
+implementation flow on the resource, timing, and power comparisons in
+Chapter~\ref{chap:evaluation}.
+
+The accelerator was synthesized with \texttt{-max\_\allowbreak
+bram\_\allowbreak cascade\_\allowbreak height 1}. This option prevents BRAMs
+from being cascaded, that is, chained together to form a larger memory. The
+hold pass described in Section~\ref{sec:impl-hold-pass} cannot process
+cascaded BRAMs. A check during implementation confirmed that none of the 241
+BRAM cells in the FI build was cascaded.
+
+The implementation used the area-oriented \texttt{Area\_\allowbreak
+ExploreWithRemap} strategy, because the accelerator occupies most of the
+available LUTs. Physical optimization was enabled after placement and after
+routing. Each build generated a bitstream and an essential-bits file.
+The FI build also generated the logic-location file.
+
+\subsection{Watchdog}
+\label{sec:impl-platform-reliability}
+
+The AXI Timebase Watchdog Timer was configured with an interval of
+$2^{21}$ cycles, approximately 21\,ms at 100\,MHz. The watchdog operates
+in two stages~\cite{pg128}. When the interval expires, a state bit is set.
+Servicing the watchdog clears this bit while the counter continues to run. If
+the bit is still set when the interval expires again, the watchdog requests a
+system reset. A reset therefore occurs approximately 21 to 42\,ms after the
+last service, not counting the time for which the clock is stopped.
+
+The firmware services the watchdog while waiting for the host. While polling
+the accelerator, it does so approximately every 10.5\,ms, which is half of the
+interval. If the accelerator does not complete an operation, the firmware
+detects this through the operation timeout described in
+Section~\ref{sec:fi-observation}. If a stalled bus access prevents the
+processor from servicing the watchdog, the watchdog requests a system reset.
+
+The firmware stores the identity of the running burst and operation in a
+reserved area of a mailbox. A system reset does not clear BRAM contents, so
+this information is still available afterwards. The firmware reads it at the
+next boot and reports where the interruption occurred.
+
+\subsection{Isolation Floorplan}
+\label{sec:impl-isolation}
+
+The processor subsystem was confined to one clock region to leave the
+remaining 19 regions available to the accelerator. Clock region X0Y4, in
+the top-left corner of the device, provides 11{,}520 LUTs and
+36 BRAM tiles. The processor subsystem uses 4{,}366 of these LUTs and 23 of
+these tiles. The location of the region also leaves a contiguous injection
+region that can be described to SK-RAFT by two rectangles
+(Figure~\ref{fig:floorplan}).
+
+An exclusive placement block reserves X0Y4 for the processor subsystem.
+It contains the processor, local memory, interconnect, peripherals, and
+mailboxes, together with the control logic of the clock gate.
+
+The boundary-scan primitive and clock buffers are excluded from this
+placement block. The boundary-scan primitive occupies a fixed site, and
+constraining the clock buffers to the processor region can interfere with
+the dedicated clock route from the clocking wizard.
+
+A placement audit checked the routed FI build for accelerator cells inside
+X0Y4 and for cells of the processor subsystem outside it, and found neither.
+The placement constraints do not prevent shared routing or clock resources
+from extending into the injection region. Section~\ref{sec:fi-scope} discusses
+the resulting limitations of spatial separation.
+
+\subsection{Clock Gate}
+\label{sec:impl-clock-gate}
+
+The clock gate is based on the SK-RAFT reference design. A one-bit
+boundary-scan register on the first user chain, USER1, controls the
+system clock. Writing one enables the clock and writing zero stops it.
+
+Two flip-flops synchronize the register value to the ungated system clock.
+The synchronized value drives the enable input of a BUFGCE clock buffer,
+which holds its output low when disabled. The gated clock supplies the
+processor, accelerator, and peripherals.
+
+The host reads the synchronized enable through the same boundary-scan
+chain. The JTAG clock and system clock are declared asynchronous in the timing
+constraints. The readback signal crosses into the JTAG clock domain without a
+synchronizer. This is acceptable because the signal changes only after the
+host writes the register, and the host polls it until the value is stable. The
+constraints therefore include a waiver for this specific crossing.
+
+\subsection{BRAM Hold Pass}
+\label{sec:impl-hold-pass}
+
+An SK-RAFT access to BRAM contents can disturb a word that the design
+has already read but has not yet used. The FI build therefore adds
+falling-edge hold registers to the used BRAM outputs. Each register copies
+the word half a clock cycle after it is read, and the design uses this copy.
+A later access to the BRAM therefore cannot change the word that the design
+uses.
+
+The registers are added by the \emph{hold pass}, a script adapted from SK-RAFT
+that modifies the netlist before implementation. The pass covered all 365
+output ports in use across 241 BRAM cells. At 94 of these ports, the design
+used the optional output register inside the BRAM. These internal registers
+were first replaced with equivalent flip-flops in the FPGA fabric, so that the
+hold registers could be placed before them. This change preserves the data and
+the read latency.
+
+In total, the FI build contains 6{,}013 hold registers, 262 registers for
+their enable signals, and 1{,}443 flip-flops that replace internal output
+registers. These 7{,}718 flip-flops account for almost all of the 7{,}727
+flip-flops added since the preceding build (Table~\ref{tab:soc-utilization}).
+They are excluded from the flip-flop population (Section~\ref{sec:fi-model}).
+
+\section{Fault-Injection Harness}
+\label{sec:impl-harness}
+
+\paragraph{Firmware.} The bare-metal firmware executes commands that the host
+sends over the UART. Each command and each response carries a CRC so that
+transmission errors are detected. The firmware loads keys and input vectors, runs individual operations
+and self-checking bursts, and reports the operation counters and the cause of
+the last boot. It starts the accelerator through its control registers and
+polls for completion instead of using interrupts.
+
+\paragraph{Host.} The host program selects the target bits from the
+populations derived from the logic-location and essential-bits files. Each
+resource class has its own random sequence, derived from the campaign seed, so
+the selection can be reproduced. The host coordinates the experiment through
+SK-RAFT and the firmware. It schedules each injection before a burst or at a
+random point within a burst (Section~\ref{sec:fi-timing}), records the observed
+outcome (Table~\ref{tab:outcome-classes}), and applies the corresponding
+recovery procedure (Section~\ref{sec:fi-recovery}). Each campaign is defined by
+a configuration file and can be resumed after an interruption.

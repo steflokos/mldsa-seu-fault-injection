@@ -6,11 +6,11 @@ out/cross_checks.json and out/cross_checks.md.
 
   1. where the essential-bit failures sit: the first failing operation (signing or verification hardware), the column
      type of the frame (from the frames per column of the sampled addresses) and the clock-region row;
-  2. when the during stops landed: the stop instant over the golden burst (host clock, d_ms);
+  2. host stop requests and estimated activity shares across assumed delays (Section 3.3.5);
   3. the duty-cycle sensitivity: the bursts keep the accelerator busy a share beta of the time, so the during VF is a
      mix of busy and gap instants; f_busy = (f_during - (1 - beta) f_idle) / beta and its effect on the d = 1 rate;
   4. which checks of Verify_internal can reject the tampered signature of each vector (N operation);
-  5. whether the two campaigns ran the same bits in related orders (the drift argument of Appendix A.3);
+  5. whether the two campaigns ran the same bits in related orders;
   6. reconciliations: the instrumentation flip-flops inside the region, the McNemar p of the block-RAM FIFOs.
 
 Run:  cd analysis_scripts;  ..\\software\\host\\.venv\\Scripts\\python.exe -I cross_checks.py
@@ -22,6 +22,7 @@ import json
 import math
 import statistics as st
 import sys
+from bisect import bisect_right
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -200,26 +201,60 @@ say("Flip-flops by kernel (sample share / failure share): " + "; ".join(
     for t in ffk))
 
 # ---------------------------------------------------------------------------------------------------------------------
-# 2. the realized stop instants of the during campaign
+# 2. Host timestamps and estimated activity at the stop
 # ---------------------------------------------------------------------------------------------------------------------
-say("\n## 2. When the during stops landed\n")
+say("\n## 2. Host timestamps and estimated activity at the stop\n")
 
 
-def gold_cycles(inp: str) -> tuple[int, int]:
-    """(busy cycles, burst cycles) of a fault's four vectors on the golden timeline."""
+def golden_timeline(inp: str) -> list[tuple[str, int]]:
+    """Approximate each operation's firmware work by one interval before it."""
     k, ms = inp[1:].split(":")
-    busy = 0
+    intervals = []
     for m in ms.split("."):
         e = G[f"{k}:{m}"]
-        busy += e["sign_cycles"] + e["verify_cycles"] + e["neg_cycles"]
-    return busy, busy + 12 * OVH
+        for op in ("sign", "verify", "neg"):
+            intervals.extend([("firmware", OVH), (op, e[op + "_cycles"])])
+    return intervals
 
 
-dur = [r for r in V["during"] if r.get("d_ms") and r.get("inputs")]
-frac = []
-for r in dur:
-    busy, tot = gold_cycles(r["inputs"])
-    frac.append(float(r["d_ms"]) * CLK / tot)
+def reconstruct_timing(rows: list[dict]) -> tuple[list[float], dict]:
+    """Compare pooled time with one estimated stop per burst for each delay scenario."""
+    # Rig.during_at describes the earlier latency estimate. d_ms already includes
+    # the scheduler's lead adjustment. Add only the assumed communication delay.
+    counts = {us: Counter() for us in range(600, 1501, 50)}
+    cycles = Counter()
+    fractions = []
+    for r in rows:
+        elapsed = 0
+        ends, labels = [], []
+        for activity, duration in golden_timeline(r["inputs"]):
+            cycles[activity] += duration
+            elapsed += duration
+            ends.append(elapsed)
+            labels.append(activity)
+        # Half-open intervals. Keep estimates outside the burst in the denominator.
+        labels.append("outside")
+        request = round(float(r["d_ms"]) * CLK)
+        fractions.append(request / elapsed)
+        for us, freq in counts.items():
+            stop = request + round(us * CLK / 1000)
+            freq[labels[bisect_right(ends, stop)]] += 1
+
+    total = sum(cycles.values())
+    activities = ("sign", "firmware", "verify", "neg", "outside")
+    return fractions, {
+        "n": len(rows), "cycles_per_ms": CLK, "firmware_cycles_before_each_op": OVH,
+        "reference_delay_us": 1000,
+        "time_share": {a: cycles[a] / total for a in activities},
+        "estimated_counts_by_delay_us": {str(us): {a: freq[a] for a in activities} for us, freq in counts.items()},
+    }
+
+
+dur = V["during"]
+if not dur or any(not r.get("d_ms") or not r.get("inputs") for r in dur):
+    raise ValueError("Timing reconstruction requires a timestamp and inputs for every valid during trial")
+frac, timing = reconstruct_timing(dur)
+out["burst_timing"] = timing
 edges = [i / 10 for i in range(11)]
 hist = [sum(edges[i] <= x < edges[i + 1] for x in frac) for i in range(10)]
 hist[-1] += sum(x >= 1.0 for x in frac)
@@ -227,9 +262,8 @@ q = st.quantiles(frac, n=4)
 out["stop_instants"] = {"n": len(frac), "deciles_of_burst": hist, "min": min(frac), "max": max(frac),
                         "quartiles": q, "share_first_half": sum(x < 0.5 for x in frac) / len(frac),
                         "share_first_quarter": sum(x < 0.25 for x in frac) / len(frac),
-                        "note": "host clock d_ms over the golden burst (busy cycles + 12 x 10,580 overhead); the stop "
-                                "reaches the board 0.6-1.5 ms later than d_ms"}
-say(f"{len(frac):,} during faults; stop instant (host d_ms) as a fraction of the golden burst: min {min(frac):.3f}, "
+                        "note": "Host d_ms divided by the estimated burst duration, before adding any assumed delay."}
+say(f"{len(frac):,} during trials. Host request time as a fraction of the golden burst: min {min(frac):.3f}, "
     f"quartiles {q[0]:.3f} / {q[1]:.3f} / {q[2]:.3f}, max {max(frac):.3f}; "
     f"{pct(out['stop_instants']['share_first_quarter'])} % in the first quarter, "
     f"{pct(out['stop_instants']['share_first_half'])} % in the first half.\n")
@@ -237,12 +271,23 @@ say("| decile of the burst | " + " | ".join(f"{i}0-{i + 1}0 %" for i in range(10
 say("|---|" + "---:|" * 10)
 say("| faults | " + " | ".join(f"{h:,}" for h in hist) + " |")
 
+scenarios = timing["estimated_counts_by_delay_us"]
+reference = scenarios[str(timing["reference_delay_us"])]
+say(f"\nEstimated stops use host timestamps, golden cycles and {OVH:,} firmware cycles before each operation. "
+    "Each scenario adds a fixed delay of 0.60 to 1.50 ms in 0.05 ms steps. The board did not record stop cycles. "
+    "Time shares pool all cycles. Stop shares count each trial once, including estimates beyond the burst.\n")
+say("| Activity | Time (%) | Stops at 1 ms | Share (%) | Share across delays (%) |")
+say("|---|---:|---:|---:|---:|")
+for activity, share in timing["time_share"].items():
+    shares = [c[activity] / len(dur) for c in scenarios.values()]
+    say(f"| {activity} | {pct(share, 2)} | {reference[activity]:,} | {pct(reference[activity]/len(dur), 2)} "
+        f"| {pct(min(shares), 2)} to {pct(max(shares), 2)} |")
+
 # ---------------------------------------------------------------------------------------------------------------------
 # 3. busy-only sensitivity of the during VF
 # ---------------------------------------------------------------------------------------------------------------------
 say("\n## 3. Duty cycle: the busy share of the bursts and a busy-only VF\n")
-bt_all = [gold_cycles(r["inputs"]) for r in V["during"] if r.get("inputs")]
-beta = sum(b for b, _ in bt_all) / sum(t for _, t in bt_all)
+beta = 1 - timing["time_share"]["firmware"]
 A = json.loads((HERE / "out" / "vulnerability_factors.json").read_text(encoding="utf-8"))
 sens = {}
 for c in ("ess", "ff", "lutram", "bram"):
@@ -450,7 +495,7 @@ out["instrumentation"] = {"rows": len(instr), "accelerator": dict(in_acc), "outs
                           "accelerator_n": sum(in_acc.values()), "outside_n": sum(out_acc.values())}
 say(f"Instrumentation flip-flops: {len(instr):,} in the list; {sum(in_acc.values()):,} in the accelerator "
     f"{dict(in_acc)}, {sum(out_acc.values()):,} outside it (mailboxes) {dict(out_acc)}.")
-# Table 5.9 splits the block RAM into the twiddle-factor tables (forward + inverse) and the FIFOs and working arrays
+# The paired comparison table splits the block RAM into the twiddle-factor tables (forward + inverse) and the FIFOs and working arrays
 pg = A["paired_bram_group"]
 tb = {x: sum(pg[g]["strict"][x] for g in ("forward", "inverse")) for x in ("b", "c")}
 fa = {x: sum(pg[g]["strict"][x] for g in ("fifo", "array")) for x in ("b", "c")}
@@ -459,14 +504,12 @@ h2 = holm([p_t, p_fa])
 pk = A["paired_ff_kernel"]
 kp = {g: pk[g]["strict"]["p_midp"] for g in ("sign", "verify", "other")}
 hk = dict(zip(kp, holm(list(kp.values()))))
-out["table_5_9"] = {"tables": [tb["b"], tb["c"], p_t], "fifo_arrays": [fa["b"], fa["c"], p_fa],
-                    "holm_tables_fifo_arrays": h2, "kernels_midp": kp, "kernels_holm": hk,
-                    "fifo_arrays_times_3": 3 * p_fa}
-say(f"Table 5.9, block RAM split: tables b {tb['b']} c {tb['c']} mid-p {p_t:.2f}; FIFOs and arrays b {fa['b']} "
+out["paired_bram_split"] = {"tables": [tb["b"], tb["c"], p_t], "fifo_arrays": [fa["b"], fa["c"], p_fa],
+                    "holm_tables_fifo_arrays": h2, "kernels_midp": kp, "kernels_holm": hk}
+say(f"Paired comparison table, block RAM split: tables b {tb['b']} c {tb['c']} mid-p {p_t:.2f}; FIFOs and arrays b {fa['b']} "
     f"c {fa['c']} mid-p {p_fa:.2e}; Holm over the two: {h2[0]:.2f} and {h2[1]:.2e}. Kernels, mid-p "
     + ", ".join(f"{g} {v:.2e}" for g, v in kp.items()) + "; Holm over three: "
-    + ", ".join(f"{g} {v:.2e}" for g, v in hk.items())
-    + f". The printed 2e-14 of the FIFOs equals 3 x mid-p ({3 * p_fa:.2e}), the kernels' factor.")
+    + ", ".join(f"{g} {v:.2e}" for g, v in hk.items()) + ".")
 
 # ---------------------------------------------------------------------------------------------------------------------
 # 7. performance of the revised accelerator and the cost of rehashing M' in every iteration of the signing loop

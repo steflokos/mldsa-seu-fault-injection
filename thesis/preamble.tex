@@ -31,6 +31,8 @@
 
 % Captions: small, bold label, 6 pt from the float; table captions on top.
 \usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+% Keeps a heading together with the lines that follow it (\Needspace)
+\usepackage{needspace}
 \captionsetup[table]{position=top}
 
 % Two-column list of abbreviations
@@ -50,7 +52,7 @@
 % ------------------------------------------------------------------
 % Algorithms / pseudocode (e.g. signing, verification, fault models)
 % ------------------------------------------------------------------
-\usepackage{algorithm}
+\usepackage[chapter]{algorithm}
 \usepackage{algpseudocode}
 
 % ------------------------------------------------------------------
@@ -76,6 +78,7 @@
 % Let the line breaker stretch inter-word space rather than overfill a line with
 % an unbreakable \texttt name or reference.
 \setlength{\emergencystretch}{3em}
+\hyphenation{LUTRAM UltraScale}
 
 % ------------------------------------------------------------------
 % Hyperlinks (load last, per usual biblatex/hyperref ordering advice)

@@ -1,4 +1,4 @@
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[fig]
@@ -6,7 +6,7 @@
   \draw[thick] (-0.3,-1.6) rectangle (15.8,9.3);
   \node[anchor=north west, font=\small\bfseries] at (-0.3,9.3) {XCKU040};
   \draw[dashed, fill=gray!4] (0.2,0.2) rectangle (9.3,8.8);
-  \node[anchor=north west] at (0.2,8.8) {SoC region (clock region X0Y4)};
+  \node[anchor=north west] at (0.2,8.8) {Processor region (X0Y4)};
 
   % processor side
   \node[soc, minimum width=23mm, minimum height=9mm] (cpu) at (1.65,7.2)
@@ -18,50 +18,64 @@
   \draw[<->] (cpu) -- node[right] {LMB} (lmb);
   \node[soc, minimum width=5mm, minimum height=49mm] (ic) at (3.65,5.45) {};
   \node[rotate=90] at (ic) {AXI SmartConnect};
-  \draw[->] (cpu.east) -- (cpu.east -| ic.west);
-  \draw[->] (intc.east -| ic.west) -- (intc.east);
+  \draw[<->] (cpu.east) -- (cpu.east -| ic.west);
+  \draw[<->] (intc.east -| ic.west) -- (intc.east);
 
   % peripherals
   \node[soc, minimum width=22mm, minimum height=9mm] (uart) at (5.4,7.2) {UART
   16550};
   \node[soc, minimum width=22mm, minimum height=9mm] (wdt) at (5.4,5.8)
   {Watchdog\\(system reset)};
-  \draw[->] (uart.west -| ic.east) -- (uart.west);
-  \draw[->] (wdt.west -| ic.east) -- (wdt.west);
+  \draw[<->] (uart.west -| ic.east) -- (uart.west);
+  \draw[<->] (wdt.west -| ic.east) -- (wdt.west);
 
   % mailboxes
-  \node[font=\footnotesize] at (7.75,8.25) {Mailboxes (4\,KiB)};
+  \node[font=\scriptsize] at (7.35,8.25) {Mailboxes (4\,KiB each)};
   \foreach \n [count=\i] in {sk, pk, m, ctx, rnd, sig, out} {
     \node[soc, minimum width=17mm, minimum height=5.5mm, inner sep=0pt] (mb\i)
     at (7.95,8.2-0.55*\i) {\texttt{\n}};
     \draw (6.75,8.2-0.55*\i) -- (mb\i.west);
-    \draw[->] (mb\i.east) -- (10.2,8.2-0.55*\i);
+    \ifnum\i<6
+      \draw[->] (mb\i.east) -- (10.2,8.2-0.55*\i);
+    \else
+      \ifnum\i=6
+        \draw[<->] (mb\i.east) -- (10.2,8.2-0.55*\i);
+      \else
+        \draw[<-] (mb\i.east) -- (10.2,8.2-0.55*\i);
+      \fi
+    \fi
   }
   \draw (6.75,7.65) -- (6.75,4.35);
-  \draw[->] (ic.east |- 0,4.9) -- node[below, align=center, font=\scriptsize]
-  {CPU ports} (6.75,4.9);
+  \draw[<->] (ic.east |- 0,4.9) -- node[below, align=center, font=\scriptsize]
+  {Processor ports} (6.75,4.9);
 
   % accelerator
   \node[acc, minimum width=48mm, minimum height=49mm] (acc) at (12.6,5.45) {};
   \node[align=center] at (12.6,5.45) {\small\bfseries ML-DSA-44
   accelerator\\[2pt]\texttt{k\_sign}, \texttt{k\_verify}\\[6pt]injection
   region\\(19 clock regions)};
-  \draw[->] (ic.east |- 0,3.4) -- node[pos=0.6, above] {AXI-Lite control}
+  \draw[<->] (ic.east |- 0,3.4) -- node[pos=0.6, above] {AXI-Lite control}
   (acc.west |- 0,3.4);
 
   % clocking and clock gate
   \node[blk, minimum width=23mm, minimum height=9mm] (mmcm) at (1.65,-0.7)
-  {Clocking wizard};
+  {Clocking Wizard};
   \draw[<-] (mmcm.west) -- ++(-1.6,0) node[above, pos=0.75, font=\scriptsize]
   {200\,MHz};
   \node[blk, minimum width=16mm, minimum height=9mm] (bufg) at (5.4,-0.7)
   {BUFGCE};
-  \draw[->] (mmcm) -- node[above, font=\scriptsize] {100\,MHz} (bufg);
+  \draw[->] (mmcm) -- coordinate[midway] (ungated)
+    node[below, font=\scriptsize] {100\,MHz} (bufg);
   \draw[->] (bufg.east) -- ++(1.1,0) node[right, align=left, font=\scriptsize]
-  {gated clock to\\every clock pin};
-  \node[soc, minimum width=23mm, minimum height=9mm] (gate) at (5.4,1.3) {Gate
-  register\\+ synchronizer};
-  \draw[->] (gate) -- node[left, pos=0.85, font=\scriptsize] {enable} (bufg);
+  {gated system\\clock};
+  \node[soc, minimum width=23mm, minimum height=9mm] (sync) at (5.4,1.3)
+  {Synchronizer};
+  \node[soc, minimum width=18mm, minimum height=9mm] (gate) at (8,1.3)
+  {Gate\\register};
+  \fill (ungated) circle (1.3pt);
+  \draw[->] (ungated) |- (sync.west);
+  \draw[->] (gate.west) -- (sync.east);
+  \draw[->] (sync) -- node[right, pos=0.75, font=\scriptsize] {enable} (bufg);
   \node[blk, minimum width=20mm, minimum height=9mm] (bscan) at (11.2,-0.7)
   {BSCANE2\\(USER1)};
   \draw[->] (bscan.north) |- (gate.east);
@@ -81,10 +95,12 @@
 \end{tikzpicture}%
 }
 \caption[Fault-injection platform]{Fault-injection platform. The processor
-system occupies the exclusive SoC region, and the accelerator fills the remaining
-clock regions, which form the injection region. Each of the seven AXI master
-ports of the accelerator has its own dual-port mailbox. The host injects faults through the configuration port
-and stops the fabric clock through the boundary-scan register of the clock
-gate.}
+subsystem occupies clock region X0Y4. The remaining 19 clock regions form
+the injection region. The processor accesses its local memory through the
+local memory bus (LMB) and exchanges data with the accelerator through
+seven dual-port BRAM mailboxes. The host communicates with the processor
+through the UART and uses JTAG to control the system clock and inject faults.
+The BUFGCE clock buffer stops the system clock when its enable input is
+deasserted.}
 \label{fig:soc}
 \end{figure}

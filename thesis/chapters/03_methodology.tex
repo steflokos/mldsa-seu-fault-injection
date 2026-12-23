@@ -1,0 +1,1257 @@
+\chapter{Methodology}
+\label{chap:methodology}
+
+Two campaigns measured how often the ML-DSA-44 accelerator failed when
+a single-bit upset was injected before or during a burst of operations.
+This chapter describes the experimental platform, the
+injection method, and the statistical analysis. It also explains how the
+measured failure fractions and published radiation data were combined to
+estimate failure rates in different environments.
+Chapter~\ref{chap:implementation} describes the hardware and software implementation.
+
+\section{Overview of the Experiment}
+\label{sec:experiment-overview}
+
+Each experimental trial targets one bit and uses four input vectors. For each
+vector, the accelerator signs a message, verifies the expected signature, and
+verifies a modified signature that should be rejected. These twelve operations
+form a \emph{burst}. The firmware checks the results against expected values
+obtained using an independent software implementation of ML-DSA
+(Section~\ref{sec:fi-observation}).
+
+The burst used for the primary observation of an upset is called the
+\emph{main burst}. The two campaigns differ in when the upset is introduced.
+In one, the accelerator is idle and the injection precedes the main burst.
+In the other, the host schedules the injection at a random point within
+the estimated duration of the main burst
+(Section~\ref{sec:fi-timing}). The labels \emph{Idle} and \emph{During}
+denote these two timings, respectively. A target bit with a valid trial in both
+campaigns receives the same inputs at both timings. These matched trials form
+a pair for the comparison of the two campaigns (Section~\ref{sec:fi-paired}).
+
+Each valid trial receives one outcome. An incorrect result, a timeout, a
+missing response, or an error observed only in a subsequent check counts as a
+failure (Section~\ref{sec:fi-outcomes}).
+
+\subsection{Device and Tools}
+\label{sec:experiment-tools}
+
+The target device is an AMD Kintex UltraScale XCKU040 on a Trenz Electronic
+TE0841-40-1C module~\cite{trenz2017te0841board}. Table~\ref{tab:device} lists
+the available resources. Berg et al.\ performed heavy-ion tests on the same
+FPGA model in a different package and speed grade~\cite{berg2019kintex}.
+
+\begin{table}[!htb]
+\centering
+\caption[Target device and available resources]{Target device and available
+resources. Resource counts from the Vivado utilization and clock reports.
+Technology and configuration array size from the AMD
+documentation~\cite{ug116,ug570,ug573,ug574,ug579}.}
+\label{tab:device}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\toprule
+Item & Value \\
+\midrule
+Part & \texttt{xcku040-sfva784-1-c} \\
+Board & Trenz Electronic TE0841-40-1C module \\
+Technology & 20\,nm \\
+Configurable logic blocks & 30{,}300 \\
+Lookup tables & 242{,}400, of which 112{,}800 can be used as LUTRAM \\
+Flip-flops & 484{,}800 \\
+BRAM & 600 tiles of 36\,Kb, totaling 22{,}118{,}400 bits \\
+DSP blocks & 1{,}920 \\
+Clock regions & 20 \\
+Configuration array size & 128{,}038{,}080 bits in 32{,}530 frames \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:tools} lists the tools used to build the platform and conduct
+the experiments.
+
+\begin{table}[!htb]
+\centering
+\caption[Tools used in the experiment]{Tools used in the experiment.}
+\label{tab:tools}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+Tool & Version & Use \\
+\midrule
+Vitis HLS~\cite{ug1399} & 2025.2 & High-level synthesis and export of both
+accelerator versions \\
+Vivado & 2025.2 & Synthesis, implementation, and bitstream generation \\
+Vitis with the MicroBlaze~V GNU toolchain & 2025.2 & Firmware development and
+compilation \\
+SK-RAFT~\cite{solidkosmos2026skraft} & 1.0.11 & Fault injection through JTAG \\
+Python & 3.14.3 & Host software execution \\
+\texttt{pyserial} & 3.5 & Serial communication with the board \\
+\texttt{dilithium-py}~\cite{pope2024dilithiumpy} & 1.5.1 & Reference signing
+and verification \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Accelerator Versions}
+\label{sec:experiment-designs}
+
+This work considers two versions of the ML-DSA-44 accelerator.
+
+The \emph{original accelerator} is the open-source HLS implementation from
+the BSC-LOCA repository~\cite{bscloca2025hls}. Its signing kernel accepts a
+precomputed message representative $\mu$ and supports deterministic signing
+only. Its verification kernel computes $\mu$ from the message bytes supplied
+by the caller. The accelerator has five Advanced eXtensible Interface (AXI)
+master ports.
+
+The \emph{revised accelerator} accepts the raw message and context string and
+computes the formatted message and its representative $\mu$ on chip for both
+signing and verification. The signing kernel also accepts the 32-byte value
+$\mathrm{rnd}$, allowing both deterministic and hedged signing. The experimental
+platform supplies this value as part of each input vector. The revised
+accelerator has seven AXI master ports. Section~\ref{sec:fips-conformance}
+describes these changes in detail.
+
+Both versions were synthesized for the same target device with identical
+synthesis settings to compare their resource utilization
+(Section~\ref{sec:resource-comparison}). Only the revised accelerator was
+integrated into the experimental platform and evaluated in the fault-injection
+campaigns.
+
+\subsection{Resource Classes}
+\label{sec:experiment-classes}
+
+The fault model is a single-bit upset, emulated by inverting one stored bit.
+The experiment targets four disjoint resource classes in the injection region.
+\begin{enumerate}
+  \item Essential configuration bits.
+  \item Flip-flops.
+  \item LUTRAM contents, stored in LUTs used as distributed RAM or shift
+  registers.
+  \item BRAM contents.
+\end{enumerate}
+
+Following the classification in Section~\ref{sec:reliability-memory}, the first
+class belongs to CRAM, while the remaining three belong to ARAM.
+Section~\ref{sec:fi-model} describes how the target bits are identified and how
+overlaps between the classes are removed (Figure~\ref{fig:classes}).
+Section~\ref{sec:fi-scope} describes the injection region and its limitations.
+
+Results are reported separately for each class and timing. The flip-flop
+results are further grouped by the signing kernel, the verification kernel, and
+the remaining accelerator logic, using the design hierarchy recorded in the
+logic-location file. The BRAM results distinguish twiddle tables from
+FIFOs and working arrays (Section~\ref{sec:fi-results-modules}).
+
+\section{Target Hardware Platform}
+\label{sec:target-platform}
+
+\subsection{System Architecture}
+\label{sec:platform-architecture}
+
+The accelerator is integrated into an SoC built around
+MicroBlaze~V, AMD's RISC-V soft processor~\cite{ug1629}
+(Figure~\ref{fig:soc}). The processor runs bare-metal firmware from a
+64\,KiB local memory. It supplies the accelerator inputs, starts each
+operation, and checks its result.
+
+The accelerator has no direct access to the processor's local memory.
+Each of its seven AXI master ports connects to a dedicated 4\,KiB dual-port
+BRAM, referred to as a \emph{mailbox}. Each mailbox has two AXI BRAM
+controllers. One connects directly to the accelerator and the other to the
+processor through an AXI interconnect (AMD SmartConnect). Both access the
+mailbox at the same base address.
+
+The processor writes the keys, message, context string, and signing randomness
+to the corresponding mailboxes. For verification, it also supplies the
+signature. It starts the accelerator through its AXI-Lite control registers
+and polls the status register for completion. It then reads the signature and
+return code for signing or the decision for verification.
+
+The interconnect also links the processor to an interrupt controller,
+a universal asynchronous receiver-transmitter (UART), and an AXI Timebase
+watchdog timer (WDT)~\cite{pg128}. The AXI UART 16550
+provides serial communication with the host computer at 1.25\,Mbaud using
+eight data bits, no parity, and one stop bit (8N1).
+
+\input{figures/fig_soc}
+
+The watchdog interval is $2^{21}$ cycles, about 21\,ms at 100\,MHz. While
+polling the accelerator, the firmware services the watchdog and checks the
+operation timeout. If a stalled bus access prevents further service, the
+watchdog requests a system reset within two intervals, at most 42\,ms of
+running clock time (Section~\ref{sec:impl-platform-reliability}).
+
+Before each injection, the host requests a system reset by instructing the
+firmware to stop servicing the watchdog. The reset reinitializes the
+processor, interconnect, peripherals, and accelerator control logic.
+Configuration memory, BRAM contents, and registers without a reset retain
+their values. A check burst confirms correct operation on the selected inputs
+before the injection (Section~\ref{sec:fi-recovery}).
+
+The processor is configured without its debug and fault-tolerance options.
+ECC protection is disabled in the local memory and the mailboxes.
+
+\subsection{Clocking}
+\label{sec:platform-clocking}
+
+The Clocking Wizard uses a mixed-mode clock manager (MMCM) to derive
+a 100\,MHz clock from the board's 200\,MHz differential oscillator.
+The processor, accelerator, memories, interconnect,
+and peripherals share a gated 100\,MHz system clock. Stopping this clock
+also stops the watchdog and the processor's cycle counter.
+
+The host controls the clock through a boundary-scan (BSCAN) register and
+a general clock buffer with clock enable (BUFGCE)~\cite{ug572}. The boundary-scan
+interface operates on the JTAG clock, while the synchronizer controlling the
+buffer operates on the ungated 100\,MHz clock. This allows the host to
+restart the system clock after an injection (Section~\ref{sec:fi-clock-gate}).
+
+The build used for fault injection, referred to as the \emph{FI build},
+adds falling-edge hold registers to the used BRAM outputs. These
+registers preserve the last word read by the design while SK-RAFT accesses
+the BRAM (Section~\ref{sec:impl-hold-pass}).
+
+\Needspace{4\baselineskip}
+At 100\,MHz, paths between rising-edge and falling-edge registers have a
+nominal timing requirement of half a clock period, or 5\,ns. The accelerator
+was therefore synthesized with a 200\,MHz clock target, corresponding to the
+same 5\,ns period. Section~\ref{sec:soc-utilization} reports the timing
+results of the implemented system.
+
+\section{Fault-Injection Method}
+\label{sec:fi-infrastructure}
+
+\subsection{Fault Model and Injection Targets}
+\label{sec:fi-model}
+
+The experiment emulates a single-bit upset in either an essential configuration
+bit or ARAM.
+Multiple-cell upsets and transient pulses in
+combinational logic are outside the scope of the experiment
+(Sections~\ref{sec:reliability-fault-taxonomy} and~\ref{sec:upset-multiplicity}).
+
+The four target populations introduced in Section~\ref{sec:experiment-classes}
+are derived from two files generated by Vivado for the FI build. The
+essential-bits file (\texttt{.ebd}) identifies configuration bits associated
+with the implemented circuit~\cite{pg187}. The logic-location file
+(\texttt{.ll}) identifies application-state positions and their associated
+resources~\cite{xapp1230}. Where available, the recorded net names allow
+registers to be associated with modules in the design hierarchy.
+
+The population of essential configuration bits is based on Vivado's classification
+(Section~\ref{sec:essential-bits}). Configuration bits classified as
+non-essential are outside the experimental population. The ARAM populations
+comprise flip-flops, LUTRAM contents, and BRAM contents.
+
+The four populations are disjoint so that each bit contributes to at most
+one class in the failure-rate calculation (Equation~\eqref{eq:app-rate}).
+Figure~\ref{fig:classes} shows how the populations are derived within the
+injection region defined in Section~\ref{sec:fi-scope}.
+
+In the FI build, some positions appear in both the essential-bits file and
+the logic-location file. These include flip-flop, latch, and LUTRAM
+positions. The corresponding positions are removed
+from the population of essential configuration bits. BRAM contents occupy separate configuration
+frames~\cite{ug570}.
+
+This population also excludes 23{,}679 essential positions in the three
+middle words of the configuration frames, representing approximately
+0.05\% of the essential bits in the injection region. These positions are
+associated with the clock rows, which contain clock routing and distribution
+resources~\cite{ug572}. An upset that disrupts the shared system clock could
+affect the entire SoC, including the processor and peripherals used to
+monitor the accelerator. Even if every one of these bits caused a failure,
+the sea-level estimate in Section~\ref{sec:fi-results-rates} would increase by
+less than 1\,FIT.
+
+The flip-flop population excludes BRAM output latches and registers
+introduced by the fault-injection instrumentation. The FI build changes how
+BRAM outputs are held during experimental access
+(Section~\ref{sec:impl-hold-pass}). Including these elements would
+introduce state that differs from the original implementation. After these
+exclusions, the flip-flop population contains 163{,}153 bits.
+
+\input{figures/fig_classes}
+
+The configuration bits associated with the instrumentation and its routing
+cannot be separated reliably from the remaining essential configuration
+bits. The measurements therefore characterize the FI build.
+Section~\ref{sec:fault-space} reports the resulting target populations, and
+Section~\ref{sec:fi-limitations} discusses the limitations of this experimental
+scope.
+
+The experiments use SK-RAFT to emulate upsets through the JTAG
+interface~\cite{solidkosmosskraftproduct,solidkosmos2026skraft}. The tool
+accesses the stored bits through the configuration interface of the device.
+Section~\ref{sec:fi-readback} describes how the injected changes were checked.
+
+An upset in a configuration bit persists until the bit is restored or the
+device is reconfigured. The duration of an ARAM upset depends on how the
+stored value is used and updated. An error that has already propagated can
+remain observable after the original value has been overwritten.
+
+\subsection{Scope Isolation}
+\label{sec:fi-scope}
+
+The experiment evaluates the accelerator while the surrounding processor
+subsystem supplies its inputs and checks its outputs. An upset in this
+subsystem could affect the observed result independently of the
+accelerator. The experimental platform uses spatial separation to limit this
+possibility.
+
+The FI build occupies 74\% of the available LUTs (Table~\ref{tab:soc-utilization}),
+and approximately 98\% of its flip-flops lie outside the processor region.
+Given the size of the accelerator, the floorplan confines the smaller processor
+subsystem to a single clock region. An exclusive placement constraint reserves
+clock region X0Y4 for this subsystem. The remaining 19 clock regions form
+the injection region (Figure~\ref{fig:floorplan}).
+
+\input{figures/fig_floorplan}
+
+The processor region contains the MicroBlaze~V processor, local memory,
+interconnect, peripherals, reset logic, clock-gate control logic, and the seven
+mailboxes. The placement constraints and the procedure used to check the
+placement of these resources are described in Section~\ref{sec:impl-isolation}.
+
+Before each campaign, the host also checks the design hierarchy of the
+flip-flops and BRAMs identified in the injection region. Neither campaign
+identified any of these resources as belonging to the processor subsystem.
+For LUTRAM contents and configuration bits, the spatial
+boundary determines the experimental scope.
+
+The seven mailboxes are excluded from the target populations because they
+belong to the surrounding platform. An upset in an input mailbox could change
+the data supplied to the accelerator even if the accelerator operated
+correctly on the received data. Similarly, an upset in an output mailbox
+could alter a correct result before the processor reads it. The internal
+memories and interface buffers of the accelerator remain within the
+experimental scope.
+
+The placement constraint separates the logic resources of the two regions,
+but routing resources can cross their boundary~\cite{ug912}. The injection
+region therefore contains some routing associated with the processor
+subsystem and its connections to the accelerator. It also contains shared
+clocking resources, input and output buffers, and the boundary-scan primitive.
+
+An upset affecting these resources could contribute to an observed failure.
+Their contribution cannot be determined separately, because the essential-bits
+file marks which configuration bits are essential but does not state which part
+of the design uses them. The measured VFs therefore characterize the
+accelerator within the implemented platform and the experimental scope
+described here.
+
+\subsection{Clock Gating During Injection}
+\label{sec:fi-clock-gate}
+
+Access to the FPGA configuration and application state is asynchronous to the
+system clock. The experiment suspends execution during each injection to
+prevent the circuit from advancing while its state is
+accessed~\cite[Sec.~5.2]{solidkosmos2026skraft}. UltraScale devices also
+require the clocks associated with the captured state to be stopped during
+flip-flop readback capture~\cite{xapp1230}.
+
+The host controls the gated system clock described in
+Section~\ref{sec:platform-clocking}. The clock is initially disabled after
+configuration and is enabled by the host. The host checks the requested gate
+state by reading back the synchronized clock-enable signal. This check does
+not measure the exact clock cycle at which execution stops.
+
+The processor, accelerator, UART, and watchdog share the gated system clock.
+Consequently, the time for which the clock is stopped does not contribute to
+the watchdog interval or the operation timeouts measured by the processor.
+
+The firmware completes the transmission of the burst acknowledgment before
+starting the workload and sends the results after the burst. No serial data
+are transmitted by the firmware during the workload, so stopping the clock
+during this time does not interrupt a transmission.
+
+The effect of stopping and restarting the clock is evaluated separately in
+control experiments without injected upsets (Section~\ref{sec:fi-control}).
+
+\subsection{Workload and Observation}
+\label{sec:fi-observation}
+
+The firmware checks the results of the accelerator against expected values
+obtained using \texttt{dilithium-py}, an independent software implementation
+of ML-DSA~\cite{pope2024dilithiumpy}. The reference implementation reproduces
+the expected signature of a test case from the NIST Automated Cryptographic
+Validation Protocol (ACVP)~\cite{nist2024acvpserver}, as described in
+Section~\ref{sec:verification-cross}.
+
+The workload uses a fixed pool of 64 key pairs with 64 messages per key,
+giving 4{,}096 input vectors. The first vector comes from the NIST ACVP test
+case. The remaining vectors are generated using seeded randomness so that
+the pool can be reproduced. Message lengths range from 1 to 1{,}024 bytes and
+context lengths from 0 to 255 bytes.
+
+The pool covers both signing variants of FIPS~204~\cite[Sec.~3.4]{fips204}.
+Approximately one quarter of the vectors use deterministic signing and the
+remainder use hedged signing. For the experiment, the signing
+randomness $\mathrm{rnd}$ is fixed for each vector. This makes the expected
+signature reproducible, so it can be compared byte for byte with the output of
+the accelerator.
+
+Before the campaigns, all 4{,}096 vectors were executed on the board without
+injected faults. This \emph{golden run} confirmed the expected results and
+recorded the cycle count of each operation
+(Section~\ref{sec:verification-hardware}).
+
+\paragraph{Selection of the inputs.}
+Each trial uses one key pair and four distinct vectors associated with that
+key. The selection depends on the campaign seed and the identity of the
+target bit. Consequently, a target tested in both campaigns receives the same
+inputs at both timings. The same selection is also reproduced if a trial has
+to be repeated. Using different keys and messages across trials allows the experiment to
+include variations in the input data.
+
+\paragraph{Operations of a burst.}
+For each of the four vectors, the firmware runs three operations in sequence,
+giving twelve operations per burst (Figure~\ref{fig:timeline}).
+
+\begin{itemize}
+  \item \emph{S --- Signing.} The generated signature must match the expected
+  signature byte for byte, and the return code must have the expected value.
+  \item \emph{V --- Verification of a valid signature.} The accelerator must
+  accept the expected signature.
+  \item \emph{N --- Verification of a modified signature.} The accelerator
+  must reject a copy of the expected signature with one bit changed.
+\end{itemize}
+
+Operation V uses the expected signature independently of the result of S.
+Consequently, an incorrect signing result does not propagate to the subsequent
+verification.
+
+The modified signatures used in N are prepared when the input pool is
+generated. The reference implementation confirms that each modified signature
+is rejected. The changed bit is placed in $\tilde{c}$, $\mathbf{z}$, and
+$\mathbf{h}$ in turn, so that each part of the signature is modified in about
+one third of the vectors. Its position within the part is chosen at random.
+A bit chosen at random from the whole signature would usually fall in
+$\mathbf{z}$, which takes up about 95\% of its length. The modification belongs
+to the test input and is independent of the injected hardware fault.
+
+Operation V can reveal the rejection of a valid signature, and operation N the
+acceptance of an invalid one. An incorrect rejection affects availability,
+whereas an incorrect acceptance would allow an invalid signature to pass as
+authentic. The modified signatures represent a
+selection of invalid inputs and do not provide exhaustive coverage of all
+possible invalid signatures.
+
+The three operations are repeated in the order S, V, N for each vector, so
+that signing and both types of verification are distributed throughout the
+burst.
+
+\paragraph{Number of vectors.}
+A fault may affect the result for one input while leaving the result for
+another input unchanged. Each burst therefore uses four different vectors to
+increase the opportunity to observe such effects while limiting the duration
+of a trial. The VFs reported in this thesis correspond to this four-vector
+workload. Section~\ref{sec:fi-results-classes} reports how many failures first
+appeared after the first vector.
+
+\paragraph{Observation of the results.}
+Before each operation, the firmware fills the output locations with a fixed
+pattern and writes the argument registers of the accelerator. The pattern
+(\texttt{0xA5A5A5A5}) differs from every expected result. If the accelerator
+does not write its output, the pattern remains and the missing write is
+detected, instead of an earlier result being mistaken for the current one.
+
+The firmware checks the result of each operation and records its cycle count.
+At the end of the burst, it also checks the integrity of the key mailboxes
+using checksums recorded when the keys were loaded. The host receives a report
+containing the operation counts, failed operations, timing information, and
+integrity flags.
+
+\paragraph{Sequence of a trial.}
+A trial normally consists of three bursts using the same four input vectors.
+
+\begin{enumerate}
+  \item The \emph{check burst} runs after a system reset and the loading of
+  the inputs. All operations must complete correctly before the trial proceeds.
+  \item The \emph{main burst} provides the primary observation of the effect of
+  the injected fault. The injection timing depends on the campaign
+  (Section~\ref{sec:fi-timing}).
+  \item The \emph{post-check burst} repeats the workload to determine whether
+  an error remains observable after the main burst.
+\end{enumerate}
+
+If the main burst hangs or the system crashes, the post-check burst is
+omitted and the host initiates recovery. The point at which the injected bit
+is restored depends on the resource class, as described in
+Section~\ref{sec:fi-recovery}.
+
+The results of the main and post-check bursts determine the outcome of the
+trial according to Section~\ref{sec:fi-outcomes}.
+
+\paragraph{Duration of a burst.}
+The median duration of a burst without a failure was approximately 4.9\,ms.
+Section~\ref{sec:resource-comparison} reports the cycle counts and execution
+times for individual operations in the golden run.
+
+The measured operation times account for approximately 75\% of the burst
+duration. The remaining time is spent by the firmware preparing the inputs
+and checking the results. Signing accounts for approximately 80\% of the total
+operation time and each type of verification for approximately 10\%.
+
+The firmware applies a timeout of $5\times10^6$ cycles for signing and $10^6$
+cycles for verification. Both thresholds exceed the longest corresponding
+operation observed in the golden run. As the processor cycle counter stops
+with the system clock, the time for which the clock is suspended does not
+contribute to these timeouts.
+
+\input{figures/fig_timeline}
+
+\subsection{Injection Timing}
+\label{sec:fi-timing}
+
+The two campaigns examine the effect of an upset at different stages of the
+workload. In both campaigns, the system clock is stopped during the injection,
+as described in Section~\ref{sec:fi-clock-gate}.
+
+\begin{itemize}
+  \item \emph{Before a burst.} The upset is introduced before the main
+  burst begins, while the accelerator is waiting for a request.
+  \item \emph{During a burst.} The host schedules the injection at a
+  randomly selected point within the estimated duration of the main burst.
+  This represents an upset occurring while the system is processing a workload.
+\end{itemize}
+
+The two campaigns use the same workload and observation procedure. Their
+timing differs as illustrated in Figure~\ref{fig:timeline}.
+
+\paragraph{Timing within a burst.}
+A burst contains the accelerator operations and the intervals in which the
+firmware prepares inputs and checks results
+(Section~\ref{sec:fi-observation}). Both activities are part of the tested
+workload. Section~\ref{sec:fi-failure-rate} examines how the firmware
+intervals affect the estimated failure rate.
+
+\paragraph{Scheduling uncertainty.}
+Signing time varies with the inputs. The host estimates each burst duration
+from the golden operation cycle counts and a calibration measurement on
+the board. Preliminary experiments indicated a communication delay of
+approximately 0.6 to 1.5\,ms between the scheduled time and the actual stop of
+the clock. The host therefore draws the scheduled time uniformly between the
+start of the burst and 1.5\,ms before 95\% of its estimated duration. The
+1.5\,ms margin allows for the longest delay observed, and the remaining 5\% is a
+safety margin because the burst duration is only an estimate. The host uses
+the burst report to detect late stops, which occur after the workload has
+finished. The host detected one such trial, excluded it, and scheduled a
+replacement.
+
+The board confirms that the clock stopped but does not record the exact
+cycle. The timing analysis combined host timestamps with golden operation
+times and estimated firmware intervals to reconstruct the distribution
+of stops across activities. To assess the effect of scheduling uncertainty,
+the analysis was repeated for delays from 0.6 to 1.5\,ms. At each delay tested, the estimated
+share of stops for each activity differed by less than one percentage
+point from its share of total burst time. This suggests that the stops
+covered the different activities roughly in proportion to their duration.
+With an assumed delay of 1\,ms, an estimated 61\% of the stops occurred
+during signing, 7\% during each type of verification, and 25\% during
+firmware activity. These estimates agree with the corresponding shares of
+the burst duration.
+
+Fewer stops fell near the beginning and end of a burst. The communication delay
+moves each stop later than scheduled. For a delay of 0.6\,ms, an estimated 1.3\%
+of the stops in trials without a failure took effect in the first 12\% of the
+burst. The safety margin has a similar effect at the end. The sequence S, V, N
+is repeated for four vectors, so all types of operation were still covered.
+The distribution of stops within each activity remains unknown.
+Section~\ref{sec:future-work} proposes using an on-board cycle counter
+to record when each stop occurs.
+
+\subsection{Effect of Injection Timing on Workload Exposure}
+\label{sec:fi-reach}
+
+The injection timing determines which part of the workload can be affected by
+an upset. An upset injected before a burst is present from the first
+operation. An upset injected during a burst can affect only the
+remaining execution. The duration of the effect also depends on the resource class, as described in
+Section~\ref{sec:fi-model}.
+
+The accelerator implements signing and verification in separate hardware
+modules. Table~\ref{tab:idle-reach} gives the distribution of the eligible
+flip-flops across these modules and the remaining interface and control logic.
+The distribution is obtained from the logic-location file of the FI build.
+
+\begin{table}[htbp]
+\centering
+\caption[Distribution of the eligible flip-flops by hardware
+module]{Distribution of the eligible flip-flops by hardware module in the FI
+build.}
+\label{tab:idle-reach}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Hardware module & Flip-flops & Share \\
+\midrule
+Signing dataflow                            & 98{,}988  & 60.67\% \\
+Verification                                & 57{,}695  & 35.36\% \\
+Interfaces, control, and top-level registers & 6{,}470   & 3.97\% \\
+\midrule
+Total                                       & 163{,}153 & 100\%  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The operation in which an error is first observed depends on the affected
+hardware, the order of the operations, and the propagation of the error. The
+number of failures observed during an operation therefore depends on more than
+the susceptibility of its hardware. For example, V and N use the same
+verification hardware. An error in this hardware usually leads to a rejection,
+which is incorrect for V but is the expected result for N. Such an error is
+observed in V but not in N.
+
+For this reason, the analysis of flip-flop failures groups the injected upsets
+according to the hardware module containing the target register
+(Section~\ref{sec:fi-results-modules}).
+
+\subsection{Readback and Injection Checks}
+\label{sec:fi-readback}
+
+The experimental platform uses readback to check the injected changes where
+this is supported by the injection procedure. The checks differ between
+resource classes.
+
+For essential configuration bits, the host compares two readings of the target
+column, each taken with the clock stopped. For injections before a burst,
+the host reads the column immediately before and after the injection.
+For injections during a burst, it reads the column before and after the
+main burst. The comparison shows
+whether the target bit changed and whether other changes occurred in the
+inspected column. The target bit had changed in every one of these trials, and another
+reading confirmed its original value after restoration.
+
+Trials in which the inspected column showed additional changes were excluded from
+the single-bit analysis and replaced. Section~\ref{sec:fi-results} describes these
+trials and examines the effect of their exclusion.
+
+For flip-flops, the stored values can be examined using capture
+readback~\cite{xapp1230}. As this procedure introduces substantial overhead,
+it was applied to a random sample of trials with injections before a burst.
+The expected change was observed in all 83 trials examined.
+
+The campaigns did not use direct readback to confirm individual changes in
+LUTRAM or BRAM contents. For BRAM, a positive control showed that an injected
+change takes effect and that a second injection at the same bit reverses it
+(Section~\ref{sec:fi-control}). For LUTRAM, 25 injections during bursts
+caused a failure. The control tests without an injected upset caused none.
+Section~\ref{sec:fi-limitations}
+discusses the limits of the trials without readback.
+
+To change a BRAM bit, SK-RAFT reads the frame that contains it, inverts the
+bit, and writes the frame back. This access can disturb the values held at the
+memory outputs~\cite[Sec.~5.3]{solidkosmos2026skraft}. The FI build includes
+hold registers to preserve these values during the access.
+Section~\ref{sec:impl-hold-pass} describes their implementation.
+
+\subsection{Outcome Classification}
+\label{sec:fi-outcomes}
+
+Each valid trial is assigned one outcome according to the results of the main
+and post-check bursts. Table~\ref{tab:outcome-classes} defines the outcome
+classes, and Figure~\ref{fig:outcomes} shows the order in which the
+classification criteria are applied.
+
+A trial is considered valid if it satisfies the applicable experimental
+checks. Trials in which the injection failed because of a tool or
+communication error, the clock stopped late (Section~\ref{sec:fi-timing}), or
+configuration readback showed additional changes are excluded from the
+analysis and replaced.
+
+The VF of a resource class is calculated as
+\begin{equation}
+  \mathrm{VF} = \frac{k}{n},
+  \label{eq:vf}
+\end{equation}
+where $n$ is the number of valid trials and $k$ is the number classified as
+failures. Silent data corruptions (SDCs), detected unrecoverable errors
+(DUEs), and latent outcomes count as failures. Masked outcomes contribute only
+to the denominator.
+
+Each trial contributes at most one failure, regardless of the number of
+incorrect operations observed during that trial. For a resource class $c$, the
+measured VF is written as $\hat f_c$. It is an estimate of the failure probability
+$f_c$ in Equation~\eqref{eq:app-rate} under the tested workload.
+
+\begin{table}[!htbp]
+\centering
+\caption[Outcome classes assigned to valid experimental trials]{Outcome classes
+assigned to valid experimental trials.}
+\label{tab:outcome-classes}
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}
+\toprule
+Class & Definition \\
+\midrule
+Masked & The main burst and the post-check burst complete correctly. \\
+SDC & The main burst completes, but at least one operation produces an
+incorrect result. \\
+DUE (hang) & An operation fails to complete within the permitted time. \\
+DUE (crash) & The system fails to return the report of the main burst. \\
+Latent & The main burst completes correctly, but the post-check burst fails. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{figures/fig_outcomes}
+
+\paragraph{Transient and persistent SDCs.}
+The main burst contains four repetitions of each operation type, S, V, and N
+(Section~\ref{sec:fi-observation}). An SDC is classified as \emph{persistent}
+if an operation of the same type fails for at least two vectors and continues
+to fail at every subsequent occurrence of that operation in the burst.
+
+For example, if signing succeeds for vector 1 and fails for vectors 2, 3,
+and 4, the SDC is persistent. If only the signing of vector 2 fails, the
+SDC is transient. An SDC is classified as \emph{transient} when the persistence criterion is
+not satisfied. This includes a single failure on the final vector, for which
+no subsequent observation is available. These classifications describe the pattern of incorrect results observed
+within the burst.
+
+\paragraph{Latent outcomes.}
+A latent outcome occurs when all operations of the main burst complete
+correctly, but the subsequent post-check burst fails. The post-check extends
+the observation period and allows errors that become apparent during later
+operations to be recorded. The restoration procedure applied between the two bursts depends on the
+resource class (Section~\ref{sec:fi-recovery}).
+
+\paragraph{Strict and lenient vulnerability factors.}
+The fixed inputs of each signing operation determine an expected signature
+(Section~\ref{sec:fi-observation}). It is the result of the first iteration of
+the signing loop whose checks pass (Section~\ref{sec:mldsa-sign-verify}). Many
+other signatures are valid for the same key and message, because each masking
+vector $\mathbf{y}$ that passes the checks leads to a different one, and the
+verifier does not check which mask was used. A fault can therefore lead to a
+signature that differs from the expected one but is still valid. For example,
+if a fault causes a correct candidate to be rejected, the loop continues with
+a new mask and can finish with another valid signature.
+
+The \emph{strict VF} counts every SDC, DUE, and latent outcome as a failure,
+even if the only error is a signature that differs from the expected one but
+is still valid. It is the primary reliability measure used in this thesis and
+forms the basis of the failure-rate estimates in
+Section~\ref{sec:fi-failure-rate}.
+
+The \emph{lenient VF} also considers whether a signature that differs from the
+expected one is still valid. If the only errors observed in the main burst are
+such signatures, and the independent reference verifier accepts the first of
+them, the trial is not counted as a failure. For this purpose, the firmware retains the first differing signature of the
+burst. The host verifies it using the corresponding public key, message, and
+context string with \texttt{dilithium-py}.
+
+As later differing signatures from the same burst are not retained, their
+validity cannot be established individually. The lenient VF is therefore
+reported as a secondary measure of reliability. Both measures use the same
+number of valid trials.
+
+\subsection{Recovery Between Trials}
+\label{sec:fi-recovery}
+
+The recovery procedure aims to prevent errors from one trial from affecting
+subsequent trials. It combines restoration of the affected bit, system
+recovery when required, and a check of the platform before each new injection.
+
+\paragraph{Restoration of the affected bit.}
+The restoration procedure depends on the resource class and on whether the
+circuit can overwrite the affected value during normal operation
+(Table~\ref{tab:repair}).
+
+For essential configuration bits and BRAM contents, the host reverses the injected change after the
+main burst and before the post-check burst, when the latter is performed.
+A system reset alone does not restore these memory contents
+(Section~\ref{sec:platform-architecture}).
+
+If the accelerator has already overwritten the affected BRAM word, reversing
+the change alters the new value instead. No latent outcome was observed
+in the BRAM trials, so this caused no additional failure.
+
+For LUTRAM contents, restoration takes place after the
+post-check burst, when performed. The upset can therefore still be present
+during the post-check, but no LUTRAM trial had a latent outcome. Flip-flops are handled through the normal
+operation of the circuit and the system reset before the next trial.
+
+The post-check burst can observe the effects of an error that
+remains in the circuit after the main burst. The checks used to confirm the
+injected changes are described in Section~\ref{sec:fi-readback}.
+
+\begin{table}[!htbp]
+\centering
+\caption[Restoration and readback checks by resource class]{Restoration
+procedure and available readback checks for each resource class.}
+\label{tab:repair}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}%
+>{\raggedright\arraybackslash}p{0.39\textwidth}%
+>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+Resource class & Restoration procedure & Readback check \\
+\midrule
+Essential configuration bits & Reversal of the injected change after the main burst &
+Configuration column compared with its original contents \\
+\addlinespace
+BRAM contents & Reversal of the injected change after the main burst &
+No individual readback \\
+\addlinespace
+LUTRAM contents & Reversal of the injected change
+after the post-check, when performed & No individual readback \\
+\addlinespace
+Flip-flops & No individual restoration. System reset before the next trial &
+Capture readback for a sample of idle trials \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{System recovery.}
+If the main burst hangs, the system crashes, or the post-check burst fails,
+the host initiates recovery. Recovery is also required if the original
+configuration cannot be restored by the normal restoration procedure.
+
+The recovery procedure uses the following steps, as applicable.
+
+\begin{enumerate}
+  \item Reset the system and reload the inputs.
+  \item For essential configuration bits, restore the original configuration frames of the affected
+  column.
+  \item Reprogram the FPGA if the preceding steps are unsuccessful.
+\end{enumerate}
+
+After each applicable recovery step, the host runs a check burst to determine
+whether correct operation has been restored. Recovery ends when the check
+burst completes successfully.
+
+\paragraph{Checks between trials.}
+Before each new trial, the host resets the system, loads the selected inputs,
+and runs a check burst. The injection proceeds only after all operations of
+this burst have completed correctly. In both campaigns, every preliminary check burst completed correctly on the
+first attempt.
+
+The host also performs a configuration audit every 1{,}000 trials and at the
+end of the campaign sequence. The audit compares the configuration memory
+with a reference obtained after programming. Application-state positions are
+excluded from the comparison. The audits found no remaining differences in the positions checked. Together with
+the preliminary bursts, these checks reduce the risk that an error in one trial
+affects the next. The results support this. Within each resource class, a failure
+was not significantly more likely after a failed trial.
+
+The host records the outcome of each trial before proceeding to the next one.
+If a campaign is interrupted, it can resume from the recorded state and repeat
+any incomplete trial.
+
+\subsection{Qualification and Control Tests}
+\label{sec:fi-control}
+
+Two sets of tests examined whether the experimental procedure itself could
+cause workload failures.
+
+\paragraph{Qualification tests.}
+Before the idle campaign, the platform underwent tests covering workload
+execution, clock suspension, readback, and the restoration procedures for the
+four resource classes. Before the campaign with injections during bursts,
+the clock-stop tests for that timing were repeated using the final schedule,
+which accounts for the communication delay
+(Section~\ref{sec:fi-timing}). Each of the two
+runs included 500 clock stops scheduled during bursts without an injection and
+1{,}600 with a double flip, in which the second flip restored the bit before
+execution resumed. No workload failure occurred.
+
+A positive control checked the opposite case, in which an injection is
+expected to cause a failure. Changing a twiddle-factor bit caused the workload
+to fail in all eight trials. Each failure persisted after a reset and
+disappeared when the bit was restored.
+
+\paragraph{Control experiment.}
+The control experiment followed the campaign procedure without injecting any
+upsets. It exercised the complete input pool over four passes, with 16{,}384
+individual vector runs and 4{,}096 control trials with four vectors each. Of these trials,
+2{,}046 stopped the clock before a burst, 2{,}046 were scheduled to stop it
+during a burst, and four included flip-flop capture readback.
+
+The experiment required correct workload results, no unexpected resets,
+timeouts, or bus faults, and no differences in the configuration audits. The
+operation cycle counts also had to agree with the golden run within 100
+cycles, which allows for small variations in the time at which the firmware
+detects the completion of an operation. All criteria were met, and the largest
+deviation was 23 cycles. The firmware also counted one CRC error on the serial
+link, which caused no workload failure. Section~\ref{sec:fi-results-paired} reports the
+combined results.
+
+\section{Analysis of the Results}
+\label{sec:fi-analysis}
+
+\subsection{Statistical Treatment}
+\label{sec:fi-statistics}
+
+The two campaigns use the same resource classes and a common sampling
+procedure. Within each class, target bits are selected randomly using a fixed
+seed, and no bit is selected more than once in a campaign. The selected targets are executed in a
+randomized order to reduce the influence of systematic changes in the
+experimental conditions over time.
+
+A target selected in both campaigns receives the same input vectors, allowing
+a paired comparison of the two timing conditions (Section~\ref{sec:fi-paired}).
+
+\paragraph{Sample size.}
+The number of trials is determined separately for each resource class using
+the sample-size equation of Leveugle et al.~\cite[Eq.~(1)]{leveugle2009date},
+\begin{equation}
+  n = \frac{N}{1+\dfrac{e^2(N-1)}{z^2p_0(1-p_0)}},
+  \label{eq:sample-size}
+\end{equation}
+where $N$ is the population size, $e$ is the target absolute margin of error,
+$z$ is the standard normal quantile corresponding to the selected confidence
+level, and $p_0$ is the assumed failure fraction. The original publication
+denotes $z$ by $t$ and $p_0$ by $p$. This thesis uses $z$ because the same
+value appears in the Wilson interval (Equation~\eqref{eq:wilson}), and $p_0$ to
+avoid confusion with the $p$-value in Section~\ref{sec:fi-paired}.
+
+Both campaigns use a confidence level of 95\% ($z\approx1.96$) and a target
+margin of error of one percentage point ($e=0.01$). The assumed failure
+fraction is $p_0=0.5$, which gives the largest required sample size. The
+calculation uses the exact value of $z$ instead of the rounded 1.96, and each
+result is rounded up to the next whole number.
+
+For injections before a burst, the timing is fixed and the inputs are
+determined by the target bit and the campaign seed. Each eligible bit
+therefore corresponds to exactly one possible
+trial, and the population size $N$ is the number of eligible bits in the
+resource class. The resulting sample sizes are 9{,}602 trials for essential
+configuration bits, 9{,}070 for flip-flops, 9{,}549 for LUTRAM contents, and
+9{,}588 for BRAM contents.
+
+For injections during a burst, the timing also varies, so each bit can be
+tested at many points in the burst. The population is therefore
+treated as unlimited, and the sample size is calculated without the
+finite-population correction. This gives 9{,}604 trials for each resource
+class. The sample sizes refer to valid trials. A trial excluded according to
+Section~\ref{sec:fi-outcomes} is replaced by another target from the same
+resource class.
+
+\paragraph{Confidence intervals.}
+The sample size was set before the experiment for the worst case, $p_0=0.5$.
+The measured VFs differ widely between the resource classes, so the
+uncertainty of each VF is calculated afterwards from its own number of
+failures. The confidence level is the same as for the sample size.
+
+The two-sided 95\% Wilson score interval~\cite{wilson1927} is used for both
+campaigns. For a measured VF, written as $\hat f=k/n$, it is
+\begin{equation}
+  \frac{\hat f + \dfrac{z^{2}}{2n} \pm z\sqrt{\dfrac{\hat f(1-\hat f)}{n}
+  + \dfrac{z^{2}}{4n^{2}}}}{1 + \dfrac{z^{2}}{n}} .
+  \label{eq:wilson}
+\end{equation}
+The Wilson interval was chosen because some VFs are close to zero. The common
+normal approximation, $\hat f \pm z\sqrt{\hat f(1-\hat f)/n}$, is symmetric
+around the measured value. Close to zero, its lower limit can become negative,
+and when no failure is observed, its width is zero, which would wrongly
+suggest certainty. The Wilson interval always lies between 0 and 1 and becomes
+asymmetric close to these limits. For example, the 25 failures in 9{,}604
+LUTRAM trials during bursts give a VF of 0.26\% and a 95\% Wilson interval of
+0.18\% to 0.38\%, which extends further above the measured value than below it.
+
+\paragraph{Zero observed failures.}
+When no failure is observed in a resource class, its true VF is not
+necessarily zero, because failures may be too rare to appear in the sample. In
+this case, a one-sided 95\% upper bound is reported. It gives the highest VF
+that is still compatible with the result at this confidence level.
+
+If each trial fails independently with probability $f$, the probability of
+observing no failures in $n$ trials is $(1-f)^n$. Setting this probability to
+5\% and solving for $f$ gives the upper bound
+\begin{equation}
+  f_{\mathrm{upper}} = 1-0.05^{1/n} \approx \frac{3}{n}.
+  \label{eq:upper-bound}
+\end{equation}
+The approximation $3/n$ is known as the \emph{rule of
+three}~\cite{hanley1983zero} and is used for the reported values.
+
+For example, none of the 9{,}549 LUTRAM trials with injections before a burst
+failed. The true VF is therefore below approximately 0.031\% at a confidence
+level of 95\%.
+
+The intervals and bounds cover only the uncertainty that comes from testing a
+sample of all possible trials. Section~\ref{sec:fi-limitations} discusses the
+other sources of uncertainty.
+
+\subsection{Paired Comparison of the Two Timings}
+\label{sec:fi-paired}
+
+The paired analysis examines whether the injection timing changes the failure
+fraction. Most target bits were tested in both campaigns with the same inputs,
+so each of them has two results, one per timing. Each result is either a
+failure or no failure.
+
+The two results of a bit are related, because a bit that causes a failure at
+one timing is likely to cause one at the other timing as well. For example, of
+the 3{,}879 essential bits that failed at either timing, 3{,}758 failed at
+both. A test for independent samples would ignore this relation and could miss
+a real difference. McNemar's test~\cite{mcnemar1947} is designed for paired
+results with two possible values and is therefore used here.
+
+\paragraph{Forming the pairs.}
+Both campaigns select targets from the same seeded random sequence for each
+resource class. A target bit with a valid trial in both campaigns forms a
+pair. The two trials use the same input vectors
+(Section~\ref{sec:fi-observation}).
+
+The paired analysis includes only these matched targets. Consequently, its
+failure fractions may differ slightly from those obtained using all valid
+trials of each campaign.
+
+For each pair, the outcome at each timing is classified as either a failure or
+no failure according to Section~\ref{sec:fi-outcomes}. The paired observations
+of each resource class are arranged as shown in Table~\ref{tab:paired}.
+
+\begin{table}[!htbp]
+\centering
+\caption[Paired outcomes under the two timing conditions]{Paired outcomes for
+one resource class under the two timing conditions. The total number of pairs
+is $n_p=a+b+c+d$.}
+\label{tab:paired}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & During --- Failure & During --- No failure & Total \\
+\midrule
+Idle --- Failure    & $a$ (both)        & $b$ (idle only) & $a+b$ \\
+Idle --- No failure & $c$ (during only) & $d$ (neither)   & $c+d$ \\
+\midrule
+Total               & $a+c$             & $b+d$           & $n_p$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired failure fractions and their difference are
+\begin{equation}
+  \hat f^{\mathrm{idle}}=\frac{a+b}{n_p}, \qquad
+  \hat f^{\mathrm{during}}=\frac{a+c}{n_p}, \qquad
+  \Delta f=\frac{c-b}{n_p}.
+  \label{eq:paired-fractions}
+\end{equation}
+A positive $\Delta f$ means that failures were more frequent for injections
+during a burst, and a negative $\Delta f$ that they were more frequent for
+injections before it. The difference is given in percentage points.
+
+\paragraph{McNemar's test.}
+Pairs that fail at both timings or at neither timing do not contribute to the
+difference between the two failure fractions. The comparison therefore depends
+only on the pairs whose result changed with the timing, called
+\emph{discordant pairs}. Their numbers are $b$ and $c$ in
+Table~\ref{tab:paired}.
+
+The null hypothesis of the test is that the failure probabilities are equal at
+the two timings. If this is true, the failure in a discordant pair is equally
+likely to follow an injection before or during a burst, so $b$ and $c$ should
+be similar.
+The $p$-value expresses how likely a difference at least as large as the
+observed one would then be.
+
+The two-sided mid-$p$ version of the test is used. Fagerland et al.\ recommend
+it for any sample size, because the exact version is too conservative and the
+approximate version can exceed the chosen significance
+level~\cite{fagerland2013mcnemar}. For $m=\min(b,c)$, the $p$-value is
+\begin{equation}
+  p=2\left[\Pr(X<m)+\tfrac{1}{2}\Pr(X=m)\right], \qquad
+  X\sim\operatorname{Bin}\left(b+c,\tfrac{1}{2}\right),
+  \label{eq:mcnemar}
+\end{equation}
+where $X$ is the number of discordant pairs of one type if both types are
+equally likely.
+
+The significance level is 0.05. This is the usual choice and corresponds to
+the 95\% confidence level used for the intervals. It limits the probability of
+finding a difference by mistake to about 5\% when the timing has no effect. A
+$p$-value below 0.05 is therefore taken as evidence of a difference, and
+$\Delta f$ gives its size and direction.
+
+The four resource classes are tested separately. All four $p$-values in
+Section~\ref{sec:fi-results-paired} are so small that a correction for
+multiple tests would not change the conclusions.
+Comparisons within a resource class, such as groups of flip-flops or BRAM
+contents, are treated as exploratory and only help to interpret the results.
+
+\subsection{Failure-Rate Estimate}
+\label{sec:fi-failure-rate}
+
+A VF gives the probability that an upset causes a failure, but not how often
+upsets occur. To answer the second part of RQ1, the measured VFs are therefore
+combined with published radiation data. The result is an estimated failure
+rate for each environment.
+
+The calculation uses Equation~\eqref{eq:app-rate} and the assumptions
+described in Section~\ref{sec:application-error-rate}. For each resource class
+$c$, the upset rate per bit is multiplied by the number of eligible bits $N_c$
+and by the measured VF $\hat f_c$, which takes the place of $f_c$ in the equation.
+The results of the classes
+included in the model are then added.
+
+Table~\ref{tab:region-shares} gives the number of eligible bits in each class.
+The VFs are calculated from all valid trials of each class and campaign, not
+only from the matched pairs. The main estimates use the strict VF
+(Section~\ref{sec:fi-outcomes}), and Section~\ref{sec:fi-results-rates}
+examines how the lenient VF would change them.
+
+\paragraph{Radiation environments and resource classes.}
+The failure rate is estimated for four environments: sea level, flight
+altitude, the orbit of the ISS, and GEO
+(Section~\ref{sec:radiation-environments}). For sea level and flight altitude,
+the upset rate per bit is the neutron flux multiplied by the cross-section per
+bit. For the two orbits, the upset rates per bit are taken from published
+estimates or derived from them, as described in the same section.
+
+The main estimate includes only essential configuration bits and BRAM
+contents, because the vendor publishes neutron cross-sections for these two
+classes in the 20\,nm UltraScale family~\cite{ug116}.
+
+No such values are available for flip-flops and LUTRAM contents. Their
+contribution is therefore estimated separately for two assumed cross-sections:
+one equal to that of CRAM and one ten times as large. The higher value is based
+on Agiakatsikas et al., who measured a cross-section about ten times that of
+CRAM for shift registers on a Zynq UltraScale+
+device~\cite{agiakatsikas2024tr}. The effect of alpha particles is also
+examined separately.
+
+Table~\ref{tab:rate-inputs} summarizes the inputs to the failure-rate model.
+
+\paragraph{Selection of the vulnerability factors.}
+The two campaigns give two VFs for each class, one for an upset before a burst
+and one for an upset during it. Which of them applies depends on how long the
+upset lasts.
+
+An upset in a configuration bit persists until the bit is restored. In the
+absence of repair, an upset that occurs during a burst can affect the next
+burst from the beginning. In the experiment, however, the bit was restored
+after the main burst, so injections during a burst exposed only the remaining
+operations to the upset. For essential configuration bits, the model therefore uses the VF
+for injections before a burst at every duty cycle. This
+assumes that at least one complete burst runs before the configuration is
+restored.
+
+The VF describes the effect of a single upset under the tested four-vector
+workload. Without repair, an upset that causes no failure stays in the
+configuration memory and could still cause one later, with other inputs or
+together with further upsets. These long-term effects are outside the scope of
+the model.
+
+An upset in ARAM can disappear when the circuit overwrites the affected value.
+Its effect therefore depends on whether the accelerator is waiting or
+processing a burst when the upset occurs. Let $d$ denote the duty cycle, which
+is the fraction of the operating time spent processing bursts as described in
+Section~\ref{sec:fi-observation}. The remaining fraction $1-d$ is spent
+waiting. With a constant upset rate, an upset is equally likely at any time.
+The VF of an ARAM class $c$ is therefore the average of the two measured VFs,
+weighted by time,
+\begin{equation}
+  \hat f_c(d) = (1-d)\hat f_c^{\mathrm{idle}} + d \hat f_c^{\mathrm{during}}.
+  \label{eq:ff-duty}
+\end{equation}
+
+The duty cycle depends on the application. The failure rate is therefore
+calculated for the two extreme cases.
+
+\begin{itemize}
+  \item $d=0$. The accelerator is always waiting when an upset occurs, and the
+  upset takes effect in the next burst. For all classes, the model uses the VFs
+  for injections before a burst.
+  \item $d=1$. The accelerator processes bursts without a pause, with the same
+  operations and firmware activity as in the experiment. For ARAM, the model
+  uses the VFs for injections during bursts. For essential configuration bits,
+  it retains the VF for injections before a burst.
+\end{itemize}
+
+For any other duty cycle, the estimated failure rate lies between these two
+values and changes linearly with $d$.
+
+\paragraph{Sensitivity to firmware activity.}
+Some injections during bursts occurred while the firmware was preparing
+inputs or checking results and the accelerator was not running
+(Section~\ref{sec:fi-timing}). In an application with less firmware activity,
+the accelerator would run for a larger part of the time. The VF measured for
+injections during bursts could then underestimate the vulnerability of ARAM.
+A separate calculation examines the extreme case without firmware intervals.
+
+The model treats the VF for injections during bursts as a weighted average.
+Accelerator operations occupy a fraction $\beta$ of the burst duration, with
+an unknown VF of $\hat f_c^{\mathrm{busy}}$. The firmware occupies the remaining
+fraction $1-\beta$. Since the accelerator is waiting during these intervals,
+the model uses the same VF as for injections before a burst. Solving for the
+unknown VF gives
+\begin{equation}
+  \hat f_c^{\mathrm{busy}} =
+  \frac{\hat f_c^{\mathrm{during}}-(1-\beta)\hat f_c^{\mathrm{idle}}}{\beta}.
+  \label{eq:busy}
+\end{equation}
+The estimate $\beta=0.753$ is based on the golden operation cycle counts and
+the estimated firmware overhead in the campaign with injections during bursts.
+
+This calculation serves only to assess sensitivity. The main estimates for
+ARAM at $d=1$ use the VFs measured for injections during bursts.
+Sections~\ref{sec:fi-results-rates} and~\ref{sec:fi-results-asic} report the
+effect on the FPGA and ASIC estimates, respectively.
+
+\paragraph{Failure rates and fleet sizes.}
+Equation~\eqref{eq:fit} converts the estimated failure rates to FIT and gives
+the corresponding MTTF. The results are calculated for one device and for
+fleets of 1{,}000 and 10{,}000 devices, assuming that the devices fail
+independently and have identical failure rates
+(Section~\ref{sec:radiation-environments}).
+Section~\ref{sec:fi-results-rates} presents the results for the four
+environments, with a worked example for sea level.
+
+\begin{table}[!htbp]
+\centering
+\caption[Inputs and assumptions of the failure-rate model]{Inputs and
+assumptions of the failure-rate model.}
+\label{tab:rate-inputs}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}%
+>{\raggedright\arraybackslash}p{0.42\textwidth}%
+>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+Input & Value or source & Basis \\
+\midrule
+Eligible bits $N_c$ & Target populations in Table~\ref{tab:region-shares} &
+Implemented FI build \\
+\addlinespace
+Vulnerability factors $\hat f_c$ & Strict VFs in Table~\ref{tab:fi-outcomes}
+& Fault-injection campaigns \\
+\addlinespace
+CRAM and BRAM neutron cross-sections & Vendor data for 20\,nm UltraScale,
+with reported uncertainty of $\pm18\%$~\cite[Tables~1 and~2]{ug116}
+(Section~\ref{sec:cross-section}) &
+Published measurements \\
+\addlinespace
+Flip-flop and LUTRAM cross-sections &
+One and ten times the CRAM cross-section & Sensitivity assumptions \\
+\addlinespace
+Alpha-particle rates & CRAM 9\,FIT/Mb, BRAM 16\,FIT/Mb, both with a 90\% interval
+of $-64\%$ to $+374\%$~\cite[Tables~1 and~2]{ug116} &
+Sensitivity only \\
+\addlinespace
+Sea-level neutron flux & 13\,n/cm$^2$/h~\cite{jesd89b,maillard2015neutron} &
+Reference value \\
+\addlinespace
+Flight-altitude neutron flux & Approximately 500 times the sea-level flux
+at 40\,kft and latitudes above $60^\circ$~\cite{agiakatsikas2024tr} &
+Published scaling factor \\
+\addlinespace
+ISS upset rates per bit & Derived from the reference design estimate and
+proton cross-sections~\cite{hiemstra2016redw,hiemstra2018redw}
+(Section~\ref{sec:radiation-environments}) & Derived estimates \\
+\addlinespace
+GEO upset rates per bit & CREME96 estimates at solar minimum with 100\,mils
+of aluminum shielding~\cite{lee2015ku}
+(Section~\ref{sec:radiation-environments}) & Published projections \\
+\addlinespace
+Duty cycle $d$ & 0 and 1 & Operating scenarios \\
+\addlinespace
+Accelerator operation share~$\beta$ & 0.753 & Estimated for the
+workload \\
+\addlinespace
+Number of devices & 1, 1{,}000, and 10{,}000 & Deployment scenarios \\
+\bottomrule
+\end{tabular}
+\end{table}

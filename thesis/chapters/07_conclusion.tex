@@ -1,0 +1,189 @@
+\chapter{Conclusion and Future Work}
+\label{chap:conclusion}
+
+This thesis evaluated how single-bit upsets affect an ML-DSA-44 signing and
+verification accelerator on a Kintex UltraScale FPGA. An open-source accelerator
+was revised to follow FIPS~204 and tested in two fault-injection campaigns with
+76{,}225 valid trials. The measured vulnerability factors were combined with
+published radiation data to estimate failure rates, and the failures were assigned
+to parts of the design where possible. The following sections answer the three
+research questions, outline future work, and describe the published data and code.
+
+\section{Answers to the Research Questions}
+\label{sec:rq-answers}
+
+\paragraph{RQ1: Vulnerability and failure rates.}
+Upsets in essential configuration bits caused failures most often. Across
+all valid trials for this class, the failure fraction was 40.26\% for
+injections before a burst and 39.26\% for injections during a burst
+(Table~\ref{tab:fi-outcomes}). The corresponding values
+were 8.54\% and 9.77\% for flip-flops and 1.39\% and 1.87\% for BRAM contents. For
+LUTRAM contents, no injection before a burst caused a failure, compared
+with 0.26\% of injections during a burst. No modified signature was accepted
+in any valid trial.
+
+The timing of the upset was associated with a small but statistically significant
+difference in all four classes. The paired comparison included only target
+bits with a valid trial in both campaigns. The absolute differences ranged
+from 0.26 to 1.11 percentage points (Table~\ref{tab:fi-paired}).
+During a burst, the failure fraction was lower
+for essential configuration bits, which is consistent with fewer operations
+remaining after the upset. It was higher for the three classes of application
+memory, where temporary data is more likely to be in use during a burst.
+
+The contribution of the eligible essential bits to the device vulnerability factor
+was compared with the values reported by AMD, which are 5\% typically and 10\% in
+the worst case~\cite{ug116}. The share was calculated relative to both the
+positions in the essential-bits file and the whole configuration array. Across
+these two denominators and both failure criteria, the estimated contribution ranges from 12.8\% to 17.5\%
+(Section~\ref{sec:fi-results-classes}). All four values exceed AMD's worst-case
+figure of 10\%, although AMD may count different configuration bits or define a
+failure differently. AMD attributes its low values mainly to unused routing
+resources, whereas the tested design is large. In addition, the strict criterion
+counts every incorrect output as a failure. Both may contribute to the higher
+values.
+
+The estimated FPGA failure rate at sea level was about 600\,FIT for high-energy
+neutrons, about 99\% of it from essential configuration bits. The vendor's
+uncertainty of $\pm18\%$ in the cross-sections alone gives a range of about 490 to
+710\,FIT (Table~\ref{tab:fi-sensitivity}). For one device serving consecutive bursts, the
+estimated mean time to the first failure was 189 years at sea level, 138 days at
+40\,kft, 61 days in the orbit of the International Space Station, and 7.2 days in
+geostationary Earth orbit (Table~\ref{tab:fi-rates}). The orbital values indicate
+only the order of magnitude. Failures that are rare for one device can still be
+frequent in a fleet. At sea level, the estimated mean time to the first failure
+was 69 days among 1{,}000 devices and about one week among 10{,}000 devices.
+
+\paragraph{RQ2: Comparison with an ASIC.}
+An ASIC has no configuration memory, which accounts for about 99\% of the
+estimated FPGA failure rate at sea level. At 20\,nm, with the neutron
+cross-section of the FPGA BRAM for both SRAM and flip-flops, the estimated ASIC
+failure rate was 0.94--7.35\,FIT (Table~\ref{tab:asic-rate}). This range covers two
+memory implementations and both duty-cycle endpoints and is not a confidence
+interval. At matching duty cycles, the FPGA rate was about 82 to 644 times as high.
+At 16\,nm, the corresponding ASIC range was 0.21--1.63\,FIT.
+
+The ASIC rate depends on the memory implementation. Storing the twiddle tables in
+ROM or logic instead of SRAM reduced it by about 4.5--4.6\,FIT at 20\,nm. It also depends on
+the assumed upset rates. With a flip-flop cross-section ten times that of SRAM,
+the highest estimate was 15.61\,FIT, and the FPGA rate was still about 39 times as
+high. Even in the least favorable combination of the inputs examined, it was more
+than 30 times as high (Section~\ref{sec:fi-results-asic}). The large difference
+therefore does not depend on any single one of these inputs. However, the
+estimates use the storage populations and vulnerability factors of the FPGA
+implementation, which could differ in an actual ASIC.
+
+\paragraph{RQ3: Location of the failures and protection.}
+The failures were concentrated in a few parts of the design. FIFO control
+registers made up 8.6\% of the sampled flip-flops in the idle campaign and
+8.7\% in the campaign with injections during bursts, but accounted for
+76.5\% and 67.9\% of the flip-flop failures, respectively
+(Table~\ref{tab:roles}). The twiddle tables accounted for all BRAM failures
+in the idle campaign and 133 of the 180 in the other campaign. In the idle
+campaign, 79.4\% of the failures involving essential configuration bits
+occurred in columns classified as interconnect (Table~\ref{tab:ess-columns}).
+
+The structure of the design suggests explanations for these patterns
+(Section~\ref{sec:mechanisms}). An error in a FIFO address or counter can remain
+across operations or prevent a process from finishing before the timeout. An error in a twiddle table can
+affect every later computation that uses the constant, and an upset in the
+routing can affect every value that uses the connection.
+
+Seven protection measures were proposed based on these findings
+(Table~\ref{tab:measures}). If the priority is to avoid releasing
+invalid signatures, verifying each signature before its release is the first
+candidate. Trials with an invalid signature account for about 31\% of the
+estimated sea-level failure rate at $d=0$, and the additional verification takes
+less than one fifth of the median signing time. The other measures would detect
+inconsistent streams or decisions, limit the signing iterations, reduce or reset
+the state of the FIFOs, and protect the twiddle tables. All of them are intended
+to preserve the expected outputs in fault-free operation. They were not
+implemented in this study, so their effect and cost remain to be evaluated.
+
+\paragraph{Overall conclusion.}
+The reliability of the accelerator on the FPGA is determined mainly by the
+configuration memory. A single device at sea level is expected to fail rarely, but
+failures become relevant in large fleets, at flight altitude, and in orbit. None
+of the seven measures repairs the configuration memory, so on an FPGA they should
+be combined with a device-level technique such as configuration scrubbing. In an
+ASIC, which has no configuration memory, protecting the flip-flops and memories
+becomes more important.
+
+\section{Future Work}
+\label{sec:future-work}
+
+\begin{itemize}
+  \item \emph{Evaluation of the protection measures.} The measures proposed in
+  Chapter~\ref{chap:protection} could be implemented and tested in further
+  fault-injection campaigns. The comparison should include incorrect outputs,
+  detected errors, and completed operations, as well as hardware resources,
+  essential configuration bits, and execution time. Verification before release
+  is a good starting point, because it requires only a firmware change. The
+  placement of the accelerator would stay the same, so the results could be
+  compared for the same target bits and inputs.
+
+  \item \emph{Configuration scrubbing.} Essential configuration bits account for
+  about 99\% of the estimated FPGA failure rate. Adding configuration scrubbing to
+  the platform would show how quickly upsets can be repaired during operation and
+  how many operations still fail before the repair.
+
+  \item \emph{Placement and workload variation.} Repeating the experiments with
+  different placements of the same design and with different workloads would show
+  how much the vulnerability factors and the estimated failure rates depend on
+  the implementation and on the operations performed.
+
+  \item \emph{Operation-level analysis.} An on-board cycle counter could record
+  when each clock stop occurs within the burst. The operation in progress would
+  then be known, and the effects of upsets during signing, verification, and
+  firmware activity could be examined separately.
+
+  \item \emph{Multiple-cell upsets.} The fault model could be extended to
+  multiple-cell upsets, such as those observed in irradiation experiments
+  (Section~\ref{sec:upset-multiplicity}), to compare their effects with those of
+  single-bit upsets.
+
+  \item \emph{Irradiation experiments.} Irradiating the running accelerator would
+  show how well the estimated failure rate agrees with a measured one under the
+  same radiation conditions. Separate tests of flip-flops and LUTRAM could provide
+  the missing cross-sections, so that these resources could be included in the
+  main estimate.
+
+  \item \emph{ASIC implementation.} Synthesizing the accelerator for an ASIC
+  technology would give the actual number and type of storage elements and show
+  how well the assumptions of the ASIC model hold.
+\end{itemize}
+
+\section{Availability}
+\label{sec:availability}
+
+The experimental data, source code, and hardware design files of this
+thesis are publicly available at
+\url{https://github.com/steflokos/mldsa-seu-fault-injection}.
+
+The repository is organized as follows.
+\begin{itemize}
+  \item \texttt{thesis} contains the \LaTeX{} sources of the thesis.
+  \item \texttt{data} contains the results of both fault-injection campaigns,
+  qualification tests, HLS reports, and implementation reports for the four
+  FPGA builds.
+  \item \texttt{analysis\_scripts} contains Python scripts for the statistical
+  analysis, failure-rate estimates, and failure localization presented in
+  Chapters~\ref{chap:evaluation} and~\ref{chap:protection}.
+  \item \texttt{hardware} contains the HLS source code of the accelerator,
+  design constraints, and scripts for generating the four Vivado projects.
+  \item \texttt{software} contains the MicroBlaze~V firmware, host software,
+  and the input pool used in the experiments.
+\end{itemize}
+
+The experimental data can be analyzed without the FPGA board or the
+fault-injection tool. Repeating the experiments requires the hardware and
+development tools described in Chapter~\ref{chap:methodology}, including SK-RAFT.
+SK-RAFT is a proprietary tool of
+SOLIDKOSMOS~\cite{solidkosmos2026skraft} and is not part of the repository.
+
+The original code is released under the MIT license, and the thesis and
+experimental data under CC~BY~4.0, subject to the exceptions documented
+in the repository. The HLS accelerator retains the Solderpad Hardware
+License~0.51 of the upstream repository~\cite{bscloca2025hls}. The SK-RAFT
+reference hardware and associated vendor scripts are distributed under
+the Apache License~2.0.

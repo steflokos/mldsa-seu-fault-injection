@@ -6,7 +6,7 @@ from pathlib import Path
 from collections import Counter, defaultdict
 FAIL = {"SDC", "DUE_HANG", "DUE_CRASH", "LATENT"}
 def valid(r):
-    return r["outcome"] not in ("", "INFRA") and not (r["obs"] == "SEEN+OTHER" and r["cls"] != "ff") and r.get("late","") != "1"
+    return r["outcome"] not in ("", "INFRA") and not (r["obs"] == "SEEN+OTHER" and r["cls"] != "ff") and not r["timing"].endswith("-late")
 def mh(rows, cond):
     """observed vs expected fails among rows whose predecessor satisfies cond; expectation from same-class rows whose predecessor does not."""
     base = defaultdict(lambda: [0, 0])

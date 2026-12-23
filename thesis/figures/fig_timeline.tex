@@ -1,0 +1,51 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[fig,x=1cm,y=1cm,
+  stage/.style={draw,minimum height=7mm,inner sep=1pt},
+  event/.style={font=\scriptsize,inner sep=1pt}]
+  \foreach \y/\campaign in {0/Idle,-1.45/During} {
+    \node[anchor=east] at (0,\y) {\textbf{\campaign}};
+    \node[stage,minimum width=21mm] at (1.2,\y) {Check burst};
+    \node[stage,minimum width=37mm,fill=gray!12] at (5.15,\y) {Main burst};
+    \node[stage,dashed,minimum width=27mm] at (9.4,\y) {Post-check burst};
+    \draw[->] (2.25,\y) -- (3.3,\y);
+    \draw[->] (7,\y) -- (8.05,\y);
+  }
+  \node[event,anchor=south] at (2.77,0.68) {Upset before the burst};
+  \draw[->] (2.77,0.68) -- (2.77,0.05);
+  \node[event,anchor=south] at (5.15,-0.79) {Upset scheduled within the burst};
+  \draw[->] (5.15,-0.79) -- (5.15,-1.1);
+  \draw[gray] (-2.85,-2.2) -- (12.35,-2.2);
+  \node[anchor=west] at (-2.95,-2.6) {\textbf{One complete burst}};
+  % Widths to scale, 3.8 cm = 1286 us: means of the 4,096 golden vectors
+  % (S 778.9 us, V and N 94.9 us) and 105.8 us of firmware per operation,
+  % drawn half before and half after it.
+  \foreach \i in {0,1,2,3} {
+    \begin{scope}[shift={({-2.85+3.8*\i},-4.1)}]
+      \node at (1.9,0.86) {Vector \the\numexpr\i+1\relax};
+      \fill[gray!35] (0,0) rectangle (3.8,0.6);
+      \foreach \x/\w/\op in {0.156/2.301/S,2.770/0.280/V,3.363/0.280/N} {
+        \draw[fill=white] (\x,0) rectangle ++(\w,0.6);
+        \node[font=\scriptsize,inner sep=0pt] at (\x+0.5*\w,0.3) {\op};
+      }
+    \end{scope}
+  }
+  \draw (-2.85,-4.1) rectangle (12.35,-3.5);
+  \foreach \i in {0,1,2,3,4} \draw ({-2.85+3.8*\i},-3.5) -- ++(0,0.4);
+  \filldraw[fill=gray!35] (0,-4.72) rectangle ++(0.32,0.25);
+  \node[anchor=west,font=\scriptsize] at (0.4,-4.595) {Firmware activity};
+  \draw[dashed] (5.6,-4.72) rectangle ++(0.43,0.25);
+  \node[anchor=west,font=\scriptsize] at (6.1,-4.595) {Conditional burst};
+\end{tikzpicture}
+\caption[Sequence of a trial at the two injection timings]{Sequence of a trial
+for injections before a burst (\emph{Idle}) and during a burst
+(\emph{During}). Each burst contains four repetitions of
+signing (S), verification of a valid signature (V), and verification of a
+modified signature (N). Firmware activity separates the operations. The
+post-check burst is performed when the main burst completes without a hang
+or system crash. The restoration procedure depends on the resource class
+(Table~\ref{tab:repair}). The upper part is schematic. The lower part is drawn
+to scale using the mean operation times of the input pool and the estimated
+firmware time. The actual signing time varies with the inputs.}
+\label{fig:timeline}
+\end{figure}

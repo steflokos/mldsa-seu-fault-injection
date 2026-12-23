@@ -1,0 +1,60 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+% One extra line, so that the abstract stays on a single page.
+\enlargethispage{\baselineskip}
+
+This thesis examines how often a single-bit upset disrupts signing or
+verification in a hardware implementation of the Module-Lattice-Based
+Digital Signature Algorithm \mbox{(ML-DSA)}. An open-source ML-DSA-44
+accelerator was adapted for a Kintex UltraScale field-programmable gate
+array (FPGA) and integrated into a system on chip (SoC) built around the
+MicroBlaze~V processor. Its interfaces were revised to follow the signing
+and verification functions of Federal Information Processing Standard
+(FIPS)~204. The revised accelerator formats each message with its context
+string, computes the message representative on chip, and supports both
+deterministic and hedged signing. Its outputs matched those of an
+independent reference implementation.
+
+Two fault-injection campaigns produced 76{,}225 valid single-bit
+injections, introduced either before a burst of twelve operations or at a
+time scheduled within it. An injection counted as a failure if an operation
+produced an unexpected result or failed to complete.
+
+The sample size for each resource class was determined with the equation
+of Leveugle et al.\ for a margin of error of one percentage point at 95\%
+confidence. Wilson intervals at the same confidence level were calculated
+for the failure fraction of each class over all valid injections. The two
+timings were compared using McNemar's test on 37{,}808 pairs of injections
+with matching target bits and inputs.
+
+Essential configuration bits, stored in configuration random-access memory
+(CRAM), had the highest failure fraction at both timings. In the paired comparison, 40.26\% of
+injections into these bits before a burst caused a failure, compared with
+39.27\% of injections during a burst. The paired failure fraction rose for
+all three classes of application RAM (ARAM), from 8.54\% to
+9.66\% for flip-flops, from 1.39\% to 1.87\% for block RAM (BRAM), and
+from 0\% to 0.26\% for lookup-table RAM (LUTRAM). The differences were
+statistically significant for all four classes.
+
+The measured failure fractions were combined with published radiation
+data to estimate failure rates at sea level, at flight altitude, in the
+low Earth orbit of the International Space Station (ISS), and in
+geostationary Earth orbit (GEO). The FPGA estimate covers essential CRAM
+bits and BRAM, the two classes with available vendor upset
+data. At sea level, it was about 600 failures in time (FIT) for high-energy
+neutrons, or 490 to 710\,FIT within the vendor's cross-section
+uncertainty, with CRAM accounting for about 99\%. For one device serving
+consecutive bursts, the estimated mean time to the first failure was 189 years at sea level, 138 days at flight
+altitude, 61 days in the ISS orbit, and 7.2 days in GEO. The orbital
+values are order-of-magnitude estimates.
+
+The accelerator was also modeled as a hypothetical application-specific
+integrated circuit (ASIC), which has no CRAM. Assuming equal upset
+susceptibility for flip-flops and static RAM, its estimated sea-level failure
+rate was 0.94--7.35\,FIT at 20\,nm and 0.21--1.63\,FIT at 16\,nm, depending on
+memory implementation and duty cycle.
+
+Control registers in first-in, first-out (FIFO) buffers made up about 9\%
+of the sampled flip-flops but accounted for most of their failures at both
+timings. Seven protection measures are proposed as future work, including
+verification of each signature before release.

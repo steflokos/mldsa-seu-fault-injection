@@ -1,0 +1,1076 @@
+\chapter{Evaluation}
+\label{chap:evaluation}
+
+\section{Resource Utilization}
+\label{sec:resource-utilization}
+
+This section compares the resources used by the original and revised
+accelerators. It then examines four builds of the complete system to
+assess the overhead of the fault-injection setup.
+
+\subsection{Resource Use of the Original and Revised Accelerators}
+\label{sec:resource-comparison}
+
+Table~\ref{tab:resource-utilization} compares the two accelerators after
+out-of-context synthesis in Vivado. Both versions targeted the XCKU040 at
+200\,MHz with the same synthesis settings. The comparison includes both the
+interface changes and the revised FIFO depths
+(Table~\ref{tab:integration-changes}).
+
+\begin{table}[htbp]
+\centering
+\caption[Post-synthesis utilization of the two accelerators]{Post-synthesis
+resource utilization and timing for the XCKU040 with a 200\,MHz clock target.
+Percentages refer to the available resources in Table~\ref{tab:device}.
+One 36\,Kb BRAM counts as two BRAM\_18K units.}
+\label{tab:resource-utilization}
+\begin{tabular}{lrr}
+\toprule
+ & Original & Revised \\
+\midrule
+LUT                    & 168{,}762 (69.6\%) & 182{,}968 (75.5\%) \\
+Flip-flops             & 150{,}073 (31.0\%) & 163{,}707 (33.8\%) \\
+DSP                    & 804 (41.9\%)       & 808 (42.1\%) \\
+BRAM\_18K              & 601 (50.1\%)       & 312 (26.0\%) \\
+Worst negative slack   & 1.019\,ns          & 1.088\,ns \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Compared with the original, the revised accelerator uses 14{,}206 more
+LUTs (8.4\%), 13{,}634 more flip-flops (9.1\%), and four more DSP blocks.
+It uses 289 fewer 18\,Kb BRAMs. LUTs have the highest utilization
+of the four resources, at 75.5\% of device capacity.
+Table~\ref{tab:resource-blocks} shows the changes by block.
+
+\begin{table}[htbp]
+\centering
+\caption[Change in resource use by block]{Change in post-synthesis resource
+use by block, calculated as revised minus original. The signing row includes
+the new SHAKE256 instance.}
+\label{tab:resource-blocks}
+\begin{tabular}{lrrrr}
+\toprule
+Block & LUT & Flip-flops & DSP & BRAM\_18K \\
+\midrule
+Signing (\texttt{k\_sign})            & +13{,}807 & +12{,}110 & +4 & $-$103 \\
+\quad of which SHAKE256 for $\mu$    & +10{,}140 & +10{,}540 & +4 & 0 \\
+Verification (\texttt{k\_verify})     & $-$852    & $-$55     & 0  & $-$188 \\
+AXI master adapters (5 to 7)          & +1{,}203  & +1{,}498  & 0  & +2 \\
+Control interface and glue            & +48       & +81       & 0  & 0 \\
+\midrule
+Total                                 & +14{,}206 & +13{,}634 & +4 & $-$289 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Logic.} The largest addition is the SHAKE256 instance that
+computes the message representative $\mu$ in the signing kernel
+(Section~\ref{sec:fips-sign-mu}). It uses 10{,}140 LUTs, 10{,}540 flip-flops,
+and all four additional DSP blocks. The verification kernel already computed
+$\mu$ and now uses the formatted message $M'$. Increasing the number of AXI
+master adapters from five to seven raised their combined resource use by
+1{,}203 LUTs and 1{,}498 flip-flops.
+
+\paragraph{BRAM.} Resizing the FIFOs saved 295 blocks of 18\,Kb each,
+105 in the signing kernel and 190 in the verification kernel. The streams carrying
+the message and the input to SHAKE256 required four additional blocks
+across the two kernels. The two new AXI adapters used two more blocks.
+The total therefore fell from 601 to 312.
+
+\paragraph{Performance.} In the golden run over 4{,}096 input vectors
+at 100\,MHz (Section~\ref{sec:fi-observation}), the firmware measured
+9{,}486 to 9{,}488 cycles (approximately 0.095\,ms) per verification.
+Signing took 16{,}836 to 585{,}338 cycles (0.17 to 5.85\,ms), with a median
+of approximately 54{,}200 cycles (0.54\,ms). Signing time varies with the
+number of iterations of the signing loop (Section~\ref{sec:mldsa-sign-verify}).
+The longest signing time was measured for an input that required 33 iterations
+in the reference implementation.
+
+\subsection{System Builds}
+\label{sec:soc-utilization}
+
+All four builds used the revised accelerator and the implementation flow
+described in Section~\ref{sec:platform-flow}. Each successive build retained
+the features of the preceding build.
+
+\begin{description}
+  \item[Baseline] The system included the accelerator, the processor and its
+  local memory, seven mailboxes, the interconnect, the UART, the interrupt
+  controller, and the clock and reset logic (Section~\ref{sec:platform-architecture}).
+  \item[WDT] This build added the watchdog timer.
+  \item[WDT + region] An exclusive placement constraint reserved one clock
+  region for the processor subsystem (Section~\ref{sec:impl-isolation}).
+  \item[FI] The final build added the clock gate and the BRAM hold
+  registers (Sections~\ref{sec:impl-clock-gate} and~\ref{sec:impl-hold-pass}).
+  Both fault-injection campaigns used this build.
+\end{description}
+
+Table~\ref{tab:soc-utilization} compares the four builds. All four met the
+100\,MHz timing constraint with no failing setup or hold endpoints.
+
+\begin{table}[htbp]
+\centering
+\caption[Comparison of the four system builds]{Resource use after placement,
+timing after routing, and essential configuration bits for the four XCKU040
+builds at 100\,MHz. Vivado assigned medium confidence to its vectorless
+power estimates. The lower rows show the change from the preceding build.}
+\label{tab:soc-utilization}
+\label{tab:build-cost}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & Baseline & WDT & WDT + region & FI \\
+\midrule
+CLB LUTs                           & 179{,}482 (74.0\%) & 179{,}653 (74.1\%) &
+179{,}604 (74.1\%) & 179{,}818 (74.2\%) \\
+\quad as distributed RAM           & 20{,}232 & 20{,}232 & 20{,}232 & 20{,}232
+\\
+\quad as shift register            & 5{,}845 & 5{,}845 & 5{,}845 & 5{,}845 \\
+CLB registers (flip-flops)         & 166{,}288 (34.3\%) & 166{,}464 (34.3\%) &
+166{,}464 (34.3\%) & 174{,}191 (35.9\%) \\
+BRAM\_18K                          & 357 (29.8\%) & 357 (29.8\%) & 357 (29.8\%)
+& 357 (29.8\%) \\
+DSP                                & 812 (42.3\%) & 812 (42.3\%) & 812 (42.3\%)
+& 812 (42.3\%) \\
+Unique control sets                & 5{,}002 & 5{,}019 & 5{,}019 & 5{,}321 \\
+Worst negative slack               & +0.519\,ns & +0.385\,ns & +0.376\,ns &
++0.542\,ns \\
+Worst hold slack                   & +0.028\,ns & +0.029\,ns & +0.029\,ns &
++0.029\,ns \\
+Essential configuration bits       & 47{,}509{,}999 & 47{,}405{,}553 &
+47{,}450{,}624 & 47{,}974{,}744 \\
+\quad \begin{tabular}[t]{@{}l@{}}share of positions in the\\essential-bits file\end{tabular}
+                                   & 46.1\% & 46.0\% & 46.0\% & 46.6\% \\
+Total on-chip power (W)            & 4.683 & 4.697 & 4.655 & 4.692 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Change from the build to the left}} \\
+CLB LUTs                           & & +171 & $-$49 & +214 \\
+CLB registers (flip-flops)         & & +176 & 0 & +7{,}727 \\
+Unique control sets                & & +17 & 0 & +302 \\
+Essential configuration bits       & & $-$104{,}446 & +45{,}071 & +524{,}120 \\
+Total on-chip power (W)            & & +0.014 & $-$0.042 & +0.037 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The FI build used 336 more LUTs and 7{,}903 more flip-flops than the
+Baseline. Almost all of the additional flip-flops belong to the BRAM hold pass
+(Section~\ref{sec:impl-hold-pass}). The estimated power differed by less than
+1\% between the four builds.
+
+The complete FI system used fewer LUTs after placement than the accelerator
+alone after synthesis (Table~\ref{tab:resource-utilization}). This is possible
+because the implementation tools optimize the netlist further. For example, two
+16-bit shift registers can share one LUT, so the 10{,}464 shift registers of
+the FI build occupied only 5{,}845 LUTs.
+
+The number of essential configuration bits depends not only on the logic but
+also on its placement and routing. The first three builds contained almost the
+same logic, and their numbers of essential bits differed by at most 104{,}446
+(0.2\%). The FI build had 524{,}120 more essential bits (1.1\%) than the
+WDT + region build. This increase is about five times as large and is
+consistent with the added hardware, mainly the 7{,}718 flip-flops of the hold
+pass and their routing.
+
+\section{Fault Space of the FI Build}
+\label{sec:fault-space}
+
+Table~\ref{tab:region-shares} shows how the four target populations were
+obtained for the FI build. The injection region comprises the 19 clock
+regions outside the processor region (Section~\ref{sec:fi-scope}).
+The essential-bits file covers 103{,}048{,}736 bit positions, of which Vivado
+classified 47{,}974{,}744 (46.6\%) as essential.
+
+Some positions that hold application state are also listed as essential. In the
+target populations, each position belongs to only one class. Together, they
+contain 52{,}324{,}453 eligible bit positions.
+
+\begin{table}[htbp]
+\centering
+\caption[Target populations of the FI build]{Bit positions in the FI build.
+The host applied the exclusions described in Section~\ref{sec:fi-model}
+to the injection region to obtain the target populations. LUTRAM and BRAM
+counts include every bit of the allocated LUTs and BRAMs.}
+\label{tab:region-shares}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Class & Whole design & \shortstack{Injection\\region} & \shortstack{Target\\population} \\
+\midrule
+Essential configuration bits        & 47{,}974{,}744 & 46{,}628{,}441 & 44{,}770{,}068 \\
+Flip-flops and BRAM output latches  & 180{,}280 & 175{,}814 & 163{,}153 \\
+LUTRAM contents                     & 1{,}668{,}928  & 1{,}658{,}880 &
+1{,}658{,}880 \\
+BRAM contents                       & 6{,}580{,}224  & 5{,}732{,}352 &
+5{,}732{,}352 \\
+\midrule
+Total eligible positions            & & & 52{,}324{,}453 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Of the 46{,}628{,}441 essential positions in the injection region, the host
+excluded 175{,}814 flip-flop and latch positions, 1{,}658{,}880 LUTRAM
+positions, and 23{,}679 positions in the three middle words
+of the configuration frames. This left 44{,}770{,}068 eligible configuration bits.
+
+Of the 175{,}814 flip-flop and latch positions in the region, 5{,}501 were
+BRAM output latches and 7{,}160 were registers of the BRAM hold pass. The other
+558 registers of the hold pass (Section~\ref{sec:impl-hold-pass}) are located in
+the processor region. Excluding the latches and hold-pass registers left
+163{,}153 flip-flops. All LUTRAM and BRAM bits remained eligible.
+
+LUTs and BRAMs are allocated as whole blocks, so the design may leave some of
+their bits unused. The LUTRAM and BRAM counts include these unused bits. For
+example, a 32-bit FIFO with 1{,}024 words uses 32{,}768 of the 36{,}864 bits of
+its BRAM. An upset in an unused bit cannot cause a failure, so including these
+bits lowers the measured VF. It does not affect the estimated failure rate,
+because the model multiplies this VF by the same number of bits.
+
+\section{Fault-Injection Campaigns}
+\label{sec:fi-results}
+
+Both campaigns used the FI build and SK-RAFT 1.0.11. The idle campaign
+ran first, with each injection made before the main burst. In the second
+campaign, the host scheduled the clock stop at a random point within the
+estimated burst duration (Section~\ref{sec:fi-timing}). Each campaign
+was completed in one session (Table~\ref{tab:fi-campaigns}).
+
+An earlier campaign with injections during bursts was discarded because
+about 12.5\% of its clock stops occurred after the burst had ended. The
+schedule was corrected (Section~\ref{sec:fi-timing}), and the entire campaign
+was repeated.
+
+The platform passed the qualification tests that preceded each campaign, and no
+workload failure occurred in the 4{,}096 control trials
+(Section~\ref{sec:fi-control}). In both campaigns, every preliminary check
+burst passed on the first attempt. No injection failed because of a tool or
+communication error, and no system crash occurred.
+
+\begin{table}[htbp]
+\centering
+\caption[Campaign totals and recovery outcomes]{Campaign totals and recovery
+outcomes. Session duration includes recovery and excludes initial FPGA
+programming. The recovery rows classify trials requiring recovery by the
+last step performed (Section~\ref{sec:fi-recovery}). Routine resets
+before trials are excluded.}
+\label{tab:fi-campaigns}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Idle & During \\
+\midrule
+Trials attempted                & 37{,}843 & 38{,}451 \\
+Excluded and replaced           & 34 & 35 \\
+Valid trials                    & 37{,}809 & 38{,}416 \\
+Session duration                & 4\,h 13\,min & 3\,h 46\,min \\
+Mean time per attempted trial   & 0.40\,s & 0.35\,s \\
+\midrule
+Recovery by reset               & 1{,}915 & 1{,}997 \\
+Recovery by column rewrite      & 19 & 19 \\
+Recovery by reprogramming       & 2 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In both campaigns, readback showed additional changes in the inspected
+column for the same 34 essential configuration bits. The additional changes
+were in frames that hold LUT contents, in the same word as the target bit. One
+possible explanation is that the target bit controls the operating mode of the
+LUT. These trials fell outside the single-bit fault model
+(Section~\ref{sec:fi-model}). In the repeated campaign, one additional
+BRAM trial was excluded because the clock stopped after the burst ended.
+The host replaced each excluded trial with another trial from the same
+class. This left 76{,}225 valid trials.
+
+Excluding these 34 configuration trials has almost no effect on the results. In
+each campaign, 13 of them produced a failure, and including all 34 would change
+the strict VF for essential configuration bits by less than 0.01 percentage
+points.
+
+\section{Fault-Injection Results}
+\label{sec:fi-outcomes-all}
+
+\subsection{Outcomes per Class and Kernel}
+\label{sec:fi-results-classes}
+
+Table~\ref{tab:fi-outcomes} reports the outcomes of all valid trials by
+resource class and timing. Each trial contributes at most one failure. The
+strict VF counts SDCs, DUEs, and latent outcomes. All recorded DUEs were hangs.
+The lenient VF does not count a trial as a failure if the only errors are
+signatures that differ from the expected ones and the first of them is still
+valid (Section~\ref{sec:fi-outcomes}).
+
+Essential configuration bits had the highest observed strict VF at both
+timings, 40.26\% before a burst and 39.26\% during a burst
+(Figure~\ref{fig:vf}). SDCs accounted for approximately three quarters
+of these failures. The strict VFs for flip-flops were 8.54\% and 9.77\%,
+respectively. For BRAM contents, the corresponding values were 1.39\% and
+1.87\%. For LUTRAM, none of the 9{,}549 trials with injections before a
+burst failed, compared with 25 of the 9{,}604 trials with injections during
+a burst (0.26\%).
+
+\begin{table}[!htbp]
+\centering
+\caption[Trial outcomes by resource class and timing]{Trial outcomes by
+resource class and timing. Indented rows divide flip-flops by module and
+BRAM contents by use. ``Other'' includes the bus interfaces, control interface,
+and top-level registers.
+Both VFs are percentages. The range in parentheses is
+the 95\% Wilson interval of the strict VF. Where no failure was observed, the
+single value in parentheses is the approximate one-sided 95\% upper bound
+(Section~\ref{sec:fi-statistics}).}
+\label{tab:fi-outcomes}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrr@{\hspace{12pt}}rr@{}}
+\toprule
+Class & Timing & \shortstack{Valid\\trials} & Masked & SDC & DUE & Latent & VF strict & VF lenient
+\\
+\midrule
+Essential bits         & idle   & 9{,}602 & 5{,}736 & 2{,}933 & 930 & 3
+& 40.26 (39.29--41.25) & 36.66 \\
+                       & during & 9{,}604 & 5{,}833 & 2{,}851 & 909 & 11
+& 39.26 (38.29--40.25) & 35.88 \\
+\addlinespace
+Flip-flops             & idle   & 9{,}070 & 8{,}295 & 390     & 385 & 0
+& 8.54 (7.99--9.14)    & 8.26 \\
+                       & during & 9{,}604 & 8{,}666 & 478     & 446 & 14
+& 9.77 (9.19--10.38)   & 9.30 \\
+\quad signing kernel   & idle   & 5{,}546 & 5{,}043 & 193     & 310 & 0
+& 9.07 (8.34--9.85)    & 8.62 \\
+                       & during & 5{,}875 & 5{,}255 & 247     & 363 & 10
+& 10.55 (9.79--11.36)  & 9.84 \\
+\quad verification kernel & idle & 3{,}175 & 2{,}928 & 191    & 56  & 0
+& 7.78 (6.90--8.76)    & 7.78 \\
+                       & during & 3{,}367 & 3{,}078 & 220     & 65  & 4
+& 8.58 (7.68--9.58)    & 8.58 \\
+\quad other            & idle   & 349     & 324     & 6       & 19  & 0
+& 7.16 (4.90--10.36)   & 6.88 \\
+                       & during & 362     & 333     & 11      & 18  & 0
+& 8.01 (5.64--11.27)   & 7.18 \\
+\addlinespace
+LUTRAM contents        & idle   & 9{,}549 & 9{,}549 & 0       & 0   & 0
+& 0 (0.031)         & 0 \\
+                       & during & 9{,}604 & 9{,}579 & 25      & 0   & 0
+& 0.26 (0.18--0.38)    & 0.16 \\
+\addlinespace
+BRAM contents          & idle   & 9{,}588 & 9{,}455 & 56      & 77  & 0
+& 1.39 (1.17--1.64)    & 1.39 \\
+                       & during & 9{,}604 & 9{,}424 & 104     & 76  & 0
+& 1.87 (1.62--2.17)    & 1.60 \\
+\quad twiddle tables & idle & 2{,}772 & 2{,}639 & 56 & 77 & 0
+& 4.80 (4.06--5.66)    & 4.80 \\
+                       & during & 2{,}778 & 2{,}645 & 57      & 76  & 0
+& 4.79 (4.05--5.65)    & 4.79 \\
+\quad FIFOs and arrays & idle  & 6{,}816 & 6{,}816 & 0       & 0   & 0
+& 0 (0.044)         & 0 \\
+                       & during & 6{,}826 & 6{,}779 & 47      & 0   & 0
+& 0.69 (0.52--0.91)    & 0.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{figures/fig_vf}
+
+\paragraph{Essential configuration bits.}
+Three trials with injections before a burst and 11 with injections during a
+burst produced latent outcomes. In all 14 cases, a reset restored correct
+operation.
+
+\begin{samepage}
+AMD reports a typical device vulnerability factor of 5\% and a worst-case
+value of 10\% for CRAM~\cite{ug116}
+(Section~\ref{sec:application-error-rate}). For comparison, the strict VF
+for injections into eligible essential bits before a burst is multiplied by
+the share of these bits in the essential-bits file
+(Section~\ref{sec:fault-space}):
+\[
+  \frac{3{,}866}{9{,}602}
+  \times \frac{44{,}770{,}068}{103{,}048{,}736}
+  \approx 0.1749 = 17.49\% .
+\]
+The eligible essential bits alone therefore contribute an estimated
+17.49 percentage points to the device vulnerability factor, which exceeds AMD's
+worst-case value.
+\par\end{samepage}
+
+This value depends on the total number of bits used for comparison. The
+essential-bits file covers 103{,}048{,}736 positions, whereas the whole
+configuration array has 128{,}038{,}080 bits (Table~\ref{tab:device}). The
+difference closely matches the size of the frames that hold BRAM contents.
+Relative to the whole array, the contribution is 14.08\%. Under the lenient
+criterion, the two values are 15.93\% and 12.82\%, respectively. All four values
+exceed AMD's worst-case value of 10\%, although AMD may count different bits or
+define a failure differently.
+
+AMD attributes its low values mainly to the routing resources that a design leaves
+unused~\cite{ug116}. The FI build is large. It uses about three quarters of the
+LUTs, and 46.6\% of the positions in the essential-bits file are essential. In
+addition, the strict criterion counts every incorrect output as a failure. Both
+may contribute to the higher values.
+
+\paragraph{Flip-flops.}
+\label{sec:fi-results-modules}
+Table~\ref{tab:fi-outcomes} groups flip-flop trials by the module containing
+the target register. In the idle campaign, hangs outnumbered SDCs in the
+signing kernel (310 versus 193), while SDCs outnumbered hangs in the
+verification kernel (191 versus 56). The pattern held for both timings.
+
+Across both campaigns, 1{,}645 trials involving flip-flops in the two kernels
+failed in the main burst. In all but one, the first failure was observed
+in an operation of the kernel containing the target register
+(Section~\ref{sec:fi-reach}). 
+
+\paragraph{BRAM and LUTRAM contents.}
+In the idle campaign, all 133 BRAM failures occurred in the twiddle tables.
+The observed failure fractions were 4.55\% (95\% Wilson interval 3.66--5.65\%)
+for the forward NTT tables and 5.19\% (4.01--6.70\%) for the inverse
+NTT tables. For BRAM FIFOs and working arrays, no injection before a burst
+caused a failure in 6{,}816 trials. Injections during bursts caused 47
+failures in 6{,}826 trials (0.69\%).
+
+\paragraph{Transient and persistent SDCs.}
+Table~\ref{tab:sdc-pattern} divides the SDCs according to the definition in
+Section~\ref{sec:fi-outcomes}. In the idle campaign, most SDCs were persistent.
+The upset was present from the start, and the same type of operation
+kept failing. Fewer SDCs persisted after injections during bursts.
+Late injections leave fewer opportunities for a failure to recur, and
+a single failure on the last vector counts as transient. All failures
+in LUTRAM, BRAM FIFOs, and working arrays were transient.
+
+Of the 3{,}379 SDCs in the idle campaign, 259 (7.7\%) first appeared after
+the first vector and would have escaped a single-vector test
+(Section~\ref{sec:fi-observation}).
+
+\begin{table}[htbp]
+\centering
+\caption[Persistent and transient SDCs by resource class]{Persistent and
+transient SDCs by resource class and timing. Percentages give the persistent
+share of the SDCs in each class.}
+\label{tab:sdc-pattern}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Idle timing} & \multicolumn{3}{c}{During a burst} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Class & SDC & Persistent & Transient & SDC & Persistent & Transient \\
+\midrule
+Essential bits  & 2{,}933 & 2{,}561 (87.3\%) & 372 & 2{,}851 & 2{,}073 (72.7\%) & 778 \\
+Flip-flops      & 390     & 361 (92.6\%)     & 29  & 478     & 297 (62.1\%)     & 181 \\
+LUTRAM contents & 0       & --               & --  & 25      & 0 (0\%)          & 25  \\
+BRAM contents   & 56      & 56 (100\%)       & 0   & 104     & 46 (44.2\%)      & 58  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Strict and lenient VFs.}
+In the idle campaign, the strict criterion counted 3{,}866 failures in
+9{,}602 valid trials targeting essential configuration bits. In 346 cases,
+the only
+errors were signatures that differed from the expected ones, and the first of
+them was still valid. The lenient criterion does not count these trials as
+failures, which reduces the VF from 40.26\% to 36.66\%.
+
+In 319 of the 346 trials, more than one signature differed from the expected
+result, but only the first was retained for verification
+(Section~\ref{sec:fi-outcomes}). A later signature could have been invalid. If
+all signatures had been verified, the lenient VF would therefore lie between
+36.66\% (all of them valid) and 39.98\% (an invalid signature in each of the 319
+trials).
+
+\paragraph{Verification of modified signatures.}
+No modified signature was accepted in any of the 76{,}225 valid trials. This is
+important, because an incorrect acceptance would allow an invalid signature to
+pass as authentic. The observation applies to the modified signatures used in
+the experiment, each with one inverted bit (Section~\ref{sec:fi-observation}).
+It is not an error probability per verification, because not every verification
+was exposed to an upset.
+
+\subsection{Results of the Paired Comparison}
+\label{sec:fi-results-paired}
+
+Both campaigns selected target bits from the same random sequence. Almost
+every bit tested before a burst was also tested during a burst with the same
+input vectors (Section~\ref{sec:fi-paired}). This gives 37{,}808 pairs.
+
+The campaign with injections during bursts was slightly larger because its
+sample size was calculated without the finite-population correction
+(Section~\ref{sec:fi-statistics}). It contains 608 trials without a match
+in the idle campaign, including 534 flip-flop trials. One BRAM trial in the
+idle campaign also lacks a match because the corresponding trial in the
+other campaign was excluded (Section~\ref{sec:fi-results}).
+
+These 609 trials are included in Table~\ref{tab:fi-outcomes} but not in the
+paired comparison in Table~\ref{tab:fi-paired}, so the values in the two tables
+can differ slightly. For example, the flip-flop VF during bursts was 9.77\%
+across all 9{,}604 valid trials and 9.66\% across the 9{,}070 paired trials.
+
+\begin{table}[htbp]
+\centering
+\caption[Paired comparison of the two timing conditions]{Paired outcomes
+under the strict criterion. The counts $a$, $b$, and $c$ give the pairs
+that failed at both timings, only for injections before a burst, and only
+for injections during a burst, respectively. Failure fractions are percentages.
+Differences (\emph{During} minus \emph{Idle}) are in percentage points.
+They are calculated from
+counts, so they may differ from the differences of the rounded fractions.
+The final column gives the two-sided mid-$p$ value from McNemar's test.
+Indented rows show exploratory comparisons by register role
+(Section~\ref{sec:attribution}) and BRAM contents.}
+\label{tab:fi-paired}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Class & Pairs & $a$ & $b$ & $c$ & $\hat f^{\mathrm{idle}}$ &
+$\hat f^{\mathrm{during}}$ & Difference & $p$ \\
+\midrule
+Essential bits         & 9{,}602 & 3{,}758 & 108 & 13  &
+40.26 & 39.27 & $-0.99$ & $5\times10^{-20}$ \\
+Flip-flops             & 9{,}070 & 757     & 18  & 119 &
+8.54  & 9.66  & $+1.11$ & $1\times10^{-19}$ \\
+\quad datapath and loop state & 7{,}305 & 29 & 6 & 101 &
+0.48  & 1.78  & $+1.30$ & $1\times10^{-23}$ \\
+\quad other roles      & 1{,}765 & 728     & 12  & 18  &
+41.93 & 42.27 & $+0.34$ & 0.28 \\
+LUTRAM contents        & 9{,}549 & 0       & 0   & 25  &
+0     & 0.26  & $+0.26$ & $3\times10^{-8}$ \\
+BRAM contents          & 9{,}587 & 132     & 1   & 47  &
+1.39  & 1.87  & $+0.48$ & $2\times10^{-13}$ \\
+\quad twiddle tables & 2{,}771 & 132 & 1  & 0   &
+4.80  & 4.76  & $-0.04$ & 0.50 \\
+\quad FIFOs and arrays & 6{,}816 & 0       & 0   & 47  &
+0     & 0.69  & $+0.69$ & $7\times10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The direction of the difference varied by resource class. For essential configuration bits, 108 pairs
+failed only when the injection preceded the burst and 13 only when it
+occurred during the burst. The paired failure fraction was therefore
+0.99 percentage points lower for injections during bursts. For flip-flops,
+the counts were 18 and 119, respectively, and the fraction rose by
+1.11 percentage points.
+The increases for LUTRAM and BRAM contents were 0.26 and 0.48
+percentage points, respectively.
+
+The difference between the two timings is statistically significant in all four
+classes according to McNemar's mid-$p$ test (Section~\ref{sec:fi-paired}).
+
+\paragraph{Explanation of the differences.}
+The direction of the difference depends on how long an upset remains in the
+circuit.
+
+An upset in an essential configuration bit remains until the configuration is
+restored. If it is present before the burst, it can affect all twelve
+operations. If it occurs during the burst, the operations that have already
+finished are not affected, so there are fewer operations in which it can cause a
+failure. The results are consistent with this effect. Among the bits that
+caused a failure in the idle campaign, 98\% (2{,}515 of 2{,}560) also
+caused a failure when the injection was
+scheduled in the first 40\% of the estimated burst duration, but only 90\%
+(265 of 296) when it was scheduled after 60\%. The second group is smaller
+because the schedule leaves a margin at the end of each burst
+(Section~\ref{sec:fi-timing}). This effect could explain the lower failure
+fraction during bursts.
+
+The opposite pattern was observed for temporary data in application memory.
+Before a burst,
+an upset usually affects a value that is overwritten before it is used. During a
+burst, the same bit can hold a value that the accelerator still needs. The
+exploratory comparisons in Table~\ref{tab:fi-paired} support this explanation.
+\begin{itemize}
+  \item \emph{Flip-flops.} The increase was concentrated in datapath and
+  loop-state registers, whose failure fraction rose from 0.48\% to 1.78\%. For
+  the other register roles, the difference of 0.34 percentage points was not
+  significant ($p=0.28$).
+
+  \item \emph{BRAM and LUTRAM contents.} All 47 failures in BRAM FIFOs and
+  working arrays and all 25 failures in LUTRAM occurred during bursts. The
+  twiddle tables hold constants that are never overwritten, so the timing made
+  almost no difference. Of the 133 matched table bits that failed at either
+  timing, 132 failed at both ($p=0.50$).
+\end{itemize}
+
+\paragraph{Control tests.}
+Injecting an upset during a burst requires stopping the clock while the
+workload is running. The
+control tests described in Section~\ref{sec:fi-control} examined whether this
+procedure could itself cause failures. In 3{,}046 cases, the clock stop was
+scheduled during a burst and no upset was injected. In another 3{,}200 cases, a
+bit was flipped during the stop and restored to its original value before
+execution resumed. No workload failure occurred in any of these 6{,}246 cases.
+The experimental procedure itself is therefore unlikely to explain the
+differences between the two campaigns.
+
+\subsection{Estimated FPGA Failure Rates}
+\label{sec:fi-results-rates}
+
+The estimates combine the strict VFs measured in the two campaigns with
+the upset rates for each environment (Section~\ref{sec:fi-failure-rate}).
+The main calculation includes essential configuration bits and BRAM contents.
+The contributions of flip-flops and LUTRAM contents are examined separately.
+
+\paragraph{Contribution of each resource class.}
+Table~\ref{tab:fi-weight} compares the four classes by multiplying the
+number of eligible bits in each class by its measured VF at each timing.
+If all bits had the same upset rate, each class would contribute to the
+failure rate in proportion to this product (Equation~\eqref{eq:app-rate}).
+Essential configuration bits account for 85.6\% of the eligible bits and
+99.3--99.5\% of the weighted total.
+
+\begin{table}[htbp]
+\centering
+\caption[Eligible bits and VF-weighted bit counts by resource class]{Eligible
+bits $N_c$ (Table~\ref{tab:region-shares}) and their products with the
+unrounded strict VFs $\hat f_c$ (Table~\ref{tab:fi-outcomes}). Each weighted share
+is the fraction of the total $N_c \hat f_c$ at the corresponding timing.}
+\label{tab:fi-weight}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Bits} & \multicolumn{3}{c}{Idle timing} & \multicolumn{3}{c}{During a burst} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Class & Number & Share & VF (\%) & $N_c \hat f_c$ & Share & VF (\%) & $N_c \hat f_c$ & Share \\
+\midrule
+Essential bits    & 44{,}770{,}068 & 85.56\% & 40.26 & 18{,}025{,}524 & 99.48\% & 39.26 & 17{,}578{,}918 & 99.28\% \\
+Flip-flops        & 163{,}153      & 0.31\%  & 8.54  & 13{,}941       & 0.08\%  & 9.77  & 15{,}935       & 0.09\%  \\
+LUTRAM contents   & 1{,}658{,}880  & 3.17\%  & 0     & 0              & 0\%     & 0.26  & 4{,}318        & 0.02\%  \\
+BRAM contents     & 5{,}732{,}352  & 10.96\% & 1.39  & 79{,}516       & 0.44\%  & 1.87  & 107{,}437      & 0.61\%  \\
+\midrule
+Total             & 52{,}324{,}453 & 100\%   &       & 18{,}118{,}981 & 100\%   &       & 17{,}706{,}608 & 100\%   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Upset rates.}
+Table~\ref{tab:upset-rate} gives the estimated upset rates of the eligible bits
+in Table~\ref{tab:region-shares}. The terrestrial estimates use the vendor's
+neutron cross-sections~\cite{ug116} and a sea-level flux of
+13\,n/cm$^2$/h~\cite{jesd89b,maillard2015neutron}.
+Section~\ref{sec:radiation-environments} describes the altitude factor and the
+orbital rates.
+
+For one device, the estimated mean time to an upset in the eligible essential
+configuration bits is 77 years at sea level and 56 days at 40\,kft. For 1{,}000
+devices at sea level, the mean time to the first such upset is 28 days.
+Agiakatsikas et al.\ projected similar times of 75 years, 1.8 months, and 0.9
+months, respectively, for the combined configuration, BRAM, and shift-register
+memories of a different device, the XCZU9EG~\cite{agiakatsikas2024tr}.
+
+\begin{table}[htbp]
+\centering
+\caption[Estimated upset rates of the eligible bits]{Estimated upset rates of
+the eligible bits. The rate per bit is
+relative to the sea-level rate for the same resource class. The flight
+estimate assumes a latitude above $60^\circ$~\cite{agiakatsikas2024tr}.
+The ISS estimate assumes 200\,mils of aluminum
+shielding~\cite{hiemstra2016redw,hiemstra2018redw} and the GEO estimate
+assumes solar minimum and 100\,mils of aluminum~\cite{lee2015ku}.}
+\label{tab:upset-rate}
+\footnotesize
+\begin{tabular}{llrr}
+\toprule
+Class & Environment & \shortstack{Rate per bit\\relative to\\sea level} &
+\shortstack{Upset rate\\(FIT)} \\
+\midrule
+Essential bits    & Sea level  & 1           & 1{,}484           \\
+                  & 40\,kft    & about 500   & $7.4\times10^{5}$ \\
+                  & ISS orbit  & 1{,}136     & $1.7\times10^{6}$ \\
+                  & GEO        & 9{,}477     & $1.4\times10^{7}$ \\
+BRAM contents     & Sea level  & 1           & 330               \\
+                  & 40\,kft    & about 500   & $1.7\times10^{5}$ \\
+                  & ISS orbit  & 872         & $2.9\times10^{5}$ \\
+                  & GEO        & 17{,}943    & $5.9\times10^{6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Choice of the vulnerability factors.}
+The failure rates are calculated for the two endpoints of the duty cycle $d$, as
+explained in Section~\ref{sec:fi-failure-rate}. For essential configuration
+bits, both estimates use the VF for injections before a burst (40.26\%).
+For BRAM contents, the model uses the VF for injections before a burst
+(1.39\%) at $d=0$ and the VF for injections during a burst (1.87\%) at $d=1$.
+
+\paragraph{Failure rates.}
+Table~\ref{tab:fi-rates} uses the eligible populations in
+Table~\ref{tab:region-shares} and the model inputs in
+Table~\ref{tab:rate-inputs}. For example, at sea level the contribution
+of essential configuration bits is
+\[
+  \lambda_{\mathrm{ess}} =
+  13 \times (2.55\times10^{-15}) \times 44{,}770{,}068
+  \times \frac{3{,}866}{9{,}602} \times 10^9
+  \approx 597.5\,\mathrm{FIT}.
+\]
+
+BRAM contents contribute 4.6\,FIT at $d=0$ and 6.2\,FIT at $d=1$. The estimated
+sea-level failure rate for high-energy neutrons is therefore 602\,FIT at $d=0$ and
+604\,FIT at $d=1$. These two values are the endpoints of the duty cycle and do not
+express the uncertainty of the estimate, which is examined below. Essential
+configuration bits account for about 99\% of this rate.
+
+At $d=1$, the estimated mean time to the first modeled failure of one
+device is 189 years at sea level, 138 days at 40\,kft, 61 days in the ISS
+scenario, and 7.2 days in the GEO scenario. For 1{,}000 independent devices
+at sea level, the mean time to the first failure in the fleet is 69 days.
+
+\begin{table}[!htb]
+\centering
+\caption[Estimated FPGA failure rates and mean times to first failure]{Estimated
+failure rates for eligible essential configuration bits and BRAM contents under the
+strict criterion. Rates cover both duty-cycle endpoints. The rates at sea level
+and at 40\,kft cover high-energy neutrons only. Mean times are
+given in powered operating time at $d=1$. For a fleet, the first failure
+is the first modeled failure among independent devices with identical
+constant rates.}
+\label{tab:fi-rates}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Mean time to first failure} \\
+\cmidrule(lr){3-5}
+Environment & \shortstack{Failure rate per\\device (FIT)} & 1 device &
+1{,}000 devices & 10{,}000 devices \\
+\midrule
+Sea level           & 602--604                          & 189 years & 69 days
+& 6.9 days \\
+40\,kft             & $3.0\times10^{5}$                 & 138 days  & 3.3\,h
+& 20\,min \\
+ISS orbit           & $6.8\times10^{5}$                 & 61 days   & 1.5\,h
+& 8.8\,min \\
+GEO                 & $(5.7$--$5.8)\times10^{6}$          & 7.2 days  & 10\,min
+& 62\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Needspace{8\baselineskip}
+\paragraph{Sensitivity.}
+Table~\ref{tab:fi-sensitivity} shows how the sea-level failure rate depends on
+the model inputs. Only one input is changed at a time, so that its effect can be
+seen separately.
+
+\begin{table}[!htb]
+\centering
+\caption[Sensitivity of the estimated FPGA failure rate]{Sensitivity of the
+estimated sea-level failure rate to the model inputs. The rates cover both
+duty-cycle endpoints, except for the firmware case, which applies only to $d=1$.
+The change is relative to the main estimate at the same endpoint.}
+\label{tab:fi-sensitivity}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Input & Assumption & \shortstack{Failure rate\\(FIT)} & Change \\
+\midrule
+Main estimate & as in Table~\ref{tab:fi-rates} & 602--604 & \\
+\addlinespace
+Neutron cross-sections & lowered by 18\% & 494--495 & $-18\%$ \\
+ & raised by 18\% & 711--712 & $+18\%$ \\
+\addlinespace
+Vulnerability factors & lower 95\% limits & 587--588 & $-2.5\%$ \\
+ & upper 95\% limits & 618--619 & $+2.6\%$ \\
+\addlinespace
+Failure criterion & lenient VFs & 549 & $-9\%$ \\
+\addlinespace
+Alpha particles & added, lower 90\% limits & 661--663 & $+10\%$ \\
+ & added, reported rates & 766--768 & $+27\%$ \\
+ & added, upper 90\% limits & 1{,}377--1{,}381 & $+129\%$ \\
+\addlinespace
+Flip-flops and LUTRAM & CRAM cross-section & 603--604 & $+0.1\%$ \\
+ & $10\times$ CRAM cross-section & 607--610 & $+0.8$ to $+1.1\%$ \\
+\addlinespace
+Firmware activity & no firmware intervals & 604 & $+0.1\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \emph{Neutron cross-sections.} The vendor reports an uncertainty of
+  $\pm18\%$ for both cross-sections~\cite{ug116}. They are varied together. The
+  failure rate is proportional to them and therefore changes by the same
+  percentage.
+
+  \item \emph{Vulnerability factors.} Each measured VF is replaced by the lower
+  or upper limit of its 95\% Wilson interval. This shows the effect of the
+  limited number of trials. The rate changes by less than 3\%, because the VF of
+  the essential configuration bits, which dominate the rate, was measured with a
+  narrow interval. The limits of separate intervals are combined, so the
+  confidence level of this range is not exactly 95\%.
+
+  \item \emph{Failure criterion.} The lenient VFs do not count trials in which
+  the only errors are signatures that differ from the expected ones and the
+  first of them is still valid. If the 319 trials with further signatures that
+  were not verified are counted as failures, the estimate is at most 599\,FIT
+  (Section~\ref{sec:fi-results-classes}).
+
+  \item \emph{Alpha particles.} The main estimate covers only high-energy
+  neutrons. AMD lists additional alpha-particle rates of 9\,FIT/Mb for
+  configuration memory and 16\,FIT/Mb for BRAM, both with a 90\% interval of
+  $-64\%$ to $+374\%$~\cite[Tables~1 and~2]{ug116}. They are multiplied by the same
+  numbers of bits and VFs and added to the main estimate. The alpha contribution
+  is about 164\,FIT at the reported rates, 59\,FIT at the lower limits, and
+  776\,FIT at the upper limits.
+
+  \item \emph{Flip-flops and LUTRAM contents.} The main estimate omits these
+  resources because the vendor gives no cross-sections for them. If they have the
+  same neutron cross-section per bit as CRAM, they add 0.46--0.67\,FIT. At ten
+  times this cross-section, they add 4.6--6.7\,FIT. The higher assumption is
+  motivated by the shift-register measurements of Agiakatsikas et al.\ on the
+  XCZU9EG~\cite{agiakatsikas2024tr}.
+
+  \item \emph{Firmware activity.} Firmware work accounts for about a quarter of
+  the estimated burst duration, and the accelerator is not running during this
+  time. Without these intervals, the BRAM VF would increase from 1.87\% to
+  2.03\% under the assumptions of Equation~\eqref{eq:busy}. This adds about
+  0.5\,FIT at $d=1$.
+\end{itemize}
+
+The estimate therefore depends more on the published radiation data than on the
+statistical uncertainty of the campaigns. If all changes that lower the rate are
+combined, the estimate is about 440\,FIT. If all changes that raise it are
+combined, with both alpha-particle rates at the upper limits of AMD's 90\%
+intervals, it is about 1{,}540\,FIT. These are sensitivity scenarios and not a
+confidence interval.
+
+\paragraph{Scope of the estimates.}
+The main terrestrial estimates cover only high-energy neutrons. The GEO
+estimate uses published heavy-ion upset rates per bit~\cite{lee2015ku}.
+For the ISS scenario, this study derives rates per bit from a combined
+proton and heavy-ion projection for a reference design, using proton
+cross-sections measured at one energy~\cite{hiemstra2016redw,hiemstra2018redw}.
+Both orbital estimates give an order of magnitude only
+(Section~\ref{sec:radiation-environments}). All four scenarios assume
+single-bit upsets and exclude events in which one particle upsets several
+cells (Section~\ref{sec:upset-multiplicity}).
+
+\subsection{Estimated Failure Rates for an ASIC Implementation}
+\label{sec:fi-results-asic}
+
+The ASIC model omits FPGA configuration memory and assumes a similar
+workload (Section~\ref{sec:asic}). It uses the eligible FPGA storage
+populations in Table~\ref{tab:region-shares} and the strict VFs in
+Table~\ref{tab:fi-outcomes}. Both the number of storage elements and the
+effects of upsets could differ in an ASIC.
+
+\paragraph{Memory implementation.}
+Variant~A stores the twiddle tables in SRAM and uses
+the VF of the entire BRAM class. Variant~B implements the tables in
+fixed read-only memory (ROM) or logic. Excluding their 91 FPGA blocks of
+18{,}432 bits each leaves 4{,}055{,}040 bits in FIFOs and working arrays.
+Variant~B uses the VF of this group. Both variants treat LUTRAM as SRAM.
+
+For groups in which no injection before a burst caused a failure, the
+model uses the approximate one-sided 95\% upper limit $3/n$
+(Equation~\eqref{eq:upper-bound}). This applies to LUTRAM contents in
+both variants and to the remaining BRAM contents in Variant~B.
+
+\paragraph{Cross-sections.}
+The model uses the neutron cross-sections of FPGA BRAM for ASIC SRAM.
+These are $4.43\times10^{-15}$\,cm$^2$/bit for 20\,nm UltraScale and
+$9.82\times10^{-16}$\,cm$^2$/bit for 16\,nm UltraScale+~\cite{ug116}.
+BRAM is itself SRAM, so its cross-section serves as a proxy for ASIC SRAM
+at the same node.
+
+Flip-flops also store data in cross-coupled inverters. In data for 130 and
+90\,nm, their average soft error rate per bit was about one hundredth and one
+tenth of that of SRAM, respectively, so the difference decreased with
+scaling~\cite[Fig.~9]{baumann2005}. The sources used in this study give no
+neutron cross-section for flip-flops in a 20\,nm ASIC process. The model
+therefore uses equal cross-sections as the reference case and also considers
+0.1 and 10 times the SRAM value for flip-flops. The estimates exclude
+transients in combinational logic that a register could
+capture~\cite{seifert2012,seifert2015}.
+
+\begin{table}[htbp]
+\centering
+\caption[Estimated sea-level failure rates for two ASIC implementations]{Estimated
+sea-level failure rates in FIT per device for high-energy neutrons at
+both duty-cycle endpoints. The twiddle tables are in SRAM in Variant~A
+and in fixed ROM or logic in Variant~B.}
+\label{tab:asic-rate}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Variant A} & \multicolumn{2}{c}{Variant B} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Node & Flip-flop cross-section & $d=0$ & $d=1$ & $d=0$ & $d=1$ \\
+\midrule
+20\,nm planar & $0.1\times$ SRAM &  4.69 &  6.53 & 0.21 &  1.95 \\
+              & $1\times$ SRAM   &  5.41 &  7.35 & 0.94 &  2.77 \\
+              & $10\times$ SRAM  & 12.64 & 15.61 & 8.16 & 11.03 \\
+\midrule
+16\,nm FinFET & $0.1\times$ SRAM &  1.04 &  1.45 & 0.05 &  0.43 \\
+              & $1\times$ SRAM   &  1.20 &  1.63 & 0.21 &  0.61 \\
+              & $10\times$ SRAM  &  2.80 &  3.46 & 1.81 &  2.45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Sea-level estimates.}
+At 20\,nm with equal flip-flop and SRAM cross-sections, the estimated
+ASIC rate is 0.94--7.35\,FIT (Table~\ref{tab:asic-rate}). At matching duty cycles,
+the FPGA rate is about 82 to 644 times as high. The FPGA estimate
+(Table~\ref{tab:fi-rates}) includes only essential configuration bits and BRAM
+contents, with the former accounting for about 99\%. The difference therefore comes
+almost entirely from the configuration memory, which an ASIC does not have.
+
+Under these assumptions, moving the tables to ROM or logic reduces the
+rate by about 4.5--4.6\,FIT. In Variant~B, flip-flops contribute most
+at $d=0$ and FIFOs and working arrays at $d=1$. If the flip-flop
+cross-section is ten times the SRAM value, the highest estimate is
+15.61\,FIT. Even then, the FPGA rate is about 39 times as high.
+The flip-flop cross-section would have to be at least 650 times the SRAM
+value for the estimated ASIC rate to reach the FPGA rate.
+
+The 16\,nm rates are lower by a factor of 4.5, which is the ratio of the two
+BRAM cross-sections. The model applies the same factor to flip-flops. Seifert
+et al.\ observed different scaling for SRAM and latches between 32\,nm planar
+and 22\,nm Tri-Gate devices~\cite{seifert2012} and between 22 and 14\,nm
+Tri-Gate devices~\cite[Fig.~6]{seifert2015}, so the actual reduction for
+flip-flops could differ.
+
+\paragraph{Orbital estimates.}
+For Variant~A, the model assigns the orbital BRAM upset rate per bit
+to all storage elements, including flip-flops (Table~\ref{tab:upset-rate}).
+At matching duty cycles, the FPGA rate is 107--145 times the ASIC rate
+in the ISS scenario and 44--59 times the ASIC rate in the GEO scenario.
+The ratios differ from those at sea level because the BRAM rate per bit increases
+more than the CRAM rate in GEO and less in the ISS orbit.
+
+\paragraph{Sensitivity.}
+Table~\ref{tab:asic-rate} already varies the technology node and the flip-flop
+cross-section. Table~\ref{tab:asic-sensitivity} shows the effect of the other
+inputs at 20\,nm with equal cross-sections. Each change is applied to both the
+ASIC and the FPGA estimate, so that the two remain comparable.
+
+\begin{table}[!htb]
+\centering
+\caption[Sensitivity of the estimated ASIC failure rates]{Sensitivity of the
+estimated sea-level ASIC failure rates at 20\,nm with equal flip-flop and SRAM
+cross-sections. The rates cover both duty-cycle endpoints, and the ratios also
+cover both variants. For groups without observed failures, the reference case uses
+the bound $3/n$ (Equation~\eqref{eq:upper-bound}), whereas the row for the upper
+95\% limits uses the limit of the two-sided Wilson interval. The firmware case
+applies only to $d=1$, and its two ratios are for Variants~A and~B, respectively.}
+\label{tab:asic-sensitivity}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Input & Assumption & \shortstack{Variant A\\(FIT)} &
+\shortstack{Variant B\\(FIT)} & \shortstack{FPGA-to-ASIC\\ratio} \\
+\midrule
+Reference case & as in Table~\ref{tab:asic-rate} & 5.41--7.35 & 0.94--2.77 & 82--644 \\
+\addlinespace
+Neutron cross-sections & lowered by 18\% & 4.44--6.03 & 0.77--2.27 & 82--644 \\
+ & raised by 18\% & 6.39--8.68 & 1.10--3.27 & 82--644 \\
+\addlinespace
+Vulnerability factors & lower 95\% limits & 4.62--6.39 & 0.75--2.24 & 92--782 \\
+ & upper 95\% limits & 6.32--8.49 & 1.03--3.48 & 73--600 \\
+\addlinespace
+Failure criterion & lenient VFs & 5.39--6.32 & 0.91--1.74 & 87--604 \\
+\addlinespace
+Alpha particles & added to neutrons & 6.92--9.40 & 1.20--3.55 & 82--640 \\
+\addlinespace
+Firmware activity & no firmware intervals & 8.00 & 3.42 & 76 and 177 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \emph{Neutron cross-sections and alpha particles.} These change both
+  estimates by almost the same percentage, so the ratio stays nearly the same.
+  The alpha-particle case uses the BRAM rate of 16\,FIT/Mb~\cite{ug116} for all
+  ASIC storage elements.
+
+  \item \emph{Vulnerability factors.} The ASIC rate changes by about 10\% to
+  25\%, compared with less than 3\% for the FPGA. Fewer failures were observed in
+  application memory, so the intervals are wider relative to the measured VFs.
+  For groups without observed failures, the lower limit is zero.
+
+  \item \emph{Failure criterion.} The lenient VFs have the largest effect in
+  Variant~B at $d=1$, where the rate falls by 37\%. In 26 of the 47 failures in
+  FIFOs and working arrays during bursts, the only errors were signatures that
+  differed from the expected ones, and the first of them was still valid.
+
+  \item \emph{Firmware activity.} Removing the firmware intervals
+  (Equation~\eqref{eq:busy}) raises the rate at $d=1$ from 7.35 to 8.00\,FIT in
+  Variant~A and from 2.77 to 3.42\,FIT in Variant~B. For groups with no
+  failures in the idle campaign, this calculation sets the VF for injections
+  before a burst to zero, which gives the higher estimate.
+\end{itemize}
+
+In the least favorable combination examined, Variant~A runs at $d=1$ without
+firmware intervals and with a flip-flop neutron cross-section ten times that of
+SRAM. The ASIC estimate uses the upper 95\% limits of the VFs and the FPGA estimate
+the lower limits. The rates are then 18.8 and 589\,FIT, respectively, so the FPGA
+rate is about 31 times the ASIC rate. If the VFs for injections before a
+burst in Equation~\eqref{eq:busy} are also moved to their limits, the ratio
+is 30.7. Alpha particles are left out of
+this case, because including them at the same rate for all ASIC storage elements
+raises the ratio.
+
+\section{Limitations}
+\label{sec:fi-limitations}
+
+The following points should be considered when interpreting the results.
+Section~\ref{sec:future-work} describes how future work could address several of
+them.
+
+\begin{itemize}
+  \item \emph{Implementation and workload.}
+  Both campaigns used the same board, the same placement of the FI build, and
+  the same sequence of operations. This makes the two timings comparable, but
+  another placement or workload could lead to different VFs. For example,
+  signing accounted for about 80\% of the accelerator's operation time. The
+  target populations also include some configuration bits of the injection
+  hardware and of shared routing, whose contribution could not be separated from
+  that of the accelerator (Sections~\ref{sec:fi-scope}
+  and~\ref{sec:soc-utilization}).
+
+  \item \emph{Bits outside the target populations.}
+  The experiments focused on the accelerator. The processor region, including the
+  mailboxes, belongs to the surrounding platform and was not injected.
+  Non-essential configuration bits were also not injected, because Vivado does
+  not associate them with the implemented circuit
+  (Section~\ref{sec:essential-bits}). The estimated failure rates therefore
+  describe the accelerator and not the complete system.
+
+  \item \emph{Injection checks.}
+  Readback confirmed the injected change in every valid trial of essential
+  configuration bits and in all 83 flip-flop trials that were sampled. The remaining trials were not read back
+  individually. If an injection had no effect on the target bit, the trial would
+  be counted as masked and the measured VF would be too low. The available
+  checks gave no sign of such cases (Section~\ref{sec:fi-readback}).
+
+  \item \emph{Observation window.}
+  When the main burst completed, the trial was observed for a second complete
+  burst, the post-check. This revealed 28 failures that had not appeared in the
+  main burst (Table~\ref{tab:fi-outcomes}). Before the post-check, the host
+  reversed the injected change in essential configuration bits and BRAM
+  contents (Table~\ref{tab:repair}). Errors that had already propagated
+  could still appear. Failures after the post-check would not be observed.
+
+  \item \emph{Injection timing.}
+  The exact operation in progress at each clock stop is not known. The
+  distribution of the stops across the activities was therefore estimated
+  (Section~\ref{sec:fi-timing}). The VFs for injections during bursts
+  describe the burst as a whole and cannot be assigned to individual operations.
+
+  \item \emph{Failure-rate estimates.}
+  The campaigns emulated single-bit upsets while the clock was stopped.
+  Multiple-cell upsets and transients in combinational logic were not covered.
+  The estimated rates also depend on published radiation data and on the assumed
+  operating conditions. Tables~\ref{tab:fi-sensitivity}
+  and~\ref{tab:asic-sensitivity} show how much they change with these inputs. The
+  ASIC comparison further assumes that the storage populations and VFs of the
+  FPGA are representative of an ASIC implementation
+  (Section~\ref{sec:fi-results-asic}).
+\end{itemize}

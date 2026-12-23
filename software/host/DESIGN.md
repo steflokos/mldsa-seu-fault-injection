@@ -3,7 +3,7 @@
 The host code cites these decisions as `DESIGN.md, D<n>`. They fix what the board runs while a fault is in place, how a
 fault starts, and how the board recovers after it. The number of faults per class is not decided here: it comes from
 the sample-size formula of Leveugle et al. (DATE 2009) with `[sampling]` in `config/default.toml` (about 9,600 per class
-for a margin of 1 percentage point at 95 % confidence, p = 0.5). The thesis (`paper/`, Chapters 3 and 4) gives the
+for a margin of 1 percentage point at 95 % confidence, p = 0.5). The thesis (`thesis/`, Chapters 3 and 4) gives the
 reasons in full.
 
 | # | Decision | Value |

@@ -11,7 +11,8 @@ The qualification exercised each step of a fault on the FI build with SK-RAFT
 1.0.11, without an injection or with a double flip that leaves the device as it
 was (Table~\ref{tab:readback-checks}). It ran before the idle campaign, and its
 tests inside running bursts ran again before the during campaign. The table
-gives those tests from the second run and the others from both runs. No test
+gives the tests inside running bursts from the second run, the double flips
+between bursts from both runs and the positive control from the first. No test
 failed.
 
 \begin{table}[htbp]
@@ -26,8 +27,6 @@ as required.}
 \toprule
 Check & Bursts failed \\
 \midrule
-Bursts without a stop of the clock & 0 of 200 \\
-Clock stopped and restarted between bursts & 0 of 100 \\
 Clock stopped and restarted inside a running burst & 0 of 500 \\
 Double flip between bursts: essential, flip-flop, distributed-RAM and block-RAM
 bits, 600 each & 0 of 2{,}400 \\
@@ -35,7 +34,6 @@ Double flip inside a running burst: essential and distributed-RAM bits & 0 of
 600 \\
 Double flip inside a running burst: flip-flops & 0 of 500 \\
 Double flip inside a running burst: block-RAM bits & 0 of 500 \\
-Forced restart by the watchdog, then a burst & 0 of 100 \\
 Positive control: twiddle-factor bit flipped at idle timing: the burst fails,
 also after a reset, until one blind flip-back & 8 of 8 \\
 \bottomrule
@@ -43,10 +41,7 @@ also after a reset, until one blind flip-back & 8 of 8 \\
 \end{table}
 
 The qualification also confirmed the reads: in 20 columns the flip of an
-essential bit was seen and restored, an audit found a flip left in place, and
-the capture readback saw 2 of 2 flipped flip-flops. A run of the campaign code
-on 25 bits of each class at both timings left every record complete and the
-device clean.
+essential bit was seen and restored, and an audit found a flip left in place.
 
 \section{Control Run}
 \label{sec:validation-control}
@@ -56,41 +51,31 @@ before the idle campaign. In four passes over the pool it made 16{,}384 vector
 runs and ran 4{,}096 sets with a sham fault after a reset: 2{,}046 at idle
 timing, 2{,}046 at during timing and 4 with a capture readback. No vector run,
 check burst, main burst or post-check burst failed. The firmware counted no
-timeout or bus fault and no reboot other than the resets of the run, the 4
-audits found no changed configuration bit, and every cycle count agreed with
-the golden run within 23 cycles. The probability that the setup fails without
+timeout or bus fault and no reboot other than the resets of the run, but one CRC
+error on the serial link. The 4 audits found no changed configuration bit, and
+every cycle count agreed with the golden run within 23 cycles. The probability that the setup fails without
 an injection is therefore below $1.8\times10^{-4}$ per vector run and
-$7.3\times10^{-4}$ per sham fault. Section~\ref{sec:fi-results-paired} compares
-the bound with the during-only failures.
+$7.3\times10^{-4}$ per sham fault.
 
-\section{Observation of the Injected Bits}
-\label{sec:validation-observer}
+The tests of the qualification inside running bursts ran twice, once before each
+campaign. Counting both runs and the 2{,}046 sham faults of the control run at
+during timing, the clock was stopped inside a running burst 6{,}246 times: 2{,}100
+in each run, 500 of them without a flip and 1{,}600 with a double flip, and
+2{,}046 in the control run. No stop caused a failure. The probability that a
+stop alone causes a failure is therefore below $4.8\times10^{-4}$ at 95\%
+confidence. The 3{,}200 double flips inside bursts were 600 of essential bits,
+600 of distributed-RAM bits, 1{,}000 of flip-flops and 1{,}000 of block-RAM
+bits. None caused a failure, which bounds the failure caused by the injection
+and the repair of a bit inside a burst at 0.50\% for the essential bits and the
+distributed RAM and at 0.30\% for the flip-flops and the block RAM.
 
-The reads around each injection saw every essential flip. In both campaigns the
-same 34 essential bits changed between 2 and 60 other bits of their column as
-well. They are not ordinary configuration bits: all of them lie in the same two
-minor frames, 6 and 7, of CLB columns, and the other bits that change are
-contents of lookup tables of the same tile, so they probably set how a lookup
-table is used, for instance as logic or as distributed RAM. The other bits
-change while the clock is stopped, so the design does not write them. As each
-of these faults changes more than the one bit, it falls outside the single-bit
-fault model (Section~\ref{sec:fi-model}); these faults are left out of the rates
-and replaced by the next target of the class. Counting the 13 of them that
-failed would change the VF of the essential bits by less than 0.01 percentage
-points.
-The same 19 of them left the column different after the flip-back, and a rewrite
-of the column cleared each of them. Every other repair restored the injected bit.
-
-The capture readback showed the flip in all 83 flip-flop faults it checked
-(0.9\% of the flip-flop faults of the idle campaign). Of the 775 flip-flops that
-failed at idle timing, 757 (97.7\%) failed again at during timing, a share as
-high as that of the essential bits (97.2\%), whose flips are seen in every
-fault.
-
-Block-RAM content is not read (Section~\ref{sec:fi-readback}). That its
-injection takes effect follows
-from the positive control and from the twiddle-factor tables, whose bits fail
-alike at both timings (Section~\ref{sec:fi-results-paired}).
+Section~\ref{sec:fi-results-paired} gives the during-only failures. A stop alone
+would explain at most 4.6 of the 9{,}604 faults of a class at during timing,
+against 25 to 119 during-only failures. The bound for
+injection and repair, 0.30\%, also lies below the during-only fractions of the
+flip-flops (1.31\%) and of the FIFOs and arrays of the block RAM (0.69\%). For
+the distributed RAM the bound of 0.50\% lies above its 0.26\%, but the same
+injection at idle timing caused no failure in 9{,}549 bits.
 
 \section{Independence of the Faults}
 \label{sec:validation-independence}
@@ -118,8 +103,10 @@ persistent, so without the reset their effect would last into later faults
 In the idle campaign, 259 of 3{,}379 SDCs (7.7\%) passed the first vector and
 failed only on a later one: the first failure fell on the first vector in
 92.3\% of them, on the second in 4.9\%, on the third in 1.9\% and on the fourth
-in 0.9\%. The later vectors matter almost only for the essential bits, whose
-third and fourth vectors exposed 60 and 28 SDCs, against 4 and 2 for the
-flip-flops and none for the block RAM. If the count halves again, as it did from
+in 0.9\%. The later vectors matter mostly for the essential bits, whose
+third and fourth vectors exposed 60 and 28 SDCs. If the count halves again, as it did from
 the third to the fourth vector, a fifth vector would expose about 14 more SDCs of the
 essential bits, less than 0.2 percentage points of their VF.
+The VF also does not depend on the key of the input pool: a chi-square test over
+the 64 keys gives $p \geq 0.14$ for the essential bits and the flip-flops at
+both timings.

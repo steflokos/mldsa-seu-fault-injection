@@ -1,0 +1,956 @@
+\chapter{Background and Related Work}
+\label{chap:background}
+
+\section{Choice of ML-DSA}
+\label{sec:algorithm-selection}
+
+ML-DSA was chosen for three reasons. It is a digital signature scheme, its
+signatures are smaller than those of SLH-DSA, and an open-source hardware
+implementation is available.
+
+\paragraph{Digital signatures.} Embedded systems use digital signatures for
+firmware, software updates, certificates, and messages. Signing and
+verification both produce results that can be checked. A fault during signing
+may produce an incorrect signature. A fault during verification may cause a
+valid signature to be rejected or a modified signature to be accepted. The
+experiment compares both the signature and the verification decision with
+their expected values.
+ML-KEM, by comparison, establishes a shared secret and provides no explicit
+verification decision~\cite[Sec.~3.2]{fips203}.
+
+\paragraph{Signature size.} ML-DSA-44, the parameter set implemented by the
+accelerator studied here, targets NIST security
+category~2~\cite[Sec.~4 and Table~1]{fips204}. SLH-DSA has no
+parameter set in this category~\cite[Table~2]{fips205}.
+Table~\ref{tab:mldsa-slhdsa-sizes} compares
+ML-DSA-44 with the category~1 parameter sets of SLH-DSA. Although these
+parameter sets have considerably smaller keys, their signatures are
+approximately three to seven times as large as those of ML-DSA-44. Smaller
+signatures require less storage space and fewer bytes to transmit.
+Falcon has smaller signatures, at 666 bytes for
+Falcon-512~\cite[Table~3.3]{fouque2020falcon}, but its standard, FN-DSA, is
+still in development at the time of writing.
+
+\begin{table}[htbp]
+  \centering
+  \caption[Key and signature sizes of ML-DSA-44 and SLH-DSA]{Key and signature
+  sizes in bytes of ML-DSA-44~\cite[Table~2]{fips204} and the category~1
+  parameter sets of SLH-DSA~\cite[Table~2]{fips205}. Each SLH-DSA row covers
+  both the SHA2 and SHAKE variants. The SLH-DSA private key occupies $4n$
+  bytes, where $n = 16$~\cite[Alg.~18]{fips205}.}
+  \label{tab:mldsa-slhdsa-sizes}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Parameter set & NIST category & Public key & Private key & Signature \\
+    \midrule
+    ML-DSA-44    & 2 & 1{,}312 & 2{,}560 & 2{,}420 \\
+    SLH-DSA-128s & 1 & 32      & 64      & 7{,}856 \\
+    SLH-DSA-128f & 1 & 32      & 64      & 17{,}088 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Availability of hardware.} BSC-LOCA provides an open-source HLS
+implementation of ML-DSA-44~\cite{bscloca2025hls}. Access to the source code
+made it possible to compare the accelerator's interfaces with FIPS~204, adapt
+it to the target FPGA (Chapter~\ref{chap:implementation}), and evaluate its
+reliability under fault injection (Chapter~\ref{chap:evaluation}).
+
+\section{The ML-DSA Signature Scheme}
+\label{sec:mldsa-overview}
+
+ML-DSA is a digital signature scheme derived from CRYSTALS-Dilithium and
+standardized by NIST in FIPS~204~\cite{fips204,ducas2018dilithium,bai2021dilithium}.
+It is a Schnorr-like scheme based on the Fiat--Shamir with aborts
+paradigm~\cite{lyubashevsky2009fsa}. Its arithmetic uses polynomials of degree
+below 256 with coefficients modulo $q$, in the ring
+$R_q = \mathbb{Z}_q[X]/(X^{256}+1)$. Its security relies on the Module
+Learning With Errors problem and a variant of the Module Short Integer
+Solution (MSIS) problem called SelfTargetMSIS~\cite[Sec.~3.2]{fips204}.
+
+FIPS~204 specifies key generation, signing, and verification for pure ML-DSA,
+as well as a pre-hash variant, HashML-DSA~\cite[Sec.~5]{fips204}. This work
+considers only pure ML-DSA. Table~\ref{tab:mldsa44-params} lists the parameters
+of ML-DSA-44, the parameter set implemented by the accelerator.
+
+FIPS~204 divides signing and verification into external and internal
+functions. The external functions \texttt{ML-DSA.Sign} and
+\texttt{ML-DSA.Verify} format the message and call the deterministic internal
+functions \texttt{Sign\_internal} and
+\texttt{Verify\_internal}~\cite[Secs.~5 and~6]{fips204}. Both operations use
+the same formatted message $M'$. In pure ML-DSA, $M'$ consists of a zero
+byte, one byte giving the length of the context string $\mathit{ctx}$, the
+context string itself, and the message $M$. The context string may be empty
+or contain up to 255 bytes~\cite[Algs.~2 and~3]{fips204}.
+
+\begin{table}[htbp]
+  \centering
+  \caption[Parameters of ML-DSA-44]{Parameters of ML-DSA-44~\cite[Table~1]{fips204}.}
+  \label{tab:mldsa44-params}
+  \begin{tabular}{llr}
+    \toprule
+    Symbol & Meaning & Value \\
+    \midrule
+    $q$ & modulus of the ring $R_q = \mathbb{Z}_q[X]/(X^{256}+1)$ & 8{,}380{,}417
+    \\
+    $(k, \ell)$ & dimensions of the matrix $\mathbf{A}$ over $R_q$ & $(4, 4)$ \\
+    $\eta$ & absolute coefficient bound for $\mathbf{s}_1$ and $\mathbf{s}_2$ & 2
+    \\
+    $\tau$ & number of $\pm 1$ coefficients of the challenge $c$ & 39 \\
+    $\beta$ & $\tau \cdot \eta$ & 78 \\
+    $\gamma_1$ & coefficient range of the masking vector $\mathbf{y}$ & $2^{17}$
+    \\
+    $\gamma_2$ & low-order rounding range & $(q-1)/88$ \\
+    $d$ & number of dropped bits of $\mathbf{t}$ & 13 \\
+    $\omega$ & maximum number of ones in the hint $\mathbf{h}$ & 80 \\
+    $\lambda$ & collision strength of $\tilde{c}$ in bits ($\tilde{c}$ has
+    $\lambda/4 = 32$ bytes) & 128 \\
+    & expected number of signing iterations & 4.25 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Signing and Verification}
+\label{sec:mldsa-sign-verify}
+
+\paragraph{Keys.} Key generation takes place outside the accelerator. A public
+seed $\rho$ determines a $k \times \ell$ matrix $\mathbf{A}$ of polynomials.
+The secret vectors $\mathbf{s}_1$ and $\mathbf{s}_2$ have coefficients bounded
+in absolute value by $\eta$. To reduce the size of the public key, the key
+generator splits each coefficient of $\mathbf{t}$ into high and low bits,
+\[
+  \mathbf{t} = \mathbf{A}\mathbf{s}_1 + \mathbf{s}_2
+             = \mathbf{t}_1 2^d + \mathbf{t}_0 .
+\]
+The public key encodes $(\rho,\mathbf{t}_1)$. The private key encodes $\rho$,
+a 32-byte signing seed $K$, a 64-byte hash $\mathit{tr}$ of the public key,
+$\mathbf{s}_1$, $\mathbf{s}_2$, and $\mathbf{t}_0$~\cite[Alg.~6]{fips204}.
+
+\Needspace{7\baselineskip}
+\paragraph{Signing.} The signer hashes $\mathit{tr}$ and the formatted
+message $M'$ to obtain a 64-byte message representative $\mu$. It then
+derives a 64-byte seed $\rho''$ from $K$, the 32-byte input $\mathrm{rnd}$,
+and $\mu$. Both steps use SHAKE256, a hash function whose output length can be
+chosen~\cite{fips202}. It is written as $H(x,n)$ for input $x$ and an output of
+$n$ bytes. Each iteration of the signing loop
+has four steps~\cite[Alg.~7]{fips204}.
+\begin{enumerate}
+  \item \emph{Commitment.} The signer uses $\rho''$ and a counter to
+  generate a masking vector $\mathbf{y}$. It takes the high bits of
+  $\mathbf{A}\mathbf{y}$ as the commitment $\mathbf{w}_1$.
+  \item \emph{Challenge.} The signer hashes $\mu$ and the encoded commitment
+  to obtain $\tilde{c}$, which determines the challenge polynomial $c$.
+  \item \emph{Response.} The signer computes
+  $\mathbf{z}=\mathbf{y}+c\mathbf{s}_1$.
+  \item \emph{Checks.} The signer checks the coefficient bounds on
+  $\mathbf{z}$, the low bits of $\mathbf{A}\mathbf{y}-c\mathbf{s}_2$, and
+  $c\mathbf{t}_0$. It also checks that the hint $\mathbf{h}$ used by the
+  verifier contains at most $\omega$ ones.
+\end{enumerate}
+If all checks pass, the signer encodes $(\tilde{c},\mathbf{z},\mathbf{h})$
+as the signature. Otherwise, it advances the counter and tries
+again with a new mask. Signing time therefore varies with the number of
+iterations. For ML-DSA-44, the expected number of iterations is
+4.25~\cite[Table~1]{fips204}.
+
+\paragraph{Hedged and deterministic signing.}\label{sec:mldsa-hedging}
+The two signing variants differ in how they obtain $\mathrm{rnd}$. In the
+default \emph{hedged} variant, the signer generates a fresh value for each
+signature. FIPS~204 recommends an approved random bit generator for this
+purpose but permits other methods of generating fresh
+randomness~\cite[Sec.~3.6.1]{fips204}. In the \emph{deterministic} variant,
+$\mathrm{rnd}$ consists of 32 zero bytes. The same key, message, and context
+therefore produce the same signature. FIPS~204 advises against deterministic
+signing when side-channel attacks, and fault attacks in particular, are a concern
+and cannot otherwise be mitigated~\cite[Sec.~3.4]{fips204}. Fault attacks are
+induced deliberately, whereas this study considers random upsets.
+
+\paragraph{Verification.} A verifier that can receive a public key or
+signature of the wrong length must reject it~\cite[Sec.~3.6.2]{fips204}.
+The verifier also rejects a malformed hint. It recomputes $\mu$ from
+the hash of the public key and $M'$, and derives $c$ from $\tilde{c}$.
+For a correctly generated signature,
+\[
+  \mathbf{A}\mathbf{z} - c\mathbf{t}_1 2^d
+  = \mathbf{A}\mathbf{y} - c\mathbf{s}_2 + c\mathbf{t}_0 .
+\]
+The signer's check of the low bits ensures that subtracting $c\mathbf{s}_2$
+does not change the high bits of $\mathbf{A}\mathbf{y}$, and the hint
+corrects the effect of $c\mathbf{t}_0$. The verifier can therefore
+reconstruct the signer's commitment $\mathbf{w}_1$.
+The verifier accepts the signature only if the response satisfies its
+coefficient bound and the hash of $\mu$ and the encoded, reconstructed
+commitment matches $\tilde{c}$~\cite[Algs.~8 and~27]{fips204}.
+
+\paragraph{The number-theoretic transform.}\label{sec:mldsa-ntt}
+Schoolbook multiplication of two polynomials in $R_q$ takes $256^2$
+coefficient products. The number-theoretic transform (NTT) allows the
+product to be computed using 256 pointwise products together with the
+forward and inverse transforms. Since $512$ divides $q-1$, a primitive
+512th root of unity exists modulo $q$~\cite[Sec.~7.5]{fips204}.
+The forward and inverse transforms multiply intermediate values by powers
+of this root, called \emph{twiddle factors}~\cite[Algs.~41 and~42]{fips204}.
+The accelerator stores these constants in twiddle tables.
+ML-DSA generates $\mathbf{A}$ directly in the NTT domain and uses the NTT
+for polynomial products in signing and verification~\cite[Algs.~7 and~8]{fips204}.
+Section~\ref{sec:related-hw-mitigation} reviews error detection for the NTT.
+
+\paragraph{Module boundary.} A separate cryptographic module may compute
+$\mu$~\cite[Algs.~7 and~8]{fips204}. For hedged signing, the module that runs
+\texttt{Sign\_internal} must generate $\mathrm{rnd}$~\cite[Secs.~5.4 and~6]{fips204}.
+FIPS~204 also recommends that applications have access to the internal
+key-generation and signing interfaces only for testing~\cite[Sec.~6]{fips204}.
+Section~\ref{sec:fips-deviations} examines the accelerator's interfaces in
+light of these provisions.
+
+\subsection{ML-DSA in the Accelerator}
+\label{sec:mldsa-blocks}
+
+Table~\ref{tab:mldsa-blocks} relates the operations of the signing and
+verification kernels to the accelerator source. Rejection occurs at several
+points. During matrix expansion, the sampler discards candidate coefficients
+greater than or equal to $q$. The derivation of the challenge $c$ discards
+candidate positions that are out of range. During signing, a failed check
+causes the signer to begin another iteration.
+
+\begin{table}[htbp]
+  \centering
+  \caption[Building blocks of ML-DSA in the accelerator]{Building blocks of ML-DSA and the functions of the accelerator source
+  that implement them. Algorithm numbers refer to FIPS~204~\cite{fips204}.}
+  \label{tab:mldsa-blocks}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
+    \toprule
+    Block & Operation in FIPS~204 & Accelerator functions \\
+    \midrule
+    Hashing & SHAKE256~\cite{fips202} as the function $H$ for $\mathit{tr}$, $\mu$,
+    $\rho''$, and $\tilde{c}$ (Sec.~3.7) & \texttt{keccak\_\allowbreak *},
+    \texttt{KeccakF1600\_\allowbreak StatePermute}, \texttt{shakeVer},
+    \texttt{shake\_\allowbreak key\_\allowbreak mu}, \texttt{shake\_\allowbreak
+    sign\_\allowbreak mprime}, \texttt{shake\_\allowbreak mu\_\allowbreak p} \\
+    Matrix expansion & ExpandA and RejNTTPoly (Algs.~32, 30): SHAKE128,
+    rejection of candidate coefficients $\ge q$ & \texttt{make\_\allowbreak
+    seed}, \texttt{make\_\allowbreak seedVer}, \texttt{make\_\allowbreak buf},
+    \texttt{make\_\allowbreak bufVer}, \texttt{rej\_\allowbreak uniformVer} \\
+    Mask expansion & ExpandMask and BitUnpack (Algs.~34, 19): SHAKE256,
+    unpacking of 18-bit coefficients & \texttt{make\_\allowbreak
+    seed\_\allowbreak gamma}, \texttt{shake4}, \texttt{zunpack} \\
+    Challenge & SampleInBall (Alg.~29): $c$ with $\tau$ coefficients of $\pm 1$
+    from $\tilde{c}$ & \texttt{challengeVer} \\
+    Polynomial arithmetic & NTT, NTT$^{-1}$, pointwise products, reductions,
+    sums, multiplication of $\mathbf{t}_1$ by $2^d$ (Algs.~41, 42, and 44 to 49) &
+    \texttt{nttVer}, \texttt{invnttVer}, \texttt{montgomeryVer},
+    \texttt{reducefVer}, \texttt{reduce32Ver}, \texttt{caddqVer}, \texttt{add},
+    \texttt{subVer}, \texttt{shiftlVer} \\
+    Rounding and hints & Decompose, MakeHint, UseHint (Algs.~36, 39, 40) &
+    \texttt{pdecompose}, \texttt{make\_\allowbreak hint}, \texttt{hintVer} \\
+    Checks and decisions & norm bounds and hint weight (Alg.~7, lines 23 and
+    28), restart of the signing loop, verification decision (Alg.~8) &
+    \texttt{chknormVer}, \texttt{make\_\allowbreak verVer}, the loop of
+    \texttt{k\_\allowbreak sign} \\
+    Encoding and decoding & keys, signature, hint, and $\mathbf{w}_1$ (Algs.~20 to
+    28) & \texttt{unpack\_\allowbreak sk}, \texttt{eta\_\allowbreak unpack},
+    \texttt{unpackVer\_\allowbreak pkVer}, \texttt{unpackVer\_\allowbreak
+    sigVer}, \texttt{pack\_\allowbreak sig}, \texttt{packVer} \\
+    Formatting and data movement & $M'$ (Algs.~2, 3), reading and writing the
+    mailboxes, copying, repeating, and merging streams &
+    \texttt{make\_\allowbreak mprime}, \texttt{readmemVer},
+    \texttt{writememVer}, \texttt{writemem}, \texttt{duplicate},
+    \texttt{mergeVer\_\allowbreak unbalancedVer}, \texttt{repeat*} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The HLS tool can generate several hardware instances of a function or
+inline it into its caller~\cite{ug1399}. Where the generated design retains
+the hierarchy, the analysis uses register names to associate flip-flops with
+functional blocks (Chapter~\ref{chap:protection}).
+
+\section{SRAM-Based FPGAs and Single-Event Upsets}
+\label{sec:reliability-concepts}
+
+\subsection{Faults, Errors, and Failures}
+\label{sec:reliability-fault-taxonomy}
+
+The dependability taxonomy of Avi\v{z}ienis et al.~\cite{avizienis2004taxonomy}
+distinguishes between faults, errors, and failures. A \emph{fault} is the cause
+of an error, an \emph{error} is an incorrect system state, and a \emph{failure}
+occurs when an error affects the service delivered by the system.
+
+Faults may be permanent, as in the case of manufacturing defects or wear-out,
+or transient, arising from temporary disturbances. A single-event upset,
+called an upset in this thesis, occurs when a particle deposits
+enough charge at a sensitive node to change a
+stored value. On the ground and at flight altitude, the particle may be a
+secondary particle produced by an atmospheric neutron or an alpha particle
+emitted by packaging materials~\cite{baumann2005}. In orbit, protons and
+heavy ions also cause upsets (Section~\ref{sec:radiation-environments}).
+
+Although the physical disturbance is transient, the resulting error can
+persist. For example, an upset in a flip-flop may remain until the register
+is overwritten or reset, while an upset in FPGA configuration memory may
+remain until the affected configuration is repaired.
+
+The experiment emulates a fault by deliberately inverting a stored bit.
+The resulting incorrect state is an error. A failure occurs when the
+accelerator produces an incorrect result or fails to complete an operation.
+
+An error may remain undetected until a later operation uses the affected
+state. The campaigns classify an outcome as \emph{latent} when the burst
+completes correctly but an error appears when it is repeated.
+Section~\ref{sec:fi-outcomes} defines the outcome classes for this observation
+window.
+
+\subsection{UltraScale Architecture}
+\label{sec:fpga-architecture}
+
+The target device is the XCKU040, an AMD Kintex UltraScale FPGA manufactured
+in a 20\,nm process. The subsequent UltraScale+ family uses a 16\,nm
+process~\cite{ug116}. Throughout this thesis, the term \emph{vendor} refers
+to AMD (formerly Xilinx). Section~\ref{sec:experiment-tools} lists the device
+and its available resources.
+
+\paragraph{Logic.} The programmable logic is organized into configurable
+logic blocks (CLBs). Each CLB contains one slice with eight six-input
+lookup tables (LUTs), 16 flip-flops, carry logic, and multiplexers. A LUT
+stores the truth table of a Boolean function of up to six inputs. In
+memory-capable slices, a LUT can also operate as a 64-bit distributed RAM
+or a 32-bit shift register~\cite{ug574}. This thesis uses the term LUTRAM
+for LUTs in either mode.
+
+\paragraph{Memory and arithmetic.} The FPGA contains dedicated digital
+signal processing (DSP) blocks for arithmetic operations~\cite{ug579} and
+BRAM for data storage. Each 36\,Kb BRAM tile can operate as a
+single 36\,Kb memory or two independent 18\,Kb memories~\cite{ug573}.
+
+\paragraph{Routing and clocking.} Programmable routing switches connect
+the logic, memory, and arithmetic resources. The device is divided into clock
+regions, with dedicated buffers and clock-management resources distributing
+the clock signals~\cite{ug572}.
+
+\paragraph{Configuration.} Configuration memory determines the functions of
+the programmable resources and their connections. In UltraScale devices,
+each configuration frame contains 123 words of 32 bits each. A frame is the
+smallest addressable unit of configuration memory. The configuration
+interface supports both writing and reading these frames~\cite{ug570}.
+
+\paragraph{System on chip.} An FPGA-based SoC combines
+programmable logic with a processor. The processor may be a dedicated
+hardware block, as in the Zynq UltraScale+ multiprocessor system on chip (MPSoC),
+or a soft core implemented
+in programmable logic. The platform used in this study contains a soft
+processor, which is also susceptible to configuration upsets. The processor
+system is therefore placed in a separate region to limit its exposure to
+the injected faults (Section~\ref{sec:fi-scope}).
+
+\subsection{Configuration Memory and Application Memory}
+\label{sec:reliability-memory}
+
+The reliability analysis classifies the storage resources of an SRAM-based
+FPGA according to the role of the stored information during operation.
+
+\emph{Configuration memory}, also called configuration RAM (CRAM),
+determines how the circuit operates.
+It stores the truth tables of LUTs used as logic, the settings of programmable
+routing switches, and the operating modes of dedicated hardware
+blocks~\cite{ug570,ug574,ug579}.
+
+\emph{Application memory}, also called application RAM (ARAM), holds the
+state and data used by the implemented circuit. It includes flip-flops,
+LUTRAM contents, and BRAM contents~\cite{ug573,ug574}.
+The classification of a LUT therefore depends on its function.
+
+The distinction also affects the persistence of an upset. Configuration
+memory normally remains unchanged during operation, so an upset can persist
+until the affected configuration is repaired. The circuit may overwrite
+application data during normal execution, limiting the duration of an error.
+However, application memory can also hold constant data or persistent state,
+allowing an upset to affect several operations.
+
+In the platform studied here, BRAM holds the processor's local memory and the
+mailboxes used for communication with the accelerator
+(Section~\ref{sec:platform-architecture}). It also holds the accelerator's
+constant tables and many of its internal buffers. Other buffers use LUTRAM or
+flip-flops.
+
+\subsection{Effects of an Upset by Resource}
+\label{sec:upset-effects}
+
+The effect of a single-bit upset depends on the function of the affected
+resource. Table~\ref{tab:upset-effects} gives examples for configuration and
+application memory.
+
+\begin{table}[htbp]
+  \centering
+  \caption[Possible effects of single-bit upsets by resource]{Examples of
+  local effects of single-bit upsets in FPGA resources, based on the
+  resource functions described in the UltraScale
+  guides~\cite{ug574,ug573,ug579,ug572,ug570}.}
+  \label{tab:upset-effects}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}l>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+    \toprule
+    Resource & Memory type & Possible effect \\
+    \midrule
+    LUT used as logic & Configuration & Changes the output for a particular input combination. \\
+    \addlinespace
+    Programmable routing & Configuration & Interrupts a connection or creates an unintended connection. \\
+    \addlinespace
+    DSP configuration & Configuration & Changes an arithmetic operation or a pipeline setting. \\
+    \addlinespace
+    Clock and control configuration & Configuration & Affects several elements driven by a common signal. \\
+    \midrule
+    Flip-flop & Application & Changes a stored data or control value. \\
+    \addlinespace
+    LUTRAM & Application & Corrupts stored data or state. \\
+    \addlinespace
+    BRAM & Application & Corrupts a bit of a stored word. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+An upset need not cause an observable failure. For example, the applied
+inputs may never select an altered LUT entry, or a register may be
+overwritten before its corrupted value is used. Even when an error
+propagates, subsequent logic may mask its effect~\cite{ug116,agiakatsikas2024tr}.
+
+The campaigns consider four resource classes, namely essential configuration
+bits, flip-flops, LUTRAM contents, and BRAM contents.
+Section~\ref{sec:fi-model} describes how these classes are identified
+and separated.
+
+\subsection{Essential and Critical Bits}
+\label{sec:essential-bits}
+
+An FPGA implementation uses only part of the available configuration memory.
+The vendor's design tools identify the configuration bits associated with
+the implemented circuit and record them in an essential-bits
+file~\cite{pg187}. These bits are called \emph{essential bits}.
+
+An upset in an essential bit can change the circuit without causing an
+observable failure. Essential bits whose upset causes a functional failure
+under the conditions considered are called \emph{critical bits}~\cite{ug116}.
+Identifying them requires evaluating the behavior of the implemented design.
+
+Multiplying the number of essential bits by the cross-section per
+configuration bit (Section~\ref{sec:cross-section}) gives the essential-bit
+cross-section. Berg et al.\ irradiated test structures implemented on the
+XCKU040 with heavy ions and found that the essential-bit cross-section
+provided a reasonable upper bound for the failure cross-sections of the
+structures studied~\cite{berg2019kintex}.
+
+For each resource class, the measured \emph{vulnerability factor} (VF) is the
+fraction of valid single-bit injections that cause an observable failure
+under the specified workload, injection timing, and observation window. The term
+follows the architectural vulnerability factor of Mukherjee et al., which gives the
+probability that a fault in a processor structure leads to a visible error in the
+output of a program~\cite{mukherjee2003avf}.
+Section~\ref{sec:application-error-rate} relates this fraction to the
+application failure rate.
+
+\subsection{Single-Bit and Multiple-Bit Upsets}
+\label{sec:upset-multiplicity}
+
+A single particle can upset one or several memory cells. For configuration
+memory, this study adopts the terminology of Agiakatsikas et
+al.~\cite{agiakatsikas2024tr}.
+\begin{itemize}
+  \item A \emph{single-bit upset} affects one memory cell.
+  \item A \emph{multiple-cell upset} (MCU) affects several memory cells in
+  the same event.
+  \item A \emph{multiple-bit upset} (MBU) is an MCU that affects multiple
+  bits within the same configuration frame.
+\end{itemize}
+
+The distinction matters because an error-correcting code (ECC) can correct only
+a limited number of errors within each protected word or frame. In
+UltraScale devices, configuration memory cells are physically interleaved
+so that adjacent cells belong to different frames. This reduces the
+probability that a single particle causes several errors within the same
+frame~\cite{wp462}. In neutron tests of the XCKU040, fewer than 0.1\% of
+the observed configuration upset events were uncorrectable under the
+device's error-correction and interleaving scheme~\cite{maillard2015neutron}.
+The platform used in this study retains the device's physical interleaving
+but does not employ a configuration scrubbing controller
+(Section~\ref{sec:reliability-protection}).
+
+The proportion of multiple-cell events varies between devices. In neutron
+tests, Pérez-Celis and Wirthlin classified 27.7\% of the configuration upset
+events as MCUs in a 28\,nm Artix-7 device, 14.6\% in the XCKU040, and 5.6\%
+in the 16\,nm XCZU9EG~\cite[Table~VII]{perezcelis2020mcu}. Agiakatsikas et
+al.\ observed approximately 4\% MCUs in the XCZU9EG, with up to three
+affected bits per event and no MBU~\cite[Table~III]{agiakatsikas2024tr}.
+
+Pérez-Celis et al.\ injected recorded MCU patterns into Artix-7 designs.
+In their unmitigated design, they identified 73 additional failures beyond
+the 893 observed with single-bit injection, an increase of
+8.17\%~\cite[Table~II]{perezcelis2021mcufi}.
+
+This study considers single-bit upsets only. In the XCKU040 test above,
+about one event in seven affected several cells. Such upsets can produce
+failures that single-bit injection does not reveal. Their
+contribution to the failure rate of the ML-DSA accelerator remains
+unmeasured.
+
+\section{Cross-Sections, Environments, and Failure Rates}
+\label{sec:radiation-metrics}
+
+\subsection{Cross-Sections and Upset Rates}
+\label{sec:cross-section}
+
+The upset cross-section is an effective area that describes how readily a
+given type of particle causes an upset in a device. In a radiation test, the
+device is exposed to a known particle fluence $F$, measured in particles per
+cm$^2$. If $N_{\mathrm{upsets}}$ upsets are observed, the cross-section is
+\[
+  \sigma = \frac{N_{\mathrm{upsets}}}{F}.
+\]
+For example, 1{,}000 upsets at a fluence of $10^{10}$ particles/cm$^2$
+give a cross-section of $10^{-7}$\,cm$^2$. Dividing the cross-section of a
+memory by its number of bits gives the average cross-section per bit. This
+allows memories of different sizes to be compared~\cite{berg2019kintex}.
+
+Neutron cross-sections are measured at irradiation facilities such as the
+Los Alamos Neutron Science Center (LANSCE)~\cite{ug116} and
+ChipIr~\cite{agiakatsikas2024tr}. Proton irradiation
+has also been used to characterize FPGA
+memories~\cite{agiakatsikas2024tr,maillard2015neutron}. For heavy ions,
+the cross-section is commonly expressed as a function of linear energy
+transfer, the energy that an ion deposits per unit length of its path.
+A Weibull function is often fitted to the measured
+cross-sections~\cite{berg2019kintex,lee2015ku}.
+
+The particle flux $\Phi$ is the number of particles incident per unit area
+and unit time. For a given radiation environment and the corresponding
+effective cross-section, the upset rate is~\cite{agiakatsikas2024tr}
+\[
+  \lambda_{\mathrm{upset}} = \Phi\,\sigma .
+\]
+Rates are commonly expressed in failures in time (FIT), where one FIT
+corresponds to one event per $10^9$ device-hours~\cite{ug116}. Under a
+constant-rate model, the mean time to upset or mean time to failure
+(MTTF) is the reciprocal of the corresponding rate. For a rate $\lambda$
+in events per hour, the rate in FIT and the MTTF in hours are
+\begin{equation}
+  \lambda_{\mathrm{FIT}} = 10^9\,\lambda,
+  \qquad
+  \mathrm{MTTF} = \frac{1}{\lambda} = \frac{10^9}{\lambda_{\mathrm{FIT}}} .
+  \label{eq:fit}
+\end{equation}
+
+The JEDEC standard JESD89B gives a reference atmospheric neutron flux of
+approximately 12.95\,n/cm$^2$/h above 10\,MeV at sea level in New York
+City~\cite[Annex~A.2]{jesd89b}. Following the vendor's calculations, this
+study uses the rounded value of 13\,n/cm$^2$/h~\cite{maillard2015neutron}.
+
+For the 20\,nm UltraScale family, AMD reports neutron cross-sections of
+$2.55\times10^{-15}$\,cm$^2$/bit for configuration memory and
+$4.43\times10^{-15}$\,cm$^2$/bit for BRAM, each with a reported uncertainty
+of $\pm18\%$. These values were obtained from LANSCE beam tests following
+JESD89A~\cite{ug116}. At the reference flux, the upset rate of a
+configuration bit is therefore
+\[
+  13 \times 2.55\times10^{-15} \approx 3.3\times10^{-14}\,\mathrm{h}^{-1}.
+\]
+For $10^6$ bits, Equation~\eqref{eq:fit} gives approximately
+33\,FIT/Mb for configuration memory and, by the
+same calculation, 58\,FIT/Mb for BRAM. These estimates are close to the
+real-time soft-error rates of 32 and 58\,FIT/Mb that AMD reports from the
+Rosetta experiment, which monitors arrays of FPGAs under natural radiation
+at several altitudes~\cite{lesea2005rosetta,wp286,ug116}. The real-time rates
+also include upsets caused by protons and thermal neutrons but exclude those
+caused by alpha particles. AMD lists the alpha-particle rates separately, at
+9\,FIT/Mb for configuration memory and 16\,FIT/Mb for BRAM~\cite{ug116}.
+The main estimates of this study do not include them, but
+Section~\ref{sec:fi-results-rates} examines their effect.
+The vendor's tables give no corresponding neutron cross-sections for
+flip-flops or LUTRAM~\cite{ug116}.
+
+\subsection{Radiation Environments}
+\label{sec:radiation-environments}
+
+This study considers four radiation environments, namely sea level, flight
+altitude, a low Earth orbit (LEO), and a geostationary Earth orbit (GEO).
+
+\paragraph{Terrestrial environments.} Atmospheric neutron flux increases
+with altitude. At 40\,kft and latitudes above $60^{\circ}$, the flux is
+approximately 500 times the reference sea-level
+flux~\cite{agiakatsikas2024tr}. This factor is used to estimate the upset
+rate at flight altitude.
+
+\paragraph{Orbital environments.} In space, protons and heavy ions
+contribute to single-event effects. Their fluxes and energy distributions
+depend on the orbit, solar conditions, and shielding~\cite{barth2003env}.
+
+For GEO, this study uses the heavy-ion upset rates that Lee et al.\
+calculated with CREME96~\cite{tylka1997} for solar minimum conditions and
+100\,mils (2.54\,mm) of aluminum shielding. The reported rates are
+$7.54\times10^{-9}$ upsets per bit per day for configuration memory and
+$2.48\times10^{-8}$ for BRAM~\cite[Table~5]{lee2015ku}.
+
+For LEO, this study considers the orbit of the International Space Station
+(ISS), at an altitude of 420\,km and an inclination of $51.6^{\circ}$, with
+200\,mils (5.08\,mm) of aluminum shielding. For this orbit and shielding,
+Hiemstra et al.\ estimated a combined proton and heavy-ion upset rate of
+0.021 per day for an XCKU040 design using 75\% of the available
+resources~\cite[Sec.~VI]{hiemstra2016redw}. Their later paper gives the same
+value for a design without ECC or soft-error
+mitigation~\cite[Sec.~V.B]{hiemstra2018redw}.
+
+The ISS model assumes that the orbital upset rate per bit is proportional
+to the cross-section measured with 105\,MeV protons. The
+reference design's cross-section is approximated using the reported
+full-device values for CLBs and flip-flops together and for multipliers,
+and the BRAM cross-section per bit~\cite[Sec.~VI.B and Table~VI]{hiemstra2016redw}.
+With 22{,}118{,}400 BRAM bits (Table~\ref{tab:device}) and 75\% utilization,
+this gives
+\[
+  \sigma_{\mathrm{ref}} =
+  0.75\bigl[(0.99 + 1.79)\times10^{-9}
+  + 22{,}118{,}400 \times 2.52\times10^{-15}\bigr]\,\mathrm{cm}^2
+  \approx 4.39\times10^{-8}\,\mathrm{cm}^2 .
+\]
+The per-bit value is used for BRAM because it agrees better with the later
+estimates of 0.001 per day with ECC and 0.00086 per day with ECC and
+soft-error mitigation~\cite[Sec.~V.B]{hiemstra2018redw}. With the improvement
+factors of 3{,}272 and 1.77 reported for these
+techniques~\cite[Sec.~V.A]{hiemstra2018redw}, the model gives 0.0010 and
+0.00085 per day, whereas the reported full-device BRAM cross-section of
+$46.5\times10^{-9}$\,cm$^2$~\cite[Sec.~VI.B]{hiemstra2016redw} would give
+0.0012 and 0.0010 per day.
+
+Dividing the estimated daily rate by $\sigma_{\mathrm{ref}}$ gives a
+scaling factor of $4.78\times10^5$\,cm$^{-2}$\,day$^{-1}$. Applying this
+factor to the measured proton cross-sections of $1.89\times10^{-15}$ and
+$2.52\times10^{-15}$\,cm$^2$/bit~\cite[Table~VI]{hiemstra2016redw} gives
+approximately $9.0\times10^{-10}$ upsets per bit per day for configuration
+memory and $1.2\times10^{-9}$ for BRAM.
+
+Both orbital estimates are approximate. They depend on the assumed
+radiation environment and the measured cross-sections. The ISS estimate
+also assumes that the same scaling factor applies to both memory types.
+Other low Earth orbits are outside the scope of this study.
+
+\paragraph{Fleet size.} Each environment is evaluated for one device and
+for fleets of 1{,}000 and 10{,}000 devices. For $N$ independent devices with
+identical constant failure rates, the combined failure rate is
+$\lambda_{\mathrm{fleet}} = N\lambda_{\mathrm{device}}$. Its reciprocal
+gives the mean time until the first failure in the fleet.
+Section~\ref{sec:fi-results-rates} compares the terrestrial estimates with
+the corresponding projections of Agiakatsikas et al.~\cite{agiakatsikas2024tr}.
+
+\subsection{From Upset Rate to Application Failure Rate}
+\label{sec:application-error-rate}
+
+An upset causes an application failure only if it leads to an incorrect
+result or prevents an operation from completing. This distinction is
+reflected in the cross-sections used in radiation testing. The static
+cross-section counts memory upsets per unit fluence, while the dynamic
+cross-section counts application failures per unit
+fluence~\cite{agiakatsikas2024tr}.
+
+The VF introduced in Section~\ref{sec:essential-bits}
+expresses the fraction of upsets that cause a failure under the conditions
+considered. For configuration memory, AMD defines the device vulnerability
+factor over all configuration bits, including unused bits. The vendor
+reports a typical value of 5\% and a worst-case estimate of 10\%~\cite{ug116}.
+These values provide reference points for comparison with the experimental
+results of this study.
+
+The failure-rate model assumes independent single-bit upsets occurring at
+constant rates. Within each resource class, all bits are assumed to have the
+same upset rate. The fault-injection campaigns estimate the probability
+that an upset causes a failure.
+
+Let $N_c$ denote the number of bits in class $c$, $\sigma_c$ its
+cross-section per bit, and $f_c$ the probability that an upset in the class causes
+a failure. The measured VF, written as $\hat f_c$, is an estimate of $f_c$. For a particle flux $\Phi$, the
+upset rate of the class is $\Phi\,\sigma_c N_c$. Multiplying this rate by
+$f_c$ gives the failure-rate contribution of the class. Summing over the
+classes included in the model gives the application failure rate
+\begin{equation}
+  \lambda_{\mathrm{app}} = \Phi \sum_{c} \sigma_c\, N_c\, f_c .
+  \label{eq:app-rate}
+\end{equation}
+When upset rates per bit are available directly, as in the orbital
+scenarios, they replace the product $\Phi\,\sigma_c$ in the equation.
+Rates given per day are divided by 24 to obtain hourly rates. The result is
+converted to FIT with Equation~\eqref{eq:fit}.
+
+The contribution of a resource class therefore depends on its size, its
+susceptibility to radiation, and the fraction of upsets that cause a failure.
+A class with a high VF may contribute little to the total failure rate if
+it contains relatively few bits.
+
+The essential-bit approach discussed in Section~\ref{sec:essential-bits}
+corresponds to assuming $f_c = 1$ for the essential configuration bits.
+It gives an upper estimate of their contribution to the failure
+rate~\cite{berg2019kintex}. The campaigns of this study estimate this
+fraction experimentally.
+
+\subsection{Comparison with an ASIC}
+\label{sec:asic}
+
+In an ASIC, the logic functions and routing are fixed during fabrication.
+Such an ASIC has no FPGA configuration memory and is therefore unaffected by
+configuration-memory upsets. Flip-flops, latches, and embedded memories
+remain susceptible to
+radiation. A transient disturbance in combinational logic may also cause
+an error if a register captures it~\cite{baumann2005}.
+
+The failure-rate model for an ASIC realization assumes that the
+accelerator retains comparable application state and workload behavior.
+It uses the VFs measured for the application-memory classes of the FPGA as
+estimates for the corresponding ASIC storage elements and omits the
+configuration-memory contribution.
+
+The actual cross-sections depend on the fabrication technology and cell
+implementation. In the absence of measurements for an ASIC realization,
+the model uses the vendor's BRAM cross-section~\cite{ug116} as a proxy for SRAM
+at the same technology node. Section~\ref{sec:fi-results-asic} examines
+the influence of the assumed flip-flop cross-section separately.
+Transient disturbances in combinational logic are outside the experimental
+fault model. The comparison therefore illustrates the potential reduction
+in failure rate from removing FPGA configuration memory under these
+assumptions.
+
+Non-volatile FPGA technologies also offer alternatives to SRAM-based
+configuration memory. For example, Microchip reports that the configuration
+cells of its PolarFire FPGA family are immune to neutron-induced
+upsets~\cite{an5549}. This study does not estimate failure rates for these
+devices.
+
+\section{Reliability Evaluation and Protection}
+\label{sec:reliability-evaluation}
+
+\subsection{Fault Injection}
+\label{sec:reliability-fault-injection}
+
+Fault injection (FI) is an experimental technique in which faults are
+deliberately introduced into a system to evaluate its behavior. In
+reliability studies, the objective is to determine how faults affect the
+correct operation of the system. Three main approaches can be
+distinguished~\cite{smit2024fretz}.
+
+\paragraph{Physical fault injection.} Faults are induced directly in the
+device, for example through particle irradiation or laser pulses. This
+approach allows the physical response of the device to be studied, but
+requires specialized equipment and may damage the device.
+
+\paragraph{Simulation-based fault injection.} Faults are introduced into a
+register-transfer-level (RTL) or netlist model of the circuit. Simulation
+allows reliability to be evaluated before hardware is available, although
+large fault-injection campaigns can require considerable simulation time.
+
+\paragraph{Emulation-based fault injection.} Faults are introduced into a
+design implemented on an FPGA. Emulation allows the fault location to be
+controlled and can reduce the execution time of large campaigns compared
+with simulation. Some approaches add logic to the design, while others use
+existing device interfaces, such as the Joint Test Action Group (JTAG)
+port, to modify stored bits~\cite{smit2024fretz}.
+
+A fault model specifies the type of fault, its location, and the time at
+which it occurs. For example, a single-bit upset can be emulated by
+inverting one bit in the configuration memory or application memory.
+
+The time of injection can influence whether an upset causes a failure.
+Application data may be overwritten before it is read, while the effect of
+a configuration upset depends on whether the affected logic is used during
+the remaining observation period.
+
+This study uses emulation to estimate the fraction of single-bit upsets
+that cause application failures (Chapter~\ref{chap:methodology}).
+
+\paragraph{Statistical fault injection.}\label{sec:statistical-fi}
+For complex circuits, evaluating every possible fault location and
+injection time is often impractical. Statistical fault injection addresses
+this limitation by selecting a random sample of faults. The fraction of
+valid injections that cause a failure provides an estimate of the
+VF defined in Section~\ref{sec:essential-bits}.
+
+Leveugle et al.\ derive the sample size required to estimate this fraction
+for a specified margin of error and confidence
+level~\cite{leveugle2009date}. Section~\ref{sec:fi-statistics} describes
+how this approach is applied in this study.
+
+\Needspace{6\baselineskip}
+\subsection{Protection Mechanisms}
+\label{sec:reliability-protection}
+
+Several protection mechanisms can reduce the effects of upsets in FPGA
+designs.
+
+\begin{description}
+  \item[Error-correcting codes.] An ECC stores
+  additional check bits with each memory word. A single-error-correcting,
+  double-error-detecting (SECDED) code corrects a single-bit error and
+  detects a double-bit error within a protected word. The BRAMs of the
+  target device support SECDED protection for 64-bit data words using
+  eight check bits~\cite{ug573}. During a read operation, the corrected
+  data are presented at the output, while the error in the stored word
+  remains until the word is rewritten~\cite{pg326}.
+
+  \item[Configuration scrubbing.] Configuration memory is periodically
+  checked for errors, and correctable errors are repaired. This reduces
+  the time for which configuration errors persist and limits their
+  accumulation. AMD's Soft Error Mitigation controller uses
+  frame-level ECCs and a cyclic redundancy check (CRC)
+  over the configuration memory to detect errors. In its mitigation modes,
+  the controller can repair correctable errors~\cite{pg187}.
+
+  \item[Watchdog timer.] A watchdog timer monitors the execution of
+  software by requiring it to restart the timer periodically. If the
+  software stops doing so, the watchdog can initiate a system
+  reset~\cite{pg128}. A reset can restore operation after a hang, although
+  it does not repair errors in the FPGA configuration memory.
+
+  \item[Redundancy.] Duplication with comparison uses two copies of a
+  circuit and detects disagreements between their outputs. Triple modular
+  redundancy (TMR) uses three copies and a majority voter. An erroneous
+  output from one copy can be masked if the other two copies and the
+  voter operate correctly~\cite{pg268}.
+\end{description}
+
+Each mechanism has limitations. For example, multiple-bit upsets may
+exceed the correction capability of an ECC, while a
+persistent configuration error may require configuration repair even
+after a system reset.
+
+The experimental platform used in this study includes a watchdog timer
+with an interval of approximately 21\,ms. The accelerator itself contains
+none of the protection mechanisms described above
+(Section~\ref{sec:platform-architecture}).
+
+\section{Related Work}
+\label{sec:related-work}
+
+\subsection{Fault Attacks on ML-DSA and Dilithium}
+\label{sec:related-attacks}
+
+Previous studies have investigated the effects of deliberately induced
+faults on the security of Dilithium and ML-DSA implementations.
+Groot Bruinderink and Pessl showed that random faults can cause nonce reuse
+and key recovery in deterministic Dilithium~\cite{bruinderink2018dfa}.
+Jendral et al.\ recovered a secret-key vector from a faulty signature after
+voltage glitching of hedged ML-DSA~\cite{jendral2024fdtc}.
+Calle Viera et al.\ studied faults during verification that can lead to the
+acceptance of forged signatures~\cite{viera2023cardis}.
+
+These studies demonstrate the importance of considering faults in
+cryptographic implementations. Their objective is to assess the security
+consequences of faults under adversarial conditions. The present study
+addresses a different question, namely how frequently random single-bit
+upsets cause an accelerator to produce an incorrect result or fail to
+complete an operation.
+
+\subsection{Fault Detection and Redundancy}
+\label{sec:related-hw-mitigation}
+
+The NTT is a common target for error-detection
+techniques in lattice-based cryptographic implementations.
+
+Ahmadi et al.\ propose an algorithm-level error-detection scheme for
+NTT-based polynomial multiplication and evaluate it on FPGA and ARM
+platforms. In their FPGA designs, the scheme increases the latency by 8\%
+to 42\% in clock cycles~\cite[Tables~4 and~5]{ahmadi2024ntt}. For the
+designs generated with HLS, the authors report up to 9\% additional
+area~\cite[Sec.~7.1]{ahmadi2024ntt}.
+
+Bauer et al.\ propose an error-detection method for the NTT based on
+polynomial evaluation and interpolation, and apply it to ML-KEM and
+ML-DSA~\cite{bauer2024ntt}.
+
+These approaches provide protection at the level of individual arithmetic
+operations. Once an error is detected, a recovery mechanism, such as
+recomputation, may be required. Alternatively, TMR
+can mask an erroneous output from one replica at the cost of replicating
+the protected logic and adding majority voters~\cite{pg268}.
+
+The effectiveness of arithmetic-level protection for an entire accelerator
+also depends on the contribution of other resources, including control
+logic, memories, and interconnects, to its overall failure rate.
+
+\subsection{Fault Injection and Radiation Testing of FPGA Designs}
+\label{sec:related-fpga-fi}
+
+\paragraph{Radiation testing of the device family.} The radiation response
+of the Kintex UltraScale FPGA family has been characterized using heavy
+ions~\cite{lee2015ku,berg2019kintex}, neutrons~\cite{maillard2015neutron}, and
+protons~\cite{maillard2015neutron,hiemstra2016redw,hiemstra2018redw}.
+AMD also publishes neutron cross-sections and real-time soft-error rates
+for the device family~\cite{ug116}. These measurements provide the
+physical data used to estimate upset rates in
+Section~\ref{sec:radiation-metrics}.
+
+\paragraph{Radiation testing of applications.} Agiakatsikas et al.\
+evaluated a Zynq UltraScale+ MPSoC under neutron irradiation while running
+bare-metal benchmarks, Linux applications, and a deep-learning processing
+unit. They measured static and dynamic cross-sections and estimated mean
+times to upset and failure for terrestrial and avionic
+applications~\cite{agiakatsikas2024tr}.
+
+Like their work, the present study combines the radiation susceptibility of
+a device with the behavior of the implemented application. It estimates the
+vulnerability of the accelerator by fault injection and takes the physical
+upset rates from published measurements.
+
+\paragraph{Fault injection by emulation.} Sari et al.\ present FREtZ,
+an open-source framework that accesses the configuration memory of an FPGA
+through the JTAG interface and can be used for fault
+injection~\cite{sari2019fretz}. Smit et al.\ extend the framework to support injection at
+selected clock cycles or program-counter values in FPGA-based soft
+processors~\cite{smit2024fretz}.
+
+Pérez-Celis et al.\ use fault injection to reproduce multiple-cell upset
+patterns obtained from neutron irradiation
+experiments~\cite{perezcelis2021mcufi}. Their results illustrate the
+importance of the selected fault model when evaluating FPGA reliability.
+
+The present study uses SK-RAFT, a fault-injection tool developed by
+SOLIDKOSMOS, to emulate single-bit upsets through the JTAG
+interface~\cite{solidkosmosskraftproduct,solidkosmos2026skraft}.
+Chapter~\ref{chap:methodology} describes its integration into the
+experimental platform.
+
+\subsection{Open-Source Hardware Implementations of ML-DSA}
+\label{sec:related-implementations}
+
+BSC-LOCA provides an open-source HLS implementation of ML-DSA as part of
+its \emph{PQC-\allowbreak Crystals-\allowbreak HLS-\allowbreak Accelerators}
+repository~\cite{bscloca2025hls}. This study uses a revised version of its
+ML-DSA-44 signing and verification kernels
+(Chapter~\ref{chap:implementation}).
+
+Norga et al.\ present ML-DSA-OSH, an open-source hardware implementation
+written in Verilog and the VHSIC Hardware Description Language (VHDL). It supports key generation, signing, and
+verification for all three ML-DSA parameter
+sets~\cite{norga2026osh,cosic2025osh}.
+
+The BSC-LOCA implementation was chosen for two practical reasons. Its
+kernels are written in C++ for HLS, so the interfaces could be revised in the
+C++ source without designing RTL by hand. The HLS tool also exports the
+accelerator as a packaged core with standard bus
+interfaces~\cite{ug1399}, which simplified its integration into the SoC
+(Section~\ref{sec:impl-integration}).
+
+\subsection{Positioning of This Study}
+\label{sec:related-positioning}
+
+The literature reviewed above addresses the security consequences of
+deliberately induced faults, error detection in individual arithmetic
+blocks, the radiation susceptibility of FPGA devices, and the reliability
+of other FPGA applications. The reviewed studies leave open the question
+of how random single-bit upsets affect the operation of an ML-DSA signing
+and verification accelerator.
+
+This thesis evaluates an ML-DSA-44 accelerator implemented on a Kintex
+UltraScale FPGA. It examines upsets in essential configuration bits,
+flip-flops, LUTRAM contents, and BRAM contents. Two
+fault-injection campaigns compare the effects of upsets introduced before
+and during bursts of operations using matched targets and inputs.
+
+The measured VFs are combined with published radiation
+data to estimate application failure rates at sea level, at flight
+altitude, and in orbit. The results are also used to estimate the failure
+rate of a hypothetical ASIC and to identify hardware resources that could
+benefit from protection.

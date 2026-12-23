@@ -1,0 +1,89 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[fig,
+    ci/.style={{Bar[width=5pt]}-{Bar[width=5pt]}, line width=0.5pt},
+    len/.style={diamond, draw=black, fill=white, inner sep=1.4pt},
+  ]
+\pgfplotsset{vfpanel/.style={
+  ybar stacked, bar width=17pt, height=6.6cm, ymin=0, ymax=47,
+  width=0.46\textwidth, enlarge x limits=0.14,
+  symbolic x coords={ess,ff,lut,bram},
+  xtick=data, xticklabel style={align=center, font=\scriptsize},
+  xticklabels={{Essential\\bits},{Flip-flops},{LUTRAM\\contents},{BRAM\\contents}},
+  yticklabel style={font=\scriptsize}, ylabel style={font=\footnotesize},
+  ymajorgrids, grid style={gray!25}, title style={font=\small},
+}}
+% Left panel: idle timing
+\begin{axis}[vfpanel, name=idle, title={Before a burst},
+  ylabel={Vulnerability factor (\%)},
+  legend style={at={(0.0,1.2)}, anchor=south west, legend columns=-1,
+  font=\scriptsize, draw=none, fill=none, /tikz/every even column/.append
+  style={column sep=3pt}},
+  area legend,
+]
+\addplot[fill=gray!70, draw=black] coordinates
+  {(ess,30.5457) (ff,4.2999) (lut,0) (bram,0.5841)};
+\addlegendentry{SDC}
+\addplot[fill=gray!30, draw=black] coordinates
+  {(ess,9.6855) (ff,4.2448) (lut,0) (bram,0.8031)};
+\addlegendentry{DUE}
+% Latent outcomes are drawn but too few to be visible, so they have no legend entry.
+\addplot[fill=white, draw=black, forget plot] coordinates
+  {(ess,0.0312) (ff,0) (lut,0) (bram,0)};
+\addlegendimage{legend image code/.code={\draw[ci] (0.3cm,-0.12cm) --
+  (0.3cm,0.12cm);}}
+\addlegendentry{95\% interval}
+\addlegendimage{legend image code/.code={\node[len] at (0.3cm,0) {};}}
+\addlegendentry{Lenient VF}
+\coordinate (a1) at (axis cs:ess,39.29);  \coordinate (b1) at (axis cs:ess,41.25);
+\coordinate (l1) at (axis cs:ess,36.66);
+\coordinate (a2) at (axis cs:ff,7.99);    \coordinate (b2) at (axis cs:ff,9.14);
+\coordinate (l2) at (axis cs:ff,8.26);
+\coordinate (a3) at (axis cs:bram,1.17);  \coordinate (b3) at (axis cs:bram,1.64);
+\coordinate (l3) at (axis cs:bram,1.39);
+\coordinate (z0) at (axis cs:lut,0);      \coordinate (z1) at (axis cs:lut,0.031);
+\node[font=\scriptsize, above] at (axis cs:ess,41.25) {40.26};
+\node[font=\scriptsize, above] at (axis cs:ff,9.14) {8.54};
+\node[font=\scriptsize, above] at (axis cs:lut,0.4) {0};
+\node[font=\scriptsize, above] at (axis cs:bram,1.64) {1.39};
+\end{axis}
+% Right panel: during timing, same scale
+\begin{axis}[vfpanel, name=during, title={During a burst},
+  at={(idle.outer south east)}, anchor=outer south west, xshift=1mm,
+  yticklabels={},
+]
+\addplot[fill=gray!70, draw=black] coordinates
+  {(ess,29.6855) (ff,4.9771) (lut,0.2603) (bram,1.0829)};
+\addplot[fill=gray!30, draw=black] coordinates
+  {(ess,9.4648) (ff,4.6439) (lut,0) (bram,0.7913)};
+\addplot[fill=white, draw=black] coordinates
+  {(ess,0.1145) (ff,0.1458) (lut,0) (bram,0)};
+\coordinate (a4) at (axis cs:ess,38.29);  \coordinate (b4) at (axis cs:ess,40.25);
+\coordinate (l4) at (axis cs:ess,35.88);
+\coordinate (a5) at (axis cs:ff,9.19);    \coordinate (b5) at (axis cs:ff,10.38);
+\coordinate (l5) at (axis cs:ff,9.30);
+\coordinate (a6) at (axis cs:lut,0.18);   \coordinate (b6) at (axis cs:lut,0.38);
+\coordinate (l6) at (axis cs:lut,0.16);
+\coordinate (a7) at (axis cs:bram,1.62);  \coordinate (b7) at (axis cs:bram,2.17);
+\coordinate (l7) at (axis cs:bram,1.60);
+\node[font=\scriptsize, above] at (axis cs:ess,40.25) {39.26};
+\node[font=\scriptsize, above] at (axis cs:ff,10.38) {9.77};
+\node[font=\scriptsize, above] at (axis cs:lut,0.38) {0.26};
+\node[font=\scriptsize, above] at (axis cs:bram,2.17) {1.87};
+\end{axis}
+% Intervals and lenient VF on top of the bars
+\foreach \i in {1,...,7} {\draw[ci] (a\i) -- (b\i); \node[len] at (l\i) {};}
+\draw[{Bar[width=5pt]}-, line width=0.5pt] (z1) -- (z0);
+\end{tikzpicture}%
+}
+\caption[Vulnerability factor by class and timing]{Strict and lenient
+vulnerability factors by class and timing. The bars show the strict VF by
+outcome and the diamonds show the lenient VF (Table~\ref{tab:fi-outcomes}).
+The numbers give the strict VF in percent. Latent outcomes are included in the
+strict VF but are too few to be visible in the bars (at most 0.15\% of the trials
+in a class). Error bars show 95\% Wilson intervals. For LUTRAM contents at idle timing,
+no failures were observed and the one-sided 95\% upper bound is
+approximately 0.031\%.}
+\label{fig:vf}
+\end{figure}

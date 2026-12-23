@@ -1,0 +1,183 @@
+\chapter{Introduction}
+\label{chap:introduction}
+
+\section{Motivation}
+\label{sec:intro-motivation}
+
+A recipient who trusts the signer's public key can use a digital signature to
+verify the origin and integrity of a message~\cite{fips204}. Digital signatures are
+used to authenticate software, users, and devices~\cite[Sec.~3.1]{nist2026ir8547}. In each case,
+the verification result determines whether something is accepted or rejected.
+For example, an embedded device may verify a signature before installing a
+firmware update. If a hardware fault causes the device to reject a valid
+signature, the update may be delayed. If a fault causes it to accept an
+invalid signature, the device could install modified firmware. A fault in the
+system that signs the update could also produce an invalid signature.
+
+Large-scale quantum computers would put many widely used public-key
+cryptosystems at risk, including digital signatures based on integer
+factorization and discrete logarithms~\cite[Sec.~1.2]{fips204}.
+In August 2024, the National Institute of Standards and Technology (NIST)
+published its first three post-quantum cryptography standards, which are
+designed to resist attacks by such computers. They specify
+the Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM), the
+Module-Lattice-Based Digital Signature Algorithm (ML-DSA), and the Stateless
+Hash-Based Digital Signature Algorithm (SLH-DSA)~\cite{fips203,fips204,fips205}.
+A further signature standard, the FFT over NTRU-Lattice-Based Digital Signature
+Algorithm (FN-DSA)~\cite{nist2024announcement}, is derived from the Falcon signature
+scheme and is still in development at the time of writing~\cite[Sec.~2.1.1]{nist2026ir8547}.
+This thesis studies ML-DSA, which is specified in Federal Information
+Processing Standard (FIPS)~204. Its signatures are smaller than those of
+SLH-DSA, and an open-source hardware implementation is available, which
+makes it a suitable choice for this study
+(Section~\ref{sec:algorithm-selection}).
+
+Radiation is one possible cause of hardware faults. In a
+field-programmable gate array (FPGA) based on static random-access memory
+(SRAM), it can change the value of a stored bit, which is called an
+\emph{upset}~\cite{baumann2005}. Configuration memory determines how the
+circuit operates, so an upset there can alter the circuit until the
+configuration is restored. Application memory holds data and control state.
+An upset there can affect several operations, but the circuit may also
+overwrite the affected value before using it
+(Section~\ref{sec:reliability-memory}).
+
+How often upsets occur depends on the operating environment. At an altitude of
+40{,}000\,ft (40\,kft, about 12.2\,km) and latitudes above $60^{\circ}$,
+the flux of atmospheric neutrons, which can cause upsets, is about 500 times
+the reference sea-level value~\cite{agiakatsikas2024tr}.
+Even at sea level, a failure that is rare in one device may occur
+frequently across a large fleet.
+
+\section{Problem Statement and Scope}
+\label{sec:intro-problem}
+
+FIPS~204 specifies the expected results of signing and
+verification~\cite{fips204}. How often a single-bit upset changes those
+results or prevents an operation from completing depends on the hardware
+and the workload. The literature reviewed in Chapter~\ref{chap:background}
+leaves this question open for an ML-DSA signing and verification accelerator.
+
+This thesis evaluates an implementation of ML-DSA-44, the smallest
+ML-DSA parameter set, on an AMD Kintex UltraScale XCKU040 FPGA.
+The starting point was the open-source high-level synthesis (HLS)
+accelerator developed by the Barcelona Supercomputing Center Laboratory
+for Open Computer Architecture (BSC-LOCA)~\cite{bscloca2025hls}. HLS
+generates a hardware description from C or C++ code. The accelerator's
+interfaces were revised to follow the signing and verification functions of
+FIPS~204 (Chapter~\ref{chap:implementation}). The study covers signing and
+verification with pure ML-DSA-44. Key generation and the pre-hash variant,
+HashML-DSA, are outside its scope.
+
+Two fault-injection campaigns, in which stored bits were deliberately
+inverted, examined four resource classes. The first class comprised the
+essential configuration bits, which the design tools identify as associated
+with the implemented circuit (Section~\ref{sec:essential-bits}).
+The other three were types of application memory, namely flip-flops,
+lookup-table RAM (LUTRAM) contents, and block RAM (BRAM) contents. In this
+thesis, LUTRAM covers lookup tables used as distributed RAM or as shift
+registers.
+
+Each campaign consisted of many separate tests, called \emph{trials}. Each
+trial targeted one bit and used a workload of twelve operations called a
+\emph{burst}. The burst used four input vectors from a pool of 4{,}096, each
+containing a message, a context string, and the signing randomness. For each
+vector, the accelerator
+signed the message, verified the reference signature, and checked a modified
+signature that it was expected to reject. In the first campaign, the upset was
+introduced before the burst. In the second, the host computer scheduled the
+injection at a random point within the estimated burst duration. In both
+campaigns, the same operations were normally repeated after the burst to
+check whether an error remained. Testing the same target bits with the same
+inputs made it possible to compare the two timing conditions.
+
+The study concerns reliability under random upsets and does not assess
+deliberate attacks. The primary analysis counts a trial as a failure if
+an operation produces a result different from the expected one or fails
+to complete. This includes errors first observed when the burst was
+repeated. Each trial counts as at most one failure
+(Section~\ref{sec:fi-outcomes}). Trials that did not meet the experimental
+conditions, for example because additional configuration bits changed, were
+excluded and replaced. All other trials are called \emph{valid}.
+
+The experiments measure the fraction of trials that fail. Estimating
+how often failures occur in service also requires information on how
+often the stored bits are upset. The analysis combines the measurements
+with published radiation data for sea level, a flight altitude of
+40\,kft at high latitudes, the orbit of the International Space Station,
+and a geostationary Earth orbit. It considers one device and fleets of
+1{,}000 and 10{,}000 devices. The measurements are also used to estimate the
+failure rate of a hypothetical application-specific integrated circuit
+(ASIC), which would have no configuration memory.
+
+\section{Research Questions}
+\label{sec:intro-rq}
+
+\begin{description}
+  \item[RQ1] How often does a single-bit upset cause the accelerator to fail,
+  and how does this vary with the resource class and the timing of the upset?
+  What failure rates do these observations imply for the environments studied?
+
+  \item[RQ2] How does the estimated failure rate of a hypothetical ASIC
+  compare with that of the FPGA? How sensitive is the comparison to the
+  memory implementation and the assumed upset rates?
+
+  \item[RQ3] Where in the design are failures concentrated? What mechanisms
+  could explain the observed patterns, and which changes could improve
+  reliability while preserving the expected outputs in fault-free operation?
+\end{description}
+
+\section{Contributions}
+\label{sec:intro-contributions}
+
+\begin{enumerate}
+  \item The original accelerator interfaces were compared with FIPS~204.
+  The revised accelerator formats messages with their context strings,
+  computes the message representative (the hash value that is signed) on
+  chip, and accepts signing randomness as an input. Its outputs agreed with
+  an independent reference implementation on all 4{,}096 input vectors
+  (Chapter~\ref{chap:implementation}).
+
+  \item A test platform built around a MicroBlaze~V
+  system on chip (SoC) integrated the fault-injection tool
+  SK-RAFT~\cite{solidkosmos2026skraft}, self-checking firmware, and host
+  software to automate fault injection, outcome classification, and
+  recovery (Chapters~\ref{chap:methodology} and~\ref{chap:implementation}).
+
+  \item Two campaigns produced 76{,}225 valid trials. A paired statistical
+  analysis compared 37{,}808 target bits tested with the same inputs at
+  both timings. Compared with upsets introduced before a burst, upsets
+  during a burst caused failures less often in essential configuration bits
+  and more often in all three classes of application memory
+  (Chapter~\ref{chap:evaluation}).
+
+  \item The FPGA failure-rate model estimates the mean time to the first
+  failure for a single device and for fleets in all four environments.
+  The main sea-level estimate covers essential configuration bits, which
+  accounted for about 99\% of the failure rate, and BRAM contents
+  (Section~\ref{sec:fi-results-rates}).
+
+  \item A model of a hypothetical ASIC used the FPGA measurements to
+  examine how the failure rate changes with the storage of the accelerator's
+  constant tables and the assumed upset sensitivity of flip-flops
+  (Section~\ref{sec:fi-results-asic}).
+
+  \item Grouping failures by resource type and register role showed that
+  control registers in first-in, first-out (FIFO) buffers made up about
+  9\% of the sampled flip-flops but accounted for most flip-flop failures
+  at both timings. The analysis led to seven proposed protection measures,
+  which remain to be evaluated (Chapter~\ref{chap:protection}).
+\end{enumerate}
+
+\section{Structure of the Thesis}
+\label{sec:intro-structure}
+
+Chapter~\ref{chap:background} introduces ML-DSA and FPGA reliability and
+reviews related work. Chapter~\ref{chap:methodology} describes the
+experiments and statistical methods, and Chapter~\ref{chap:implementation}
+the accelerator and the test platform. Chapter~\ref{chap:evaluation} reports
+the measurements, failure-rate estimates, and limitations.
+Chapter~\ref{chap:protection} examines possible explanations for the
+failures and proposes protection measures.
+Chapter~\ref{chap:conclusion} answers the research questions, outlines
+future work, and describes the published data and code.

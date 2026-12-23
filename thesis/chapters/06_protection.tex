@@ -1,0 +1,485 @@
+\chapter{Failure Localization and Proposed Protection Measures}
+\label{chap:protection}
+
+This chapter addresses RQ3. It groups the failures observed in the two
+campaigns by the part of the accelerator that contained the injected bit, where
+this could be identified. It then discusses possible explanations for these
+failures and proposes seven measures to improve reliability. The measures were
+not implemented or evaluated in this study.
+
+\section{Attributing Failures to the Design}
+\label{sec:attribution}
+
+\paragraph{Location.}
+The design hierarchy identifies the module that contains each sampled flip-flop.
+This is a useful indication of where a failure arises. In all but one of the
+main-burst failures involving flip-flops in the two kernels, the first failure
+was observed in an operation of the kernel that contained the target register
+(Section~\ref{sec:fi-results-modules}).
+
+\paragraph{Register roles.}
+The analysis assigns each sampled flip-flop to one role using its net
+name in the logic-location file of the FI build. The first matching rule
+in the following list determines the role.
+\begin{itemize}
+  \item \emph{Bus adapters.} The AXI master adapters and the control interface.
+  \item \emph{FIFO control.} The read and write addresses, word
+  counters, and the empty and full flags of the stream FIFOs (\texttt{raddr},
+  \texttt{waddr}, \texttt{mOutPtr}, \texttt{num\_data\_cnt}, \texttt{empty\_n},
+  \texttt{full\_n}).
+  \item \emph{Finite-state machine (FSM) state.} The state registers of the generated controllers.
+  \item \emph{Pipeline and handshake control.} The registers that enable, start,
+  and end a process or a pipelined loop, such as \texttt{ap\_enable\_reg},
+  \texttt{ap\_start}, \texttt{ap\_done}, and \texttt{ap\_ready}.
+  \item \emph{FIFO data.} The storage registers of shallow FIFOs.
+  \item \emph{Datapath and loop state.} All other registers.
+\end{itemize}
+
+\paragraph{Streams.}
+The stream map derived from the generated RTL lists 576 FIFOs. The
+processes that write and read each FIFO determine its group. The seven
+groups are streams between NTT layers, streams into or out of an NTT,
+hashing and sampling, input unpacking, checks and output decisions,
+dataflow start signals, and other arithmetic. Each FIFO register belongs
+to the group of its stream.
+
+\paragraph{Memories and configuration bits.}
+BRAM cell names distinguish the forward and inverse NTT twiddle tables, stream
+FIFOs, and working arrays. For LUTRAM, the records identify the site but give no
+cell name. Essential configuration bits are grouped by their frame addresses.
+These identify the column and the clock-region row but do not show which process
+uses a bit.
+
+Groups with fewer than 50 sampled targets give imprecise estimates. Their
+results are therefore only an indication.
+
+\section{Where the Failures Arise}
+\label{sec:where-failures}
+
+Table~\ref{tab:roles} gives the outcomes by register role. The share of
+a role is the fraction of all sampled flip-flops assigned to it. Its VF
+is the fraction of valid trials within that role that failed.
+
+\begin{table}[htbp]
+\centering
+\caption[Flip-flop outcomes by register role]{Flip-flop outcomes by
+register role for all valid trials at each timing. The VF is given in
+percent with its 95\% Wilson interval. Invalid signatures are counted
+for SDC trials in which the first differing signature failed independent
+verification. A trial that ended in a hang counts only as a hang. Transient SDCs
+and latent outcomes are included in the failures but not listed separately.}
+\label{tab:roles}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Role & Timing & \shortstack{Flip-\\flops} & Share & VF & Failures &
+\shortstack{Persistent\\SDCs} & \shortstack{Invalid\\signatures} & Hangs \\
+\midrule
+FIFO control            & idle   & 777     & 8.6\%  & 76.32 (73.21--79.17) & 593 & 305 & 146 & 273 \\
+                        & during & 837     & 8.7\%  & 76.11 (73.10--78.87) & 637 & 247 & 163 & 288 \\
+Pipeline and handshake  & idle   & 128     & 1.4\%  & 67.97 (59.46--75.43) & 87  & 26  & 11  & 61  \\
+                        & during & 137     & 1.4\%  & 68.61 (60.42--75.79) & 94  & 20  & 11  & 63  \\
+FSM state               & idle   & 66      & 0.7\%  & 25.76 (16.75--37.43) & 17  & 8   & 5   & 5   \\
+                        & during & 73      & 0.8\%  & 28.77 (19.65--40.01) & 21  & 8   & 2   & 10  \\
+Bus adapters            & idle   & 323     & 3.6\%  & 7.43 (5.04--10.82)   & 24  & 2   & 3   & 19  \\
+                        & during & 335     & 3.5\%  & 6.87 (4.62--10.09)   & 23  & 5   & 4   & 17  \\
+FIFO data               & idle   & 471     & 5.2\%  & 4.03 (2.60--6.21)    & 19  & 11  & 2   & 8   \\
+                        & during & 503     & 5.2\%  & 4.57 (3.07--6.77)    & 23  & 9   & 2   & 7   \\
+Datapath and loop state & idle   & 7{,}305 & 80.5\% & 0.48 (0.34--0.67)    & 35  & 9   & 5   & 19  \\
+                        & during & 7{,}719 & 80.4\% & 1.81 (1.54--2.14)    & 140 & 8   & 30  & 61  \\
+\midrule
+All                     & idle   & 9{,}070 & 100\%  & 8.54 (7.99--9.14)    & 775 & 361 & 172 & 385 \\
+                        & during & 9{,}604 & 100\%  & 9.77 (9.19--10.38)   & 938 & 297 & 212 & 446 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{FIFO control.}
+In the idle campaign, FIFO control registers accounted for 777 of the
+9{,}070 sampled flip-flops (8.6\%) and 593 of the 775 flip-flop failures
+(76.5\%). For injections during bursts, they accounted for 637 of 938
+failures (67.9\%). Of the 777 matched targets, 585 failed at both timings,
+eight only when the injection preceded the burst, and eleven only when it
+occurred during the burst. The difference was not statistically significant
+($p=0.50$).
+
+Table~\ref{tab:fifo-registers} breaks down the results of the idle campaign
+by register. An upset
+in the stored-word count or in one of the two addresses caused a failure in more
+than nine out of ten trials (91.51\% to 97.90\%). All 77 failures involving the
+full-flag counter and the not-full flag were hangs. Across the stream groups,
+the FIFO control registers between NTT layers accounted for 430 of the 9{,}070
+sampled flip-flops (4.7\%) and 355 of the 775 flip-flop failures (45.8\%).
+
+\begin{table}[htbp]
+\centering
+\caption[FIFO control registers at idle timing]{The control registers of the
+stream FIFOs at idle timing. VF in percent with its 95\% Wilson interval. The
+not-full flag has fewer than 50 sampled targets.}
+\label{tab:fifo-registers}
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Register & Function & Flip-flops & VF & SDCs & Hangs \\
+\midrule
+\texttt{waddr}        & write address    & 143 & 97.90 (94.01--99.28)   & 92  & 48 \\
+\texttt{raddr}        & read address     & 163 & 92.02 (86.83--95.28)   & 102 & 48 \\
+\texttt{mOutPtr}      & stored-word count & 212 & 91.51 (86.98--94.56)  & 104 & 90 \\
+\texttt{num\_data\_cnt} & full-flag count & 168 & 25.00 (19.06--32.06) & 0   & 42 \\
+\texttt{empty\_n}     & not-empty flag   & 56  & 57.14 (44.14--69.23)   & 22  & 10 \\
+\texttt{full\_n}      & not-full flag    & 35  & 100.00 (90.11--100.00) & 0   & 35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Pipeline, handshake, and FSM state.}
+In the idle campaign, 87 of 128 trials involving pipeline and handshake
+registers failed. Of these failures, 61 were hangs. The same 87 matched
+targets failed at both timings. For FSM state registers, the observed VF
+was 25.76\% for injections before a burst and 28.77\% for injections during
+a burst.
+
+\paragraph{Datapath and loop state.}
+In the idle campaign, this group accounted for 80.5\% of the sampled
+flip-flops but only 35 of the 775 failures (4.5\%). For injections during
+bursts, it accounted for 140 of the 938 failures (14.9\%). Only eight of
+the 79 SDCs in this group at that timing were persistent. In the paired
+comparison, the group
+accounted for most of the increase in the flip-flop failure fraction
+(Table~\ref{tab:fi-paired}).
+
+\paragraph{BRAM contents.}
+The twiddle tables accounted for all 133 BRAM failures in the idle campaign
+and 133 of the 180 failures caused by injections during bursts
+(Table~\ref{tab:fi-outcomes}). The remaining 47 failures comprised 43 in
+6{,}009 stream FIFO trials and four in 817 working-array trials. All 47 were
+transient SDCs.
+
+\paragraph{Configuration bits.}
+The analysis infers the type of each configuration column from its number of
+frames. The largest minor frame address sampled in a column, across both
+campaigns and all rows, indicates this number. The values form three separate
+groups, 2--3, 10--11, and 45--57, referred to here as narrow, CLB, and
+interconnect columns (Table~\ref{tab:ess-columns}). All sampled flip-flop and
+LUTRAM sites were in the columns classified as CLB columns, which supports this
+assignment.
+
+In the idle campaign, interconnect columns accounted for 64.4\% of the
+sampled essential bits and 3{,}070 of the 3{,}866 failures (79.4\%). The failures were
+spread over all five clock-region rows roughly in proportion to the sampled
+bits. Each row contained 16.6\% to 22.0\% of these bits and 17.4\% to 24.7\% of
+the failures.
+
+\begin{table}[htbp]
+\centering
+\caption[Essential-bit failures by inferred column type]{Essential-bit
+trials by inferred column type. Both VFs are percentages. The 95\% Wilson
+intervals and the shares of failures refer to idle timing.}
+\label{tab:ess-columns}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Idle timing} & \multicolumn{2}{c}{During a burst} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Column type & Columns & Trials & VF & \shortstack{Share of\\failures} & Trials & VF \\
+\midrule
+CLB          & 101 & 3{,}354 & 23.49 (22.09--24.96) & 20.4\% & 3{,}355 & 21.97 \\
+Interconnect & 66  & 6{,}182 & 49.66 (48.41--50.91) & 79.4\% & 6{,}183 & 48.94 \\
+Narrow       & 21  & 66      & 12.12 (6.27--22.14)  & 0.2\%  & 66      & 12.12 \\
+\midrule
+All          & 188 & 9{,}602 & 40.26 (39.29--41.25) & 100\%  & 9{,}604 & 39.26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the idle campaign, 3{,}863 trials with injections into essential bits
+failed in the main burst. The first failure occurred during signing in
+61.8\% of these trials, during verification of the expected signature in
+38.1\%, and during verification of the modified signature in 0.1\%. Three further failures were latent. Signing is the
+first operation for each vector, so an upset in logic shared by both kernels
+would usually appear there first.
+
+\paragraph{Types of failure.}
+The proposed measures address different types of failure. Table~\ref{tab:kinds}
+shows how often each type occurred. The independent verifier checked only the first signature that
+differed from the expected result in each burst. A later signature could also
+have been invalid, so the numbers of invalid signatures are lower bounds
+(Section~\ref{sec:fi-outcomes}).
+
+\begin{table}[htbp]
+\centering
+\caption[Types of failure by resource class]{Number of trials with each type of
+failure. \emph{Invalid signature}: the first signature that differed from the
+expected one failed independent verification. \emph{False reject}: the
+accelerator rejected the expected signature, which is valid. \emph{Different but
+valid}: the only errors were signatures that differed from the expected ones, and
+the first of them passed independent verification. A few trials had both an
+invalid signature and a false reject. A trial that ended in a hang counts only as
+a hang. Latent outcomes are not listed.}
+\label{tab:kinds}
+\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Class & Timing & Trials & \shortstack{Invalid\\signature} & \shortstack{False\\reject} & \shortstack{Different\\but valid} & Hang \\
+\midrule
+Essential bits   & idle   & 9{,}602 & 1{,}197 & 1{,}392 & 346 & 930 \\
+                 & during & 9{,}604 & 1{,}155 & 1{,}373 & 325 & 909 \\
+Flip-flops       & idle   & 9{,}070 & 172     & 194     & 26  & 385 \\
+                 & during & 9{,}604 & 212     & 223     & 45  & 446 \\
+BRAM contents    & idle   & 9{,}588 & 29      & 27      & 0   & 77  \\
+                 & during & 9{,}604 & 45      & 33      & 26  & 76  \\
+LUTRAM contents  & idle   & 9{,}549 & 0       & 0       & 0   & 0   \\
+                 & during & 9{,}604 & 8       & 7       & 10  & 0   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Possible Explanations for the Observed Failures}
+\label{sec:mechanisms}
+
+The HLS source and the generated RTL suggest several explanations for the
+observed patterns. These explanations fit the results, but they could not be
+checked directly, because the campaigns recorded only the outcome of each
+operation and not how an error spread through the circuit.
+
+\paragraph{Configuration bits.}
+The interconnect columns contain the settings of the programmable routing. An
+upset there can interrupt a connection or create an unintended one
+(Table~\ref{tab:upset-effects}), which can affect every value that uses this
+connection. An upset in the truth table of a LUT changes the output for only one
+combination of its inputs and has no effect if this combination does not occur.
+This could explain why the VF was about twice as high in the interconnect columns
+(49.66\%) as in the CLB columns (23.49\%).
+
+\paragraph{Persistence across operations.}
+The accelerator passes data between concurrent processes through FIFOs. The read
+and write addresses of a FIFO determine which words the processes exchange. An
+error in one of them can affect all later transfers, because the FIFOs are not
+reset between operations. This is consistent with the results. Of the SDCs
+involving FIFO control, 305 of 320 were persistent for injections before a
+burst, compared with 247 of 340 for injections during a burst. The latter
+share is lower because fewer operations remain after the upset
+(Section~\ref{sec:fi-results-modules}).
+
+\paragraph{Hangs.}
+A process waits when a FIFO that it reads is empty or a FIFO that it writes is
+full. If an upset makes a FIFO appear full, the writing process can remain
+blocked indefinitely. A process can also remain blocked if its start signal
+is lost. This is consistent with the hangs observed in the idle campaign.
+Hangs account for all 77 failures involving the full-flag counter and the
+not-full flag, and for all 41 failures in the control
+registers of the FIFOs that carry the start signals.
+
+Signing can also take longer if the kernel repeatedly discards a candidate and
+starts another iteration. The firmware records a timeout in both cases and
+cannot distinguish between them.
+
+\paragraph{Temporary data and constants.}
+An upset in temporary data has no effect if the value is overwritten before it is
+read. During a burst, the value is more likely to be in use, which could explain
+the higher failure fraction of the datapath registers
+(Section~\ref{sec:fi-results-paired}). The twiddle tables keep their values
+across operations, so an error in a stored constant can affect every later
+computation that uses it. This is consistent with their similar failure
+fractions at the two timings.
+
+\paragraph{Different but valid signatures.}
+Many signatures are valid for the same key and message
+(Section~\ref{sec:fi-outcomes}). An upset can therefore lead to a signature that
+differs from the expected one and still passes verification. Checking the
+validity of a signature does not detect these cases, but the signature can still
+be used.
+
+\section{Proposed Protection Measures}
+\label{sec:protection-measures}
+
+The seven measures in Table~\ref{tab:measures} aim to prevent errors, detect them
+before a result is used, or limit their effects on later operations. One trial
+can motivate more than one measure, so the counts in the table cannot be added.
+
+For the same inputs, including the signing randomness, a modified design should
+still produce the expected results in fault-free operation. If it detects an
+internal error, it should report this separately from a normal verification
+decision, and the caller should receive neither a signature nor an acceptance
+decision.
+
+\begin{table}[!htb]
+\centering
+\caption[Proposed protection measures]{Proposed measures and the
+observations that motivate them. The \emph{Idle} and \emph{During} columns
+give counts for injections before and during bursts, respectively. These
+counts do not predict how many failures each measure would prevent or detect.}
+\label{tab:measures}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}rr>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+Proposed measure & Purpose & Observation in the tested design & Idle & During & Implementation requirements \\
+\midrule
+M1 Verify before release & Withhold invalid signatures &
+SDC trials with an invalid signature & 1{,}398 & 1{,}420 &
+One additional verification per signing \\
+\addlinespace
+M2 Framed streams & Detect inconsistent frame boundaries &
+SDCs involving FIFO control & 320 & 340 &
+Frame markers and checks at the receiver \\
+\addlinespace
+M3 Checked decisions & Require a result for the current operation &
+Trials with an invalid signature in FIFO control for
+checks and output decisions & 10 & 10 & Explicit status and operation identifiers \\
+\addlinespace
+M4 Signing iteration limit & Limit repeated signing attempts &
+Hangs involving signing FIFO control, with cause unresolved & 238 & 248 &
+Iteration counter and error handling \\
+\addlinespace
+M5 Smaller FIFOs & Reduce the amount of control state &
+Failures involving FIFO control & 593 & 637 &
+Depth analysis and validation of revised FIFOs \\
+\addlinespace
+M6 Stream initialization & Limit carry-over between operations &
+Persistent SDCs involving FIFO control & 305 & 247 &
+A reset or flush between operations \\
+\addlinespace
+M7 Protected twiddle tables & Preserve the values of constants &
+BRAM failures in twiddle tables & 133 & 133 &
+Error correction or an alternative source of constants \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{M1. Verify before release.}
+After signing, the firmware would pass the new signature to the verification
+kernel, together with the public key, the message, and the context. The kernels
+implement the signing and verification algorithms of
+FIPS~204~\cite[Algs.~7 and~8]{fips204}. The firmware would release the signature
+only if the verification kernel accepts it. Checking a signature after signing is a known
+countermeasure against fault attacks~\cite{jendral2024fdtc}.
+
+The check uses the finished signature, so it does not matter where the error
+arose during signing. However, the verification kernel must work correctly. The
+two operations use separate kernels, and the results suggest that an upset that
+affects signing usually leaves verification intact. In the idle campaign,
+all verifications in the burst gave the expected result in 1{,}391 of the
+1{,}398 trials with an invalid signature. For injections during bursts, the
+corresponding count was 1{,}413 of 1{,}420 trials. The
+firmware verified the expected signature in these trials and not the generated
+one (Section~\ref{sec:fi-observation}), so M1 itself was not tested.
+
+The failure-rate model gives an indication of the possible benefit. At sea level
+and $d=0$, trials with an invalid signature account for an estimated 186 of the
+602\,FIT, or about 31\%. This estimate uses the 1{,}197 essential-bit trials and 29
+BRAM trials in Table~\ref{tab:kinds} with the same populations and upset rates as
+Section~\ref{sec:fi-results-rates}.
+
+The cost is one additional verification per signature. It takes about 0.095\,ms
+at 100\,MHz, which is less than one fifth of the median signing time of 0.54\,ms
+(Section~\ref{sec:resource-comparison}).
+
+\paragraph{M2. Framed streams.}
+A marker could identify the last word of each frame. The receiving process would
+compare the position of the marker with the expected frame length and report a
+mismatch. This would detect lost or additional words, but not an error that
+leaves the markers in their expected positions. The campaigns did not record
+frame boundaries, so it is not known how many of the SDCs involving FIFO control
+would have been detected.
+
+\paragraph{M3. Checked decisions.}
+Each check could return an explicit status and an identifier for the current
+operation. The output logic would require all relevant checks to report success
+for that operation before releasing a signature or reporting acceptance. An
+inconsistent status would be reported as an internal error. The FIFOs for
+checks and output decisions contained only 38 sampled control registers in
+the idle campaign and 42 in the campaign with injections during bursts.
+The small sample limits the interpretation of the ten trials with an
+invalid signature at each timing.
+
+\paragraph{M4. Signing iteration limit.}
+A counter could end signing with an error after a specified number of unsuccessful
+iterations. FIPS~204 recommends against limiting the iterations but permits a limit
+of at least 814 for \texttt{ML-DSA.Sign\_internal}. If the limit is exceeded, all
+intermediate results must be destroyed, and any return value or exception must be
+the same in every such case~\cite[Appendix~C, Table~3]{fips204}.
+
+The limit would have to be coordinated with the firmware timeout of 5 million
+cycles (50\,ms, Section~\ref{sec:fi-observation}). Across the 4{,}096 input
+vectors, the signing time divided by the number of iterations ranged from 16{,}778
+to 18{,}363 cycles. If these averages also hold for 814 iterations, signing would
+take approximately 137 to 149\,ms, well beyond the firmware timeout. The largest
+number of iterations observed was 33. An iteration limit also cannot end an operation in
+which a process has stopped within an iteration. The firmware timeout is
+therefore still needed.
+
+\paragraph{M5. Smaller FIFOs.}
+The implementation already reduced several FIFO depths
+(Section~\ref{sec:resource-comparison}). Halving the depth of a FIFO removes about
+one bit from each of its addresses and counters. Further reductions are possible
+where the depth is larger than the producer and consumer need. A depth that is
+too small can cause deadlock~\cite{ug1399}, so RTL co-simulation would have to
+check the occupancy, throughput, and completion.
+
+\paragraph{M6. Stream initialization between operations.}
+Resetting or flushing the streams before each operation could prevent an earlier
+upset from affecting later operations. The tested design uses one reset for the
+accelerator and the peripherals. A separate reset for the accelerator would
+require additional hardware and a way to ensure that all bus transfers have
+completed. M6 cannot correct a result that has already been returned.
+
+\paragraph{M7. Protected twiddle tables.}
+The FPGA could use the built-in error correction of the BRAMs where the memory
+layout permits it. In standard ECC mode, a 36\,Kb BRAM corrects a single-bit error
+in a 64-bit data word when the word is read, but the stored word remains
+unchanged~\cite{ug573,pg326}. Alternatively, the constants could be computed when
+needed or, in an ASIC, stored in ROM. M7 covers only the tables and not the 47
+BRAM failures in FIFOs and working arrays during bursts.
+
+\section{Scope and Priorities}
+\label{sec:protection-limits}
+
+\paragraph{FPGA.}
+Essential configuration bits account for about 99\% of the estimated FPGA failure
+rate at sea level (Section~\ref{sec:fi-results-rates}). Measures that act only on
+flip-flops or BRAM contents, such as M5 to M7, would therefore change the total
+rate very little. M1 to M3 check results or data in the circuit and could also
+detect errors caused by a configuration upset, but they do not repair the
+configuration memory. Configuration scrubbing would complement them, because it
+shortens the time for which a correctable error remains present
+(Section~\ref{sec:reliability-protection}). It is a device-level technique that
+does not depend on the accelerator design and is therefore not listed as a
+separate measure.
+
+If the priority is to avoid releasing invalid signatures, M1 is the first
+candidate to evaluate, because it checks the completed result regardless of where
+an error arose. It does not help if the verifier rejects a valid signature.
+Reducing such false rejects is a separate objective.
+
+\paragraph{ASIC.}
+An ASIC has no configuration memory, so flip-flops and memories determine the
+whole estimated failure rate, and the measures that protect them become more
+important. In the 20\,nm model with equal flip-flop and SRAM cross-sections,
+moving the twiddle tables from SRAM to ROM or logic, as in M7, reduces the
+estimated rate by about 4.5--4.6\,FIT (Table~\ref{tab:asic-rate}). With the tables
+in ROM or logic, flip-flops contribute most at $d=0$
+(Section~\ref{sec:fi-results-asic}). Most flip-flop failures involved FIFO
+control, which M2, M5, and M6 address.
+
+\section{Validity of the Analysis}
+\label{sec:protection-validity}
+
+\paragraph{Attribution.}
+The register roles were inferred from net names. HLS can rename or merge
+registers, so individual assignments may be incorrect. The column types were
+inferred from the sampled frame addresses. These classifications support
+comparisons between groups but cannot show the path of an individual error.
+
+\paragraph{Evaluation of the proposals.}
+If a measure reports an error, a silent failure becomes a detected one, but the
+operation still does not succeed. A future comparison must therefore define how
+reported errors are counted in the VF (Section~\ref{sec:fi-outcomes}).
+
+The resource cost would have to be measured on a new implementation, because the
+number of essential bits does not simply follow the amount of logic. For example,
+the WDT build used 171 more LUTs and 176 more registers than the Baseline build
+but had 104{,}446 fewer essential bits (Table~\ref{tab:soc-utilization}).
+Section~\ref{sec:future-work} outlines a future evaluation of the measures.
